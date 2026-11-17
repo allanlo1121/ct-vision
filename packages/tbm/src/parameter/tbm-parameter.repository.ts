@@ -12,6 +12,8 @@ export interface TbmParameterRepository {
 
   findByTbmCode(tbmCode: string, subsystemCode: string | null): Promise<TbmParameterWithBase[]>
 
+  findByParameterCode(tbmCode: string, parameterCode: string): Promise<TbmParameterWithBase | null>
+
   findAll(): Promise<TbmParameter[]>
 
   create(input: CreateTbmParameterInput): Promise<void>

@@ -1,16 +1,16 @@
 
 import { TbmParameterValues } from "../../types"
 import { toNumber } from "../../utils"
-import { TbmPhaseType,toNotificationLevel,AlertSeverityCode } from "@workspace/shared"
+import { TbmPhaseType } from "@workspace/tbm/runtime"
 import { evaluateThresholds } from "./evaluate-threshold"
 import { parameterAlarmRepository } from "./repository"
 import { thresholdRuleSchema } from "@workspace/tbm/parameter"
 import { notificationEventRepository } from "../../notification"
-import { ApplyParameterAlarmInput } from "@workspace/tbm/runtime";
+
 import type { TbmAssignmentContext } from "@workspace/tbm/tbm"
-import type { ThresholdRulesByParameter } from "@workspace/tbm/parameter"
-import type { ParameterAlarmPayload } from "@workspace/tbm/event"
-import { roundParameterValue } from "../../utils/math"
+import type { CreateParameterAlarmInput, ThresholdRulesByParameter } from "@workspace/tbm/parameter"
+import { pulseEventBus } from "../../notification/event-bus"
+
 
 export interface ProcessAlarmInput {
   assignment: TbmAssignmentContext
@@ -34,7 +34,7 @@ export async function processAlarm({
 }: ProcessAlarmInput): Promise<void> {
   // 1. 参数阀值计算
 
-  const { tbm_code, tunnel_id } = assignment
+  const { tbm_code, id } = assignment
 
   // 2. 遍历所有配置阈值的参数
   for (const [parameterCode, parameterRules] of Object.entries(rules)) {
@@ -51,78 +51,92 @@ export async function processAlarm({
 
     if (!alarmResult) continue
 
-    const input: ApplyParameterAlarmInput = {
+    const input: CreateParameterAlarmInput = {
       tbm_code,
-      tunnel_id,
+      assignment_id: id,
       parameter_code: parameterCode,
 
-      severity_code: alarmResult.severityCode,
-      rule_snapshot: alarmResult.rule
-        ? thresholdRuleSchema.parse(alarmResult.rule)
-        : null,
+      severity: alarmResult.severity,
+      rule_snapshot: thresholdRuleSchema.parse(alarmResult.rule),
 
       alarm_value: value,
       ring_no: ringNo,
       chainage,
       occurred_at: sampledAt,
+      is_false_alarm: null
     }
 
     // console.log("input", input)
 
     // 4. 写入数据库
-    const applyResult = await parameterAlarmRepository.applyParameterAlarm(input)
+    const applyResult = await parameterAlarmRepository.create(input)
     // console.log("apply alarm ", applyResult)
 
     if (!applyResult) continue
-    const alarmId = applyResult
+    const alarmId = applyResult.id
     console.log("[Pulse][Alarm] Created", {
       alarmId,
       tbmCode: tbm_code,
       parameterCode,
-      severity: alarmResult.severityCode,
-      value,
+      rule: alarmResult.rule,
+      severity: alarmResult.severity,
+      value: value,
       ringNo,
+      chainage,
     })
 
-    const payload = {
-      tbm_code: input.tbm_code,
-      tbm_name: assignment.tbm_name!,
-      project_name: assignment.project_name!,
-      tunnel_id: assignment.tunnel_id,
-      tunnel_name: assignment.tunnel_name!,
+    // 报警事件
 
-      parameter_code: input.parameter_code,
-      parameter_name: alarmResult.rule.parameter_name,
-      parameter_unit: alarmResult.rule.parameter_unit,
-      severity_code: alarmResult.rule.severity_code,
-      severity_name: alarmResult.rule.severity_name,
-
-      alarm_value: roundParameterValue(value, alarmResult.rule.digits),
-      ring_no: input.ring_no,
-      chainage: input.chainage,
-    } satisfies ParameterAlarmPayload
-
-    await notificationEventRepository.create({
-      source_type_code: "parameter",
-      source_id: String(alarmId),
-      event_type_code: alarmResult.rule.subsystem_code,
-      level: toNotificationLevel(alarmResult.severityCode as AlertSeverityCode),
-      organization_id: assignment.organization_id,
-      project_id: assignment.project_id,
-      occurred_at: input.occurred_at,
-      payload: payload,
-      processed_at: null,
-      retry_count: 0,
-      processing_error: null
+    pulseEventBus.publish({
+      type: "alarm.detected",
+      assignment: assignment,
+      alarmId: alarmId,
+      tbmCode: input.tbm_code,
+      parameterCode: input.parameter_code,
+      value: input.alarm_value,
+      rule: alarmResult.rule,
+      severity: input.severity,
+      occurredAt: input.occurred_at,
     })
 
-    console.log("[Pulse][Notification] Created", {
-      alarmId,
-      tbmCode: tbm_code,
-      parameterCode,
-      ringNo,
-    })
+
+
+    // const payload = {
+    //   tbm_code: input.tbm_code,
+    //   tbm_name: assignment.tbm_name!,
+    //   project_name: assignment.project_name!,
+    //   tunnel_id: assignment.tunnel_id,
+    //   tunnel_name: assignment.tunnel_name!,
+
+    //   parameter_code: input.parameter_code,
+
+    //   alarm_value: roundParameterValue(value, alarmResult.rule.digits),
+    //   ring_no: input.ring_no,
+    //   chainage: input.chainage,
+    // } satisfies ParameterAlarmPayload
+
+    //   await notificationEventRepository.create({
+    //     source_type_code: "parameter",
+    //     source_id: String(alarmId),
+    //     event_type_code: alarmResult.rule.subsystem_code,
+    //     level: toNotificationLevel(alarmResult.severityCode as AlertSeverityCode),
+    //     organization_id: assignment.organization_id,
+    //     project_id: assignment.project_id,
+    //     occurred_at: input.occurred_at,
+    //     payload: payload,
+    //     processed_at: null,
+    //     retry_count: 0,
+    //     processing_error: null
+    //   })
+
+    //   console.log("[Pulse][Notification] Created", {
+    //     alarmId,
+    //     tbmCode: tbm_code,
+    //     parameterCode,
+    //     ringNo,
+    //   })
+    // }
+
   }
 
 }
-

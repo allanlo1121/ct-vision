@@ -1,10 +1,11 @@
 
 import { ThresholdRule, ThresholdRulesBySeverity, } from "@workspace/tbm/parameter"
-import { SeverityCode } from "@workspace/shared"
+import { Severity } from "@workspace/tbm/parameter"
+
 
 
 export type ThresholdResult = {
-  severityCode: SeverityCode
+  severity: Severity
   rule: ThresholdRule
 } | null
 
@@ -20,38 +21,53 @@ export function evaluateThresholds(
     ([a], [b]) => Number(b) - Number(a)
   )
 
-  for (const [severityCode, severityRules] of severityEntries) {
+  for (const [severity, severityRules] of severityEntries) {
     if (!severityRules?.length) continue
 
     // 1. 查找当前环号适用的专用规则
     const specificRules = severityRules.filter((rule) => {
-      if (rule.start_ring === null && rule.end_ring === null) {
+      if (
+        rule.start_ring === null &&
+        rule.end_ring === null
+      ) {
         return false
       }
 
       if (ringNo === null) return false
 
       return (
-        (rule.start_ring === null || ringNo >= rule.start_ring) &&
-        (rule.end_ring === null || ringNo <= rule.end_ring)
+        (rule.start_ring === null ||
+          ringNo >= rule.start_ring) &&
+        (rule.end_ring === null ||
+          ringNo <= rule.end_ring)
       )
     })
 
-    // 2. 专用优先；没有专用规则时才使用通用规则
-    const applicableRules =
-      specificRules.length > 0
-        ? specificRules
-        : severityRules.filter(
-            (rule) =>
-              rule.start_ring === null &&
-              rule.end_ring === null
-          )
+    // 2. 查找默认规则
+    const defaultRules = severityRules.filter(
+      (rule) =>
+        rule.start_ring === null &&
+        rule.end_ring === null
+    )
 
-    // 3. 判断当前等级是否命中
+    // 3. 专用规则只覆盖相同类型的默认规则
+    const overriddenTypes = new Set(
+      specificRules.map((rule) => rule.threshold_type)
+    )
+
+    const applicableRules = [
+      ...specificRules,
+      ...defaultRules.filter(
+        (rule) =>
+          !overriddenTypes.has(rule.threshold_type)
+      ),
+    ]
+
+    // 4. 当前等级是否命中
     for (const rule of applicableRules) {
       if (evaluateThreshold(value, rule)) {
         return {
-          severityCode: severityCode as SeverityCode,
+          severity: Number(severity) as Severity,
           rule,
         }
       }
@@ -60,13 +76,18 @@ export function evaluateThresholds(
 
   return null
 }
+
 export function evaluateThreshold(
   value: number,
   rule: ThresholdRule
 ): boolean {
   if (!Number.isFinite(value)) return false
 
-  const { threshold_type, threshold_value, reference_value } = rule
+  const {
+    threshold_type,
+    threshold_value,
+    reference_value,
+  } = rule
 
   switch (threshold_type) {
     case "upper":
@@ -78,7 +99,8 @@ export function evaluateThreshold(
     case "deviation":
       return (
         reference_value !== null &&
-        Math.abs(value - reference_value) > threshold_value
+        Math.abs(value - reference_value) >
+        threshold_value
       )
 
     default:

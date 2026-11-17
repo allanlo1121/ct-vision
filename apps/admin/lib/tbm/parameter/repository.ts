@@ -114,6 +114,30 @@ export const parameterRepository: ParameterRepository = {
       })
     }
   },
+  async updateMany(
+    codes: string[],
+    input: UpdateParameterInput
+  ): Promise<void> {
+    if (codes.length === 0) return
+
+    const supabase = await createClient()
+
+    const { data, error } = await supabase
+      .schema("tbm")
+      .from("parameters")
+      .update(input)
+      .in("code", codes)
+      .select("code")
+
+    assertNoError(error)
+
+    if (!data || data.length !== new Set(codes).size) {
+      throw new AppError({
+        message: `批量更新${ENTITY.label}失败：更新记录数量不匹配`,
+        code: "INTERNAL_ERROR",
+      })
+    }
+  },
   async delete(code: string): Promise<void> {
     const supabase = await createClient()
 

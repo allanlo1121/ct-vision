@@ -19,7 +19,7 @@ import {
 import { projectSchema } from "@workspace/proj/project"
 import { type DataTableFeatures } from "@/components/data-table/data-table-features"
 import { UpdateDrawer } from "./update-drawer"
-import { CreateDrawer as CreateUnitDrawer } from "../../units/_components/create-drawer"
+// import { CreateDrawer as CreateUnitDrawer } from "../../units/_components/create-drawer"
 
 import { Can } from "@workspace/auth/components"
 import { toast } from "@workspace/ui/components/toast"
@@ -169,12 +169,12 @@ export function DataTableRowActions<TData extends RowData>({
         open={editOpen}
         onOpenChange={setEditOpen}
       />
-      <CreateUnitDrawer
+      {/* <CreateUnitDrawer
         project={rowData}
         options={{ unitTypeOptions: options.unitTypeOptions }}
         open={createUnitOpen}
         onOpenChange={setCreateUnitOpen}
-      />
+      /> */}
     </>
   )
 }

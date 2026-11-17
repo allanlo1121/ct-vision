@@ -12,6 +12,7 @@ import {
   type TbmAssignmentListRow,
   tbmAssignmentSchema
 } from "@workspace/tbm/tbm"
+import { TbmAssignmentSidebarItem } from "./types"
 
 
 
@@ -74,14 +75,19 @@ export const tbmAssignmentRepository: TbmAssignmentRepository = {
 
     return data ? data.map((item) => tbmAssignmentSchema.parse(item)) : []
   },
-  async listAll(): Promise<TbmAssignmentListRow[]> {
+  async listByTbmCode(tbmCode: string | null = null): Promise<TbmAssignmentListRow[]> {
     const supabase = await createClient()
 
-    const { data, error } = await supabase
+    let query = supabase
       .schema("tbm")
       .from("v_tbm_assignments_list")
       .select("*")
-      .order("created_at", { ascending: false })
+
+    if (tbmCode) {
+      query = query.eq("tbm_code", tbmCode)
+    }
+
+    const { data, error } = await query.order("start_date", { ascending: false })
 
     assertNoError(error)
 
@@ -154,4 +160,22 @@ export const tbmAssignmentRepository: TbmAssignmentRepository = {
 
     assertNoError(error)
   },
+}
+
+
+
+
+
+export async function listTbmAssignmentSidebarItems(): Promise<TbmAssignmentSidebarItem[]> {
+  const supabase = await createClient()
+
+  const { data, error } = await supabase
+    .schema("tbm")
+    .from("v_tbm_assignments_list")
+    .select("id, tbm_code, tbm_name, tunnel_name")
+    .order("created_at", { ascending: false })
+
+  assertNoError(error)
+
+  return data ?? []
 }

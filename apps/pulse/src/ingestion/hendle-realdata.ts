@@ -1,14 +1,17 @@
 import { realdataRepository } from "./repositories/realdata.repository"
 import { connectivityRepository } from "./repositories/connectivity.repository"
 import { TbmRealData } from "../types"
+import { tbmRealtimeContextStore } from "../context"
 
 export async function handleRealdata(
   tbmCode: string,
   data: TbmRealData
 ): Promise<void> {
   // console.log("tbmcode raw", tbmCode, data)
+  const context = tbmRealtimeContextStore.get(tbmCode)
+  const assignmentId = context?.assignment.id ?? null
   try {
-    await realdataRepository.insert(tbmCode, data)
+    await realdataRepository.insert(tbmCode, assignmentId, data)
 
     await connectivityRepository.upsert({
       tbm_code: tbmCode,

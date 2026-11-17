@@ -18,7 +18,7 @@ export const ringPhaseRecordRepository: Pick<
       .schema("tbm")
       .rpc("apply_ring_phase", {
         p_tbm_code: input.tbm_code,
-        p_tunnel_id: input.tunnel_id,
+        p_assignment_id: input.assignment_id,
         p_ring_no: input.ring_no,
         p_phase_type: input.tbm_phase_type,
         p_started_at: input.started_at,

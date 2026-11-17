@@ -46,6 +46,11 @@ export const parameterBaseSchema = z.object({
     description: "参数的描述",
   }),
 
+  is_realdata_enabled: z.boolean().meta({
+    title: "是否启用实时数据",
+    description: "参数是否启用实时数据",
+  }),
+
   is_disabled: isDisabledSchema,
 
   sort_order: sortOrderSchema
@@ -91,3 +96,16 @@ export type UpdateParameterInput = z.input<typeof updateParameterSchema>
 export type UpdateParameterOutput = z.output<typeof updateParameterSchema>
 
 export type ParameterFields = keyof z.infer<typeof parameterSchema>
+
+
+export const createParameterDefaults = {
+  code: "s123456789",
+  subsystem_code: "s01",
+  name: "XXXX",
+  data_type: "double",
+  digits: 2,
+  unit: "单位",
+  description: "参数描述",
+  is_realdata_enabled: false,
+  sort_order: 0,
+} satisfies CreateParameterInput

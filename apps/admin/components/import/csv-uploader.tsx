@@ -19,6 +19,12 @@ export function CsvUploader<T>({ onData }: CsvUploaderProps<T>) {
         columns: true,
         skip_empty_lines: true,
         trim: true,
+
+        // 空字符串转换为 null
+        cast: (value) => {
+          if (value === "") return null
+          return value
+        },
       }) as T[]
 
       onData(rows)

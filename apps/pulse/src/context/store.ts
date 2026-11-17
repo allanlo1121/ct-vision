@@ -25,9 +25,9 @@ export class TbmRealtimeContextStore {
     return this.map.get(tbmCode)
   }
 
-  getByTunnelId(tunnelId: string): TbmRealtimeContext | undefined {
+  getByAssignmentId(assignmentId: string): TbmRealtimeContext | undefined {
     for (const context of this.map.values()) {
-      if (context.assignment.tunnel_id === tunnelId) {
+      if (context.assignment.id === assignmentId) {
         return context
       }
     }

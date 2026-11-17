@@ -47,14 +47,17 @@ export const engineeringUnitRepository: EngineeringUnitRepository = {
       },
     })
   },
-  async findByProjectId(projectId: string): Promise<EngineeringUnit[]> {
+  async findByProjectId(projectId: string | null = null): Promise<EngineeringUnit[]> {
     const supabase = await createClient()
 
     let query = supabase
       .schema("proj")
       .from("engineering_units")
       .select("*")
-      .eq("project_id", projectId)
+
+    if (projectId) {
+      query = query.eq("project_id", projectId)
+    }
 
     const { data, error } = await query.order("sort_order", { ascending: true })
 
@@ -63,13 +66,13 @@ export const engineeringUnitRepository: EngineeringUnitRepository = {
     return data ? data.map((item) => engineeringUnitSchema.parse(item)) : []
   },
 
-  async create(project_id: string, input: CreateEngineeringUnitInput): Promise<void> {
+  async create(input: CreateEngineeringUnitInput): Promise<void> {
     const supabase = await createClient()
-   
+
     const { data, error } = await supabase
       .schema("proj")
       .from("engineering_units")
-      .insert({ ...input, project_id })
+      .insert(input)
       .select("*")
       .maybeSingle()
 

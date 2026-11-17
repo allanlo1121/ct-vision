@@ -18,11 +18,13 @@ import { ENTITY, type EngineeringUnitOptions } from "@/lib/proj/unit"
 
 interface DataTableToolbarProps<TData extends RowData> {
   table: ReactTable<DataTableFeatures, TData>
+  projectId: string | null
   options: EngineeringUnitOptions
 }
 
 export function DataTableToolbar<TData extends RowData>({
   table,
+  projectId,
   options,
 }: DataTableToolbarProps<TData>) {
   const isFiltered = table.state.columnFilters.length > 0
@@ -66,7 +68,7 @@ export function DataTableToolbar<TData extends RowData>({
       <div className="flex items-center gap-2">
         <DataTableViewOptions table={table} />
         <Can permission={{ module: "proj", action: "write" }}>
-          <CreateDrawer options={options} />
+          <CreateDrawer projectId={projectId} options={options} />
         </Can>
       </div>
     </div>

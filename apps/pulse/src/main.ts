@@ -1,4 +1,5 @@
 import "dotenv/config"
+import { notificationEngine } from "./notification/engine"
 
 import Fastify from "fastify"
 import cors from "@fastify/cors"
@@ -58,6 +59,9 @@ async function bootstrap(): Promise<void> {
 
     // console.log("[Pulse] MQTT startup initiated")
     // console.log("[Pulse] Startup completed")
+
+    await notificationEngine.start()
+    console.log("[Pulse] Notification engine started")
   } catch (error) {
     console.error("[Pulse] Startup failed", error)
 

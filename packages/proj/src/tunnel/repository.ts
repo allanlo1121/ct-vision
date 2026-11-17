@@ -1,8 +1,7 @@
 import type {
   Tunnel,
   CreateTunnelInput,
-  UpdateTunnelInput,
-  ImportTunnelInput,
+  UpdateTunnelInput
 } from "./schemas"
 
 export interface TunnelRepository {

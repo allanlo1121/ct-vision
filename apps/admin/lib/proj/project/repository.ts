@@ -159,3 +159,35 @@ export const projectRepository: ProjectRepository = {
     assertNoError(error)
   },
 }
+
+
+import type { EngineeringTreeProject } from "./types"
+
+
+
+export const engineeringTreeRepository = {
+  async list(): Promise<EngineeringTreeProject[]> {
+    const supabase = await createClient()
+
+    const { data, error } = await supabase
+      .schema("proj")
+      .from("projects")
+      .select(`
+        id,
+        name,
+        units:engineering_units (
+          id,
+          name
+        )
+      `)
+      .order("name", { ascending: true })
+
+    if (error) throw error
+
+    return (data ?? []).map((project) => ({
+      id: project.id,
+      name: project.name,
+      units: project.units ?? [],
+    }))
+  },
+}

@@ -18,7 +18,7 @@ export interface TbmAssignmentRepository {
 
   // findAll(): Promise<TbmAssignment[]>
 
-  listAll(): Promise<TbmAssignmentListRow[]>
+  listByTbmCode(tbmCode: string | null): Promise<TbmAssignmentListRow[]>
 
   create(input: CreateTbmAssignmentInput): Promise<void>
 

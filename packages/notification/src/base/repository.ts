@@ -18,6 +18,9 @@ export interface NotificationEventRepository {
   recordFailure(eventId: number, message: string): Promise<void>
 
   create(input: CreateNotificationEventInput): Promise<void>
+  createIfNotExists(
+    input: CreateNotificationEventInput
+  ): Promise<boolean>
 
   // update(
   //   id: number,

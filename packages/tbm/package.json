@@ -13,6 +13,7 @@
    
   },
   "dependencies": {
+    "@workspace/typescript-config": "workspace:*",
     "@workspace/supabase": "workspace:*",
     "@workspace/errors": "workspace:*",
     "@workspace/shared": "workspace:*",

@@ -16,6 +16,7 @@
     "./user-role": "./src/iam/user-role/index.ts"  
   },
   "dependencies": {
+     "@workspace/typescript-config": "workspace:*",
     "@workspace/supabase": "workspace:*",
     "@workspace/errors": "workspace:*",
     "@workspace/shared": "workspace:*",

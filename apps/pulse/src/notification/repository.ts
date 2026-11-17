@@ -1,26 +1,41 @@
 import { supabase } from "../db/supabase"
 import { assertNoError } from "@workspace/supabase/errors"
 import {
-  type NotificationEventRepository,
   CreateNotificationEventInput,
 } from "@workspace/notification"
 
-export const notificationEventRepository: Pick<
-  NotificationEventRepository,
-  "create"
-> = {
-
-  async create(input: CreateNotificationEventInput) {
-
-    const { error } = await supabase
+export const notificationEventRepository
+  = {
+  async createIfNotExists(
+    input: CreateNotificationEventInput
+  ): Promise<boolean> {
+    const { data, error } = await supabase
       .schema("system")
       .from("notification_events")
-      .insert(input)
-      .select("*")
+      .upsert(input, {
+        onConflict: "dedup_key",
+        ignoreDuplicates: true,
+      })
+      .select("id")
       .maybeSingle()
 
+    assertNoError(error)
+
+    return data !== null
+  },
+  async existsByDedupKey(
+    dedupKey: string
+  ): Promise<boolean> {
+    const { data, error } = await supabase
+      .schema("system")
+      .from("notification_events")
+      .select("id")
+      .eq("dedup_key", dedupKey)
+      .limit(1)
+      .maybeSingle()
 
     assertNoError(error)
-  }
 
+    return data !== null
+  }
 }

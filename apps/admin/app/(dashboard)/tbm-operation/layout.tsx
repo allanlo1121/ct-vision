@@ -1,20 +1,20 @@
 import type { ReactNode } from "react"
 
-import { tbmRepository } from "@/lib/equip/tbm/repository"
-import { TbmSidebar } from "./_components/tbm-sidebar"
+import { listTbmAssignmentSidebarItems } from "@/lib/equip/tbm-assignment/repository"
+import { TbmAssignmentSidebar } from "./_components/tbm-assignment-sidebar"
 
 interface LayoutProps {
   children: ReactNode
 }
 
 export default async function TbmOperationLayout({ children }: LayoutProps) {
-  const tbms = await tbmRepository.findAll()
+  const tbms = await listTbmAssignmentSidebarItems()
 
   return (
     <div className="flex h-full min-h-0 min-w-0 overflow-hidden">
       {/* 所有生产运行页面共用 */}
       <aside className="w-56 shrink-0 overflow-y-auto border-r pr-3">
-        <TbmSidebar tbms={tbms} />
+        <TbmAssignmentSidebar tbmAssignments={tbms} />
       </aside>
 
       {/* 子页面内容区域 */}

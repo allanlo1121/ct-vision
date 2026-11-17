@@ -10,11 +10,10 @@ import { ENTITY } from "./constants"
 import { engineeringUnitRepository } from "./repository"
 
 export async function create(
-  project_id: string,
   input: CreateEngineeringUnitInput
 ): Promise<ActionResult> {
   try {
-    await engineeringUnitRepository.create(project_id, input)
+    await engineeringUnitRepository.create(input)
 
     return {
       success: true,
@@ -24,7 +23,7 @@ export async function create(
     return {
       success: false,
       message: (error as Error).message,
-      code: "CREATE_ENGINEERING_UNIT_FAILED",
+      code: `CREATE_${ENTITY.code}_FAILED`,
     }
   }
 }

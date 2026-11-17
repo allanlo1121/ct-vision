@@ -8,3 +8,15 @@ export interface ProjectOptions {
   projectSubTypeOptions: CodeNameOption[],
   unitTypeOptions: CodeNameOption[],
 }
+
+
+export interface EngineeringTreeUnit {
+  id: string
+  name: string
+}
+
+export interface EngineeringTreeProject {
+  id: string
+  name: string
+  units: EngineeringTreeUnit[]
+}

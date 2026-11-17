@@ -10,25 +10,6 @@ export const parameterCodeSchema = z
 export type ParameterCode = z.infer<typeof parameterCodeSchema>
 
 
-export const thresholdTypeSchema = z
-  .enum(["upper", "lower", "deviation"])
-  .meta({
-    title: "阈值类型",
-    description: "报警阈值判断方式",
-  })
-
-export type ThresholdType = z.infer<typeof thresholdTypeSchema>
-
-export const thresholdTypeLabels: Record<ThresholdType, string> = {
-  upper: "上限",
-  lower: "下限",
-  deviation: "偏差",
-}
-
-export const thresholdTypeOptions = thresholdTypeSchema.options.map((value)=>({
-  value,
-  label:thresholdTypeLabels[value]
-}))
 
 
 export const tbmPhaseChangeTypeSchema = z.enum([

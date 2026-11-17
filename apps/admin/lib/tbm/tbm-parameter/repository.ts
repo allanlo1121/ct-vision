@@ -69,6 +69,7 @@ export const tbmParameterRepository: TbmParameterRepository = {
         digits,
         unit,
         description,
+        is_realdata_enabled,
         sort_order,
         is_disabled
       )
@@ -81,6 +82,8 @@ export const tbmParameterRepository: TbmParameterRepository = {
     }
 
     const { data, error } = await query.order("id")
+
+    console.log("Fetched TBM Parameters with data:", data)
 
     assertNoError(error)
 

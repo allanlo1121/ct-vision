@@ -9,6 +9,7 @@ import {
   ringSchema,
   ApiSuccessSchema
 } from "@workspace/shared/schemas"
+import { getToday } from "@workspace/shared/utils"
 
 /**
  * 基础字段规则
@@ -61,6 +62,15 @@ export type TbmAssignmentListItem = TbmAssignmentBase & {
   tbm_name: string | null
   tunnel_name: string | null
 }
+
+export const createTbmAssignmentDefaults = {
+  tbm_code: "",
+  tunnel_id: "",
+  advance_direction: "increasing",
+  start_date: getToday(),
+  end_date: null,
+  remark: null,
+} satisfies CreateTbmAssignmentInput
 
 
 export const tbmAssignmentDetailSchema = tbmAssignmentBaseSchema.omit({ remark: true }).safeExtend({

@@ -74,8 +74,7 @@ export async function processRealdata(
       name: "phase",
       run: () =>
         processRingPhase(
-          assignment.tbm_code,
-          assignment.tunnel_id,
+          assignment,
           ringResult.ringNo,
           tbm_phase_type,
           sampledAt,

@@ -33,8 +33,8 @@ export class ThresholdEngine {
 
     tbmRealtimeContextStore.updateThresholdRules(tbmCode, rules)
   }
-  async refreshByTunnelId(tunnelId: string): Promise<void> {
-    const context = tbmRealtimeContextStore.getByTunnelId(tunnelId)
+  async refreshByAssignmentId(assignmentId: string): Promise<void> {
+    const context = tbmRealtimeContextStore.getByAssignmentId(assignmentId)
     if (!context) return
 
     await this.refresh(context.assignment.tbm_code)

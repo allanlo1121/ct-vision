@@ -87,7 +87,6 @@ export const engineeringUnitSchema = engineeringUnitBaseSchema.safeExtend(auditS
 export const createEngineeringUnitSchema = engineeringUnitBaseSchema
   .omit({
     id: true,
-    project_id: true,
     is_disabled: true,
   })
   .partial({
@@ -134,14 +133,15 @@ export type EngineeringUnitFields = keyof z.infer<typeof engineeringUnitSchema>
 
 
 export const createEngineeringUnitDefaults = {
+  project_id: "",
   name: "",
   full_name: "",
   overview: "",
   engineering_unit_type_code: "",
-  province_code: "",
-  city_code: "",
-  district_code: "",
-  address: "",
+  province_code: null,
+  city_code: null,
+  district_code: null,
+  address: null,
   latitude: null,
   longitude: null,
   sort_order: 0,

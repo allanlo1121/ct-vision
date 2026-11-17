@@ -21,7 +21,7 @@ interface PageProps {
 export default async function Page({ searchParams }: PageProps) {
   const { projectId } = await searchParams
 
-  const data = await engineeringUnitRepository.findByProjectId(projectId)
+  const data = await engineeringUnitRepository.findByProjectId(projectId || null)
 
   const unitTypeOptions =
     await dictionaryItemRepository.findOptionsByType("2072")
@@ -36,7 +36,7 @@ export default async function Page({ searchParams }: PageProps) {
 
       {/* 表格 */}
 
-      <DataTableClient data={data} options={options} />
+      <DataTableClient projectId={projectId || null} data={data} options={options} />
     </div>
   )
 }

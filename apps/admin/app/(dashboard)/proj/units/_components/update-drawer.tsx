@@ -12,7 +12,7 @@ import { TITLE } from "../constants"
 import UpdateForm from "./update-form"
 import type { EngineeringUnit } from "@workspace/proj/unit"
 
-import { EngineeringUnitOptions } from "./types"
+import { ENTITY, type EngineeringUnitOptions } from "@/lib/proj/unit"
 
 interface UpdateDrawerProps {
   unit: EngineeringUnit
@@ -32,8 +32,8 @@ export function UpdateDrawer({
       <DrawerContent>
         <div className="mx-auto w-full max-w-3xl">
           <DrawerHeader>
-            <DrawerTitle>更新{TITLE}</DrawerTitle>
-            <DrawerDescription>修改{TITLE}的基本信息及状态。</DrawerDescription>
+            <DrawerTitle>更新{ENTITY.label}</DrawerTitle>
+            <DrawerDescription>修改{ENTITY.label}的基本信息及状态。</DrawerDescription>
           </DrawerHeader>
 
           <div className="px-4 pb-6">

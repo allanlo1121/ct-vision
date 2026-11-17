@@ -1,43 +1,28 @@
-// tbm-Risk.repository.ts
+// Repository for fetching threshold rules by TBM codes
+
 import { supabase } from "../../db/supabase"
 import { assertNoError } from "@workspace/supabase/errors"
 
-import type {  TbmThresholdRuleList } from "@workspace/tbm/parameter"
-import { tbmThresholdRuleListSchema, } from "@workspace/tbm/parameter"
+import type { TbmThresholdRuleListItem } from "@workspace/tbm/parameter"
+import { tbmThresholdRuleListItemSchema, } from "@workspace/tbm/parameter"
 
 export const thresholdRuleRepository = {
-  async findById(id: number) {
+
+  async findByTbmCodes(
+    tbmCodes: string[]
+  ): Promise<TbmThresholdRuleListItem[]> {
+    if (tbmCodes.length === 0) return []
+
+
+
     const { data, error } = await supabase
       .schema("tbm")
-      .from("tbm_parameter_threshold_rules")
-      .select("*")
-      .eq("id", id)
-      .maybeSingle()
+      .rpc("get_active_parameter_threshold_rules", {
+        p_tbm_codes: tbmCodes,
+      })
 
     assertNoError(error)
 
-    return data
-  },
-  async findByTbmCode(tbmCode: string) {
-    const { data, error } = await supabase
-      .schema("tbm")
-      .from("v_parameter_threshold_rules")
-      .select("*")
-      .eq("tbm_code", tbmCode)
-
-    assertNoError(error)
-
-    return data
-  },
-  async findByTbmCodes(tbmCodes: string[]): Promise<TbmThresholdRuleList[]> {
-    const { data, error } = await supabase
-      .schema("tbm")
-      .from("v_parameter_threshold_rules")
-      .select("*")
-      .in("tbm_code", tbmCodes)
-
-    assertNoError(error)
-
-    return tbmThresholdRuleListSchema.array().parse(data ?? [])
+    return tbmThresholdRuleListItemSchema.array().parse(data ?? [])
   },
 }

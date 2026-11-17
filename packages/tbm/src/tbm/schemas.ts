@@ -5,12 +5,14 @@ import {
   nameSchema,
   masterDataCodeSchema,
   isDisabledSchema,
-  auditSchema,
-  tbmCodeSchema,
+  auditSchema
 } from "@workspace/shared/schemas"
+
+import { tbmCodeSchema } from "./shared.schema"
 /**
  * 基础字段规则
  */
+
 export const tbmBaseSchema = z.object({
   code: tbmCodeSchema,
   device_id: uuidSchema.nullable().meta({
@@ -30,7 +32,7 @@ export const tbmBaseSchema = z.object({
     title: "TBM直径",
   }),
 
-  
+
 
   is_disabled: isDisabledSchema,
 })

@@ -1,8 +1,8 @@
-// lib/tbm/parameter-threshold/constants.ts
+// lib/tbm/parameter-threshold-default/constants.ts
 
 
 export const ENTITY = {
-  key: "tbm-parameter-threshold",
-  code: "TBM-PARAMETER_THRESHOLDT",
-  label: "TBM参数阈值",
+  key: "parameter-threshold-default",
+  code: "PARAMETER_THRESHOLD_DEFAULT",
+  label: "TBM参数通用阈值",
 } as const

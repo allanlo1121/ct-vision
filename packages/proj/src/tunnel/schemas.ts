@@ -90,8 +90,7 @@ export const createTunnelSchema = tunnelBaseSchema
 
 export const updateTunnelSchema = tunnelSchema
   .omit({
-    id: true,
-    engineering_unit_id: true,
+    id: true
   })
   .partial()
 
@@ -119,3 +118,20 @@ export type UpdateTunnelInput = z.input<typeof updateTunnelSchema>
 export type UpdateTunnelOutput = z.output<typeof updateTunnelSchema>
 
 export type TunnelFields = keyof z.infer<typeof tunnelSchema>
+
+
+
+export const createTunnelDefaults = {
+  engineering_unit_id: "",
+  name: "",
+  full_name: "",
+  overview: "",
+  chainage_prefix: "DK",
+  start_chainage: 0,
+  end_chainage: 0,
+  start_ring: 1,
+  end_ring: 100,
+  chainage_adjustment: 0,
+  excavation_diameter: 0,
+  sort_order: 0,
+} satisfies CreateTunnelInput

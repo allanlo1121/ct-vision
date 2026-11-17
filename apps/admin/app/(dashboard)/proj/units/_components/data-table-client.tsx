@@ -9,17 +9,18 @@ import type { EngineeringUnit } from "@workspace/proj/unit"
 import { type EngineeringUnitOptions } from "@/lib/proj/unit"
 
 interface Props {
+  projectId: string | null
   data: EngineeringUnit[]
   options: EngineeringUnitOptions
 }
 
-export function DataTableClient({ data, options }: Props) {
+export function DataTableClient({ projectId, data, options }: Props) {
   const columns = React.useMemo(() => createColumns(options), [options])
   return (
     <DataTable
       columns={columns}
       data={data}
-      toolbar={(table) => <DataTableToolbar table={table} options={options} />}
+      toolbar={(table) => <DataTableToolbar table={table} projectId={projectId} options={options} />}
     />
   )
 }

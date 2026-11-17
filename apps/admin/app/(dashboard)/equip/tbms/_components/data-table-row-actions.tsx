@@ -19,7 +19,7 @@ import {
 import { tbmSchema } from "@workspace/tbm/tbm"
 import { type DataTableFeatures } from "@/components/data-table/data-table-features"
 import { UpdateDrawer } from "./update-drawer"
-import { CreateDrawer as CreateAssignmentDrawer } from "../../assignments/_components/create-drawer"
+
 
 import { Can } from "@workspace/auth/components"
 import { toast } from "@workspace/ui/components/toast"
@@ -41,7 +41,7 @@ export function DataTableRowActions<TData extends RowData>({
   const rowData = tbmSchema.parse(row.original)
   const [editOpen, setEditOpen] = useState(false)
   const [isUpdating, setIsUpdating] = useState(false)
-  const [createAssignmentOpen, setCreateAssignmentOpen] = useState(false)
+
 
   const router = useRouter()
 
@@ -144,9 +144,6 @@ export function DataTableRowActions<TData extends RowData>({
             <DropdownMenuItem onClick={() => setEditOpen(true)}>
               编辑
             </DropdownMenuItem>
-            <DropdownMenuItem onClick={() => setCreateAssignmentOpen(true)}>
-              分配隧道
-            </DropdownMenuItem>
           </Can>
 
           <Can permission={{ module: "tbm", action: "write" }}>
@@ -170,11 +167,6 @@ export function DataTableRowActions<TData extends RowData>({
         tbmTypeOptions={tbmTypeOptions}
         open={editOpen}
         onOpenChange={setEditOpen}
-      />
-      <CreateAssignmentDrawer
-        row={rowData}
-        open={createAssignmentOpen}
-        onOpenChange={setCreateAssignmentOpen}
       />
     </>
   )

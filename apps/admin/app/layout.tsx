@@ -1,16 +1,10 @@
-import { Geist, Geist_Mono } from "next/font/google"
+import { notoSans } from "@/components/fonts"
 
 import "@workspace/ui/globals.css"
 
 import { cn } from "@workspace/ui/lib/utils"
 import { Toaster } from "@workspace/ui/components/toast"
 
-const geist = Geist({ subsets: ["latin"], variable: "--font-sans" })
-
-const fontMono = Geist_Mono({
-  subsets: ["latin"],
-  variable: "--font-mono",
-})
 
 export default function RootLayout({
   children,
@@ -23,9 +17,9 @@ export default function RootLayout({
       suppressHydrationWarning
       className={cn(
         "antialiased",
-        fontMono.variable,
+        notoSans.variable,
         "font-sans",
-        geist.variable
+        // geist.variable
       )}
     >
       <body>{children}

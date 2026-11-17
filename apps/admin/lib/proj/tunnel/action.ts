@@ -1,13 +1,14 @@
 "use server"
 
 import type { ActionResult } from "@workspace/shared"
+import { ENTITY } from "./constants"
 import type {
   CreateTunnelInput,
   UpdateTunnelInput,
 } from "@workspace/proj/tunnel"
 import { tunnelRepository } from "./repository"
 
-export async function createTunnel(
+export async function create(
   input: CreateTunnelInput
 ): Promise<ActionResult> {
   try {
@@ -21,12 +22,12 @@ export async function createTunnel(
     return {
       success: false,
       message: (error as Error).message,
-      code: "CREATE_TUNNEL_FAILED",
+      code: `CREATE_${ENTITY.code}_FAILED`,
     }
   }
 }
 
-export async function updateTunnel(
+export async function update(
   id: string,
   input: UpdateTunnelInput
 ): Promise<ActionResult> {
@@ -41,7 +42,43 @@ export async function updateTunnel(
     return {
       success: false,
       message: (error as Error).message,
-      code: "UPDATE_TUNNEL_FAILED",
+      code: `UPDATE_${ENTITY.code}_FAILED`,
+    }
+  }
+}
+
+export async function setDisabled(
+  id: string,
+  input: { is_disabled: boolean }
+): Promise<ActionResult> {
+  try {
+    await tunnelRepository.update(id, input)
+
+    return {
+      success: true,
+      data: undefined,
+    }
+  } catch (error) {
+    return {
+      success: false,
+      message: (error as Error).message,
+      code: `UPDATE_${ENTITY.code}_FAILED`,
+    }
+  }
+}
+
+export async function remove(id: string): Promise<ActionResult> {
+  try {
+    await tunnelRepository.delete(id)
+    return {
+      success: true,
+      data: undefined,
+    }
+  } catch (error) {
+    return {
+      success: false,
+      message: (error as Error).message,
+      code: `DELETE_${ENTITY.code}_FAILED`,
     }
   }
 }

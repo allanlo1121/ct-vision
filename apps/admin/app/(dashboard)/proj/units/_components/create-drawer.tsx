@@ -1,6 +1,7 @@
 "use client"
 
-import type { Project } from "@workspace/proj/project"
+import { Plus } from "lucide-react"
+import { Button } from "@workspace/ui/components/button"
 import {
   Drawer,
   DrawerContent,
@@ -12,22 +13,48 @@ import {
 
 import CreateForm from "./create-form"
 import { ENTITY, type EngineeringUnitOptions } from "@/lib/proj/unit"
+import { useState } from "react"
 
 interface CreateDrawerProps {
-  project: Project
+  projectId: string | null
   options: EngineeringUnitOptions
-  open: boolean
-  onOpenChange: (open: boolean) => void
+
 }
 
 export function CreateDrawer({
-  project,
+  projectId,
   options,
-  open,
-  onOpenChange,
 }: CreateDrawerProps) {
+  if (!projectId) return null
+
   return (
-    <Drawer open={open} onOpenChange={onOpenChange}>
+    <CreateDrawerContent
+      projectId={projectId}
+      options={options}
+    />
+  )
+}
+
+function CreateDrawerContent({
+  projectId,
+  options,
+}: {
+  projectId: string
+  options: EngineeringUnitOptions
+}) {
+  const [open, setOpen] = useState(false)
+
+  return (
+    <Drawer open={open} onOpenChange={setOpen}>
+      <DrawerTrigger
+        render={
+          <Button size="sm">
+            <Plus className="size-4" />
+            新增{ENTITY.label}
+          </Button>
+        }
+      />
+
       <DrawerContent>
         <div className="mx-auto w-full max-w-3xl">
           <DrawerHeader>
@@ -39,10 +66,10 @@ export function CreateDrawer({
 
           <div className="px-4 pb-6">
             <CreateForm
-              project={project}
+              projectId={projectId}
               options={options}
-              onSuccess={() => onOpenChange(false)}
-              onCancel={() => onOpenChange(false)}
+              onSuccess={() => setOpen(false)}
+              onCancel={() => setOpen(false)}
             />
           </div>
         </div>

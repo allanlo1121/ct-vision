@@ -47,14 +47,17 @@ export const tunnelRepository: TunnelRepository = {
       },
     })
   },
-  async findBySectionId(engineeringUnitId: string): Promise<Tunnel[]> {
+  async findBySectionId(engineeringUnitId: string | null = null): Promise<Tunnel[]> {
     const supabase = await createClient()
 
     let query = supabase
       .schema("proj")
       .from("tunnels")
       .select("*")
-      .eq("engineering_unit_id", engineeringUnitId)
+
+    if (engineeringUnitId) {
+      query = query.eq("engineering_unit_id", engineeringUnitId)
+    }
 
     const { data, error } = await query.order("sort_order", { ascending: true })
 
