@@ -1,21 +1,11 @@
 import type {
   ParameterThreshold,
   CreateParameterThresholdInput,
-  UpdateParameterThresholdInput,
-  ParameterThresholdListItem
+  UpdateParameterThresholdInput
 } from "./default.schema"
 
-
-
-
 export interface ParameterThresholdRepository {
-  findById(id: number): Promise<ParameterThreshold | null>
-
-  findByParameterCode(parameterCode: string): Promise<ParameterThreshold[]>
-
-  // findAll(): Promise<ParameterThreshold[]>
-
-  listBySubsystem(subsystemCode: string | null): Promise<ParameterThresholdListItem[]>
+  find(id: number): Promise<ParameterThreshold | null>
 
   create(input: CreateParameterThresholdInput): Promise<void>
 
@@ -23,7 +13,4 @@ export interface ParameterThresholdRepository {
 
   delete(id: number): Promise<void>
 
-  upsertMany(
-    inputs: CreateParameterThresholdInput[]
-  ): Promise<void>
 }

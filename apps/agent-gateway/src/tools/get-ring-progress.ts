@@ -2,7 +2,7 @@
 import { z } from "zod"
 import { supabase } from "../db/supabase"
 import { resolveTbmCodes } from "../services/resolve-tbm-codes"
-import { getRingProgressSchema, ringProgressResultSchema, type GetRingProgressInput } from "@workspace/tbm/ring"
+import { getRingProgressSchema, ringProgressResultSchema, type GetRingProgressInput } from "@workspace/tbm/assignment"
 
 
 

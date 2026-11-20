@@ -1,7 +1,12 @@
 "use client"
 
 import { ColumnDef, createColumnHelper, RowData } from "@tanstack/react-table"
-import type { TbmAssignmentListRow } from "@workspace/tbm/tbm"
+import {
+  TbmAssignmentListItem,
+  advanceDirectionSchema,
+  advanceDirectionLabels,
+  type AdvanceDirection,
+} from "@workspace/tbm/assignment"
 
 import { Checkbox } from "@workspace/ui/components/checkbox"
 import Link from "next/link"
@@ -13,10 +18,7 @@ import { formatDateTime } from "@workspace/shared/utils"
 import { Badge } from "@workspace/ui/components/badge"
 import { routes } from "@/lib/routes/routers"
 
-import {
-  advanceDirectionLabels,
-  type AdvanceDirection,
-} from "@workspace/shared"
+
 
 export type DataTableColumn<TData extends RowData> = ColumnDef<
   DataTableFeatures,
@@ -24,11 +26,11 @@ export type DataTableColumn<TData extends RowData> = ColumnDef<
   any
 >
 
-export function createColumns(): DataTableColumn<TbmAssignmentListRow>[] {
+export function createColumns(): DataTableColumn<TbmAssignmentListItem>[] {
   // Use `accessor` for data columns and `display` for columns without one.
   const columnHelper = createColumnHelper<
     DataTableFeatures,
-    TbmAssignmentListRow
+    TbmAssignmentListItem
   >()
 
   return columnHelper.columns([
@@ -58,7 +60,7 @@ export function createColumns(): DataTableColumn<TbmAssignmentListRow>[] {
 
     columnHelper.accessor("tbm_code", {
       meta: {
-        label: "TBM编号",
+        label: "盾构机编号",
       },
       header: ({ column }) => (
         <DataTableColumnHeader column={column} title="TBM编号" />
@@ -74,7 +76,7 @@ export function createColumns(): DataTableColumn<TbmAssignmentListRow>[] {
 
     columnHelper.accessor("tbm_name", {
       meta: {
-        label: "TBM名称",
+        label: "盾构机名称",
       },
       header: ({ column }) => (
         <DataTableColumnHeader column={column} title="TBM名称" />
@@ -93,11 +95,26 @@ export function createColumns(): DataTableColumn<TbmAssignmentListRow>[] {
         label: "隧道名称",
       },
       header: ({ column }) => (
-        <DataTableColumnHeader column={column} title="所属名称" />
+        <DataTableColumnHeader column={column} title="隧道名称" />
       ),
       cell: ({ row }) => (
         <div className="max-w-[200px] truncate font-medium">
           {row.getValue("tunnel_name")}
+        </div>
+      ),
+      enableSorting: true,
+      enableHiding: false,
+    }),
+    columnHelper.accessor("engineering_unit_name", {
+      meta: {
+        label: "施工单元",
+      },
+      header: ({ column }) => (
+        <DataTableColumnHeader column={column} title="施工单元" />
+      ),
+      cell: ({ row }) => (
+        <div className="max-w-[200px] truncate font-medium">
+          {row.getValue("engineering_unit_name")}
         </div>
       ),
       enableSorting: true,
@@ -112,7 +129,7 @@ export function createColumns(): DataTableColumn<TbmAssignmentListRow>[] {
       ),
       cell: ({ row }) => (
         <div className="max-w-[200px] truncate font-medium">
-          {row.getValue("tunnel_name")}
+          {row.getValue("project_name")}
         </div>
       ),
       enableSorting: true,

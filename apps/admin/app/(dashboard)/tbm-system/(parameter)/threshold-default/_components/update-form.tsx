@@ -18,7 +18,7 @@ import {
   updateParameterThresholdSchema,
   type UpdateParameterThresholdInput,
   type UpdateParameterThresholdOutput,
-  type ParameterThresholdListItem
+  type ThresholdWithParameter
 } from "@workspace/tbm/parameter"
 
 
@@ -32,13 +32,13 @@ import { FormSelectField } from "@/components/form/form-select-field"
 import { FormNumberField } from "@/components/form/form-number-field"
 
 interface UpdateFormProps {
-  row: ParameterThresholdListItem
+  row: ThresholdWithParameter
   onSuccess?: () => void
   onCancel?: () => void
 }
 
 function getDefaultValues(
-  row: ParameterThresholdListItem
+  row: ThresholdWithParameter
 ): UpdateParameterThresholdInput {
   return updateParameterThresholdSchema.parse(row)
 }
@@ -157,7 +157,7 @@ export default function UpdateForm({
         <FormNumberField
           control={form.control}
           name="threshold_value"
-          label="阀值"
+          label="阈值"
           step={0.001}
         />
 

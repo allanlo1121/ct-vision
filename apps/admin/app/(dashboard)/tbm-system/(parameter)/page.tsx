@@ -7,9 +7,6 @@ import { parameterRepository } from "@/lib/tbm/parameter/repository"
 import { Metadata } from "next/dist/lib/metadata/types/metadata-interface"
 
 
-import type { ParameterThresholdDefaultOptions } from "@/lib/tbm/parameter-threshold-default"
-import { dictionaryItemRepository } from "@/lib/master-data/dictionary-item/repository"
-
 export const metadata: Metadata = {
   title: ENTITY.label,
 }
@@ -23,12 +20,9 @@ interface PageProps {
 export default async function Page({ searchParams }: PageProps) {
   const { subsystemCode } = await searchParams
   const data = await parameterRepository.findAll(subsystemCode || null)
-  const severityTypeOptions =
-    await dictionaryItemRepository.findOptionsByType("5201")
 
-  const options: ParameterThresholdDefaultOptions = {
-    severityOptions: severityTypeOptions,
-  }
+
+
 
   return (
     <div className="h-full w-full flex-col">
@@ -36,7 +30,7 @@ export default async function Page({ searchParams }: PageProps) {
 
       {/* 表格 */}
 
-      <DataTableClient data={data} options={options} />
+      <DataTableClient data={data} />
     </div>
   )
 }

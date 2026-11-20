@@ -20,7 +20,7 @@ export default async function Page({ searchParams }: PageProps) {
 
   // 1. 查询当前施工任务
   const assignment =
-    await tbmAssignmentRepository.findById(assignmentId)
+    await tbmAssignmentRepository.find(assignmentId)
 
   if (!assignment) {
     return <div>施工任务不存在</div>

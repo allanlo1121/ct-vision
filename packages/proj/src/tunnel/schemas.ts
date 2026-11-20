@@ -6,7 +6,8 @@ import {
   isDisabledSchema,
   auditSchema,
   positiveIntSchema,
-  chainageSchema
+  chainageSchema,
+  ringNoSchema
 } from "@workspace/shared/schemas"
 
 /**
@@ -55,11 +56,11 @@ export const tunnelBaseSchema = z.object({
     description: "隧道的结束里程",
   }),
 
-  start_ring: positiveIntSchema.meta({
+  start_ring: ringNoSchema.meta({
     title: "起始环号",
     description: "隧道的起始环号",
   }),
-  end_ring: positiveIntSchema.meta({
+  end_ring: ringNoSchema.meta({
     title: "结束环号",
     description: "隧道的结束环号",
   }),

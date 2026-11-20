@@ -1,6 +1,7 @@
 "use client"
 
 import { type Row, type RowData } from "@tanstack/react-table"
+import { tbmAssignmentListItemSchema } from "@workspace/tbm/assignment"
 
 import { MoreHorizontal } from "lucide-react"
 import { ENTITY } from "@/lib/equip/tbm-assignment"
@@ -22,8 +23,7 @@ import { Can } from "@workspace/auth/components"
 import { toast } from "@workspace/ui/components/toast"
 import { useRouter } from "next/navigation"
 import { remove } from "@/lib/equip/tbm-assignment/action"
-import { type TbmAssignmentListRow } from "@workspace/tbm/tbm"
-// import { setApplicationDisabled ,deleteApplication } from "@/lib/system/permission/permission.action";
+
 
 interface DataTableRowActionsProps<TData extends RowData> {
   row: Row<DataTableFeatures, TData>
@@ -32,7 +32,7 @@ interface DataTableRowActionsProps<TData extends RowData> {
 export function DataTableRowActions<TData extends RowData>({
   row,
 }: DataTableRowActionsProps<TData>) {
-  const rowData = row.original as TbmAssignmentListRow
+  const rowData = tbmAssignmentListItemSchema.parse(row.original)
   const [editOpen, setEditOpen] = useState(false)
   const [isUpdating, setIsUpdating] = useState(false)
 

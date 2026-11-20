@@ -30,7 +30,6 @@ export type RealdataRow = {
 
 export type RealdataQueryBase = {
   tbmCode: string
-  assignmentId: string
   parameterCodes: string[]
 }
 
@@ -40,6 +39,7 @@ export type FindByTimeRangeInput = RealdataQueryBase & {
 }
 
 export type FindByRingRangeInput = RealdataQueryBase & {
+  assignmentId: string
   startRing: number
   endRing: number
 }
@@ -102,7 +102,6 @@ export const realdataRepository = {
   ): Promise<RealdataRow[]> {
     const {
       tbmCode,
-      assignmentId,
       parameterCodes,
       startAt,
       endAt,
@@ -129,7 +128,6 @@ export const realdataRepository = {
       .schema("tbm")
       .from(tableName)
       .select(columns)
-      .eq("assignment_id", assignmentId)
       .gte("sampled_at", startAt)
       .lte("sampled_at", endAt)
       .order("sampled_at", { ascending: true })

@@ -1,7 +1,7 @@
 import { z } from "zod"
 import { nameSchema, serialIdSchema, timestampSchema } from "@workspace/shared"
 import { aggregationSchema } from "./enum"
-import { parameterBaseSchema } from "../schemas";
+import { parameterBaseSchema } from "../schema";
 import { severitySchema } from "../enum";
 
 
@@ -20,16 +20,20 @@ export const parameterControlDefaultRuleBaseSchema = z.object({
 
     severity: severitySchema,
 
-    is_enabled: z.boolean()
+
 })
 
 // 数据库完整 Schema
 export const parameterControlDefaultRuleSchema =
     parameterControlDefaultRuleBaseSchema.safeExtend({
         id: serialIdSchema,
-        created_at: timestampSchema,
-        updated_at: timestampSchema,
+        is_enabled: z.boolean()
     })
+
+export const parameterControlDefaultRuleWithAuditSchema = parameterControlDefaultRuleSchema.safeExtend({
+    created_at: timestampSchema,
+    updated_at: timestampSchema,
+})
 
 // 新增 Schema
 export const createParameterControlDefaultRuleSchema =
@@ -128,13 +132,11 @@ export const parameterControlDefaultRuleListItemSchema = parameterControlDefault
     min_value: z.number().nullable(),
     max_value: z.number().nullable(),
     parameter_name: nameSchema,
-    is_enabled: z.boolean().nullable(),    
+    is_enabled: z.boolean().nullable(),
     ...parameterBaseSchema.omit({
         code: true,
         name: true,
         description: true,
-        is_realdata_enabled: true,
-        is_disabled: true
     }).shape
 })
 

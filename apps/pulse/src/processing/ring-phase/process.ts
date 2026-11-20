@@ -1,17 +1,43 @@
-import { CreateProcessingErrorInput, CreateRingPhaseRecordInput } from "@workspace/tbm/runtime"
-import { TbmPhaseType } from "@workspace/tbm/runtime"
+
+import {
+  CreateRingPhaseRecordInput
+} from "@workspace/tbm/assignment"
+
 import { ringPhaseRecordRepository } from "./repository"
 import { pulseEventBus } from "../../notification/event-bus"
-import { processingErrorRepository } from "../processing-error"
+import { ProcessingErrorCode, reportProcessingError } from "../processing-error"
 import { TbmAssignmentContext } from "@workspace/tbm/tbm"
+import { TbmParameterValues } from "../../types"
+import { toNumber, toBoolean } from "../../utils"
+import { resolvePhaseType } from "./utils"
+import { ProcessRingPhaseResult } from "./types"
 
 export async function processRingPhase(
   assignment: TbmAssignmentContext,
   ringNo: number,
-  tbmPhaseType: TbmPhaseType,
-  sampledAt: string,
-  chainage: number | null
-): Promise<void> {
+  values: TbmParameterValues,
+  sampledAt: string
+): Promise<ProcessRingPhaseResult> {
+
+  const chainage = toNumber(values?.s100100005)
+  const excavationMode = toBoolean(values?.b000000001)
+  const segmentErectionMode = toBoolean(values?.b000000002)
+
+  const tbmPhaseType = resolvePhaseType(excavationMode, segmentErectionMode)
+
+
+  if (tbmPhaseType === "unknown") {
+    await reportProcessingError({
+      tbmCode: assignment.tbm_code,
+      assignment,
+      errorCode: "UNKNOWN_TBM_PHASE" as ProcessingErrorCode,
+      errorMessage:
+        `未知盾构机: ${assignment.tbm_code}, 环号: ${ringNo}, 阶段类型未知`,
+    })
+  }
+
+
+
   // 1. 获取环数据
   const { tbm_code: tbmCode, id: assignmentId } = assignment
   const input: CreateRingPhaseRecordInput = {
@@ -25,44 +51,44 @@ export async function processRingPhase(
 
   // 2. 调用存储过程处理环数据
   const res = await ringPhaseRecordRepository.apply(input)
-  console.log("processRingPhase result", tbmCode, res)
+  // console.log("processRingPhase result", tbmCode, res)
 
 
 
 
   if (res.error) {
-    const processingErrorInput: CreateProcessingErrorInput = {
-      tbm_code: input.tbm_code,
-      assignment_id: input.assignment_id,
-      error_code: res.error,
-      error_message:
-        res.error === "ring_rollback"
-          ? `环号回退：${res.previousRing} → ${input.ring_no}`
-          : `阶段或环号处理异常：${res.error}`,
-      occurred_at: input.started_at
-
-    }
-    const processingError = await processingErrorRepository.create(processingErrorInput)
-    pulseEventBus.publish({
-      type: "ring.error",
-      assignment: assignment,
-      errorId: processingError.id,
-      tbmCode: input.tbm_code,
-      ringNo: input.ring_no,
-      error: res.error,
-      occurredAt: input.started_at,
+    await reportProcessingError({
+      tbmCode: assignment.tbm_code,
+      assignment,
+      errorCode: "RING_NO_ROLLBACK" as ProcessingErrorCode,
+      errorMessage:
+        `环号回退: ${res.previousRing} → ${ringNo}`,
     })
-    return
+
+    return {
+      valid: false,
+      phaseType: tbmPhaseType,
+      chainage: chainage!,
+      errorCode: "RING_NO_ROLLBACK" as ProcessingErrorCode
+    }
   }
 
-  if (!res.inserted || !res.recordId) return
+  if (!res.inserted || !res.recordId) return {
+    valid: true,
+    phaseType: tbmPhaseType,
+    chainage: chainage!
+  }
 
   // 首次初始化，不产生变化事件
   if (
     res.previousRing === null ||
     res.previousPhase === null
   ) {
-    return
+    return {
+      valid: true,
+      phaseType: tbmPhaseType,
+      chainage: chainage!
+    }
   }
 
   // 环号变化
@@ -90,5 +116,26 @@ export async function processRingPhase(
       currentPhase: input.tbm_phase_type,
       occurredAt: input.started_at,
     })
+  }
+
+  if (ringNo - res.previousRing > 3) {
+    await reportProcessingError({
+      tbmCode: assignment.tbm_code,
+      assignment,
+      errorCode: "RING_NO_JUMP" as ProcessingErrorCode,
+      errorMessage:
+        `环号异常跳跃: ${res.previousRing} → ${ringNo}`,
+    })
+    return {
+      valid: false,
+      phaseType: tbmPhaseType,
+      chainage: chainage!,
+      errorCode: "RING_NO_JUMP" as ProcessingErrorCode
+    }
+  }
+  return {
+    valid: true,
+    phaseType: tbmPhaseType,
+    chainage: chainage!
   }
 }

@@ -5,7 +5,7 @@ import {
     getTbmAssignmentDetailSchema,
     tbmAssignmentDetailResultSchema,
     type GetTbmAssignmentDetailInput
-} from "@workspace/tbm/tbm"
+} from "@workspace/tbm"
 
 
 export async function getTbmAssignmentDetails(
@@ -48,7 +48,7 @@ export async function getTbmAssignmentDetails(
 
     if (error) throw error
 
-    console.log("getTbmAssignmentDetails",data,error)
+    console.log("getTbmAssignmentDetails", data, error)
 
     const items = tbmAssignmentDetailSchema.array().parse(data ?? [])
 

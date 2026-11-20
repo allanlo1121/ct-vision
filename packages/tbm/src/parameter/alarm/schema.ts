@@ -3,13 +3,13 @@ import {
   serialIdSchema,
   codeSchema,
   uuidSchema,
-  ringSchema,
+  ringNoSchema,
   tbmCodeSchema,
   timestampSchema,
   ApiSuccessSchema
 } from "@workspace/shared/schemas"
 
-import { parameterRuleSnapshotSchema, thresholdRuleSchema } from "../threshold"
+import {  thresholdRuleSchema } from "../threshold"
 import { severitySchema } from "../enum"
 
 /**
@@ -21,7 +21,7 @@ export const parameterAlarmBaseSchema = z.object({
 
   assignment_id: uuidSchema,
 
-  ring_no: ringSchema,
+  ring_no: ringNoSchema,
 
   chainage: z.number().nullable(),
 

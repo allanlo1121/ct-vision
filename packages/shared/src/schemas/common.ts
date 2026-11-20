@@ -20,16 +20,38 @@ export const emptyToNull = (value: unknown) => {
 
 //正整数
 export const positiveIntSchema = z
-.number()
-.int()
-.positive()
+  .number()
+  .int()
+  .positive()
 
 export const nonNegativeIntSchema = z.int().nonnegative()
 
-export const ringSchema = z.int32().nonnegative()
+
 
 
 export const jsonObjectSchema = z.record(
   z.string(),
   z.json()
 )
+
+export const reviewStatusSchema = z.enum([
+  'pending',
+  'confirmed',
+  'rejected'
+])
+
+export type ReviewStatus = z.infer<typeof reviewStatusSchema>
+
+export const reviewStatusLabels = {
+  pending: "待审核",
+  confirmed: "已确认",
+  rejected: "已拒绝"
+} as const as Record<ReviewStatus, string>
+
+
+
+export const reviewStatusOptions =
+  reviewStatusSchema.options.map((value) => ({
+    value,
+    label: reviewStatusLabels[value],
+  }))

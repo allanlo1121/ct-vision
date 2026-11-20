@@ -7,9 +7,8 @@ import { toast } from "@workspace/ui/components/toast"
 import { useRouter } from "next/navigation"
 import type { z } from "zod"
 import {
-  type CodeNameOption,
   parameterDataTypeOptions,
-} from "@workspace/shared"
+} from "@workspace/tbm/parameter"
 
 import {
   Field,

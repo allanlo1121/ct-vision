@@ -1,5 +1,5 @@
 import { pulseEventBus } from "./event-bus"
-import { handleAlarmDetected } from "./handlers/alarm"
+import { handleAlarmDetected, handleAlarmSuspicious } from "./handlers/alarm"
 import { handlePhaseChanged } from "./handlers/phase"
 import { handleRingError, handleRingChanged } from "./handlers/ring"
 import type { PulseEvent } from "./types"
@@ -36,6 +36,10 @@ export class NotificationEngine {
             case "alarm.detected":
                 await handleAlarmDetected(event)
                 console.log("[Notification] Alarm:", event)
+                break
+            case "alarm.suspicious":
+                await handleAlarmSuspicious(event)
+                console.log("[Notification] Alarm Suspicious:", event)
                 break
 
             case "ring.changed":

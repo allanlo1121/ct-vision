@@ -5,12 +5,10 @@ import { DataTable } from "@/components/data-table/data-table"
 import { createColumns } from "./columns"
 import { DataTableToolbar } from "./data-table-toolbar"
 
-
-
-import { TbmAssignmentListRow } from "@workspace/tbm/tbm"
+import { TbmAssignmentListItem } from "@workspace/tbm/assignment"
 
 interface Props {
-  data: TbmAssignmentListRow[]
+  data: TbmAssignmentListItem[]
   tbmCode: string | null
 }
 

@@ -5,11 +5,11 @@ import { DataTable } from "@/components/data-table/data-table"
 import { createColumns } from "./columns"
 import { DataTableToolbar } from "./data-table-toolbar"
 
-import type { ParameterThresholdListItem } from "@workspace/tbm/parameter"
+import type { ThresholdWithParameter } from "@workspace/tbm/parameter"
 
 
 interface Props {
-  data: ParameterThresholdListItem[]
+  data: ThresholdWithParameter[]
 
 }
 

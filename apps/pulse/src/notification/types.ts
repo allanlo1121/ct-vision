@@ -1,17 +1,35 @@
-import { TbmPhaseType } from "@workspace/tbm/runtime"
+import { TbmPhaseType } from "@workspace/tbm/assignment"
 import { TbmAssignmentContext } from "@workspace/tbm/tbm"
-import type { ThresholdRule } from "@workspace/tbm/parameter"
+import type { Severity, ThresholdRule } from "@workspace/tbm/parameter"
+import { ParameterContext } from "../context/parameter/types"
 
 export type PulseEvent =
     | {
         type: "alarm.detected"
         assignment: TbmAssignmentContext
+        parameter: ParameterContext
+        ringNo: number
+        chainage: number | null
         tbmCode: string
         alarmId: number
         parameterCode: string
-        value:number
+        value: number
         rule: ThresholdRule
-        severity: number
+        severity: Severity
+        occurredAt: string
+    }
+    | {
+        type: "alarm.suspicious"
+        assignment: TbmAssignmentContext
+        parameter: ParameterContext
+        ringNo: number
+        chainage: number | null
+        tbmCode: string
+        alarmId: number
+        parameterCode: string
+        value: number
+        rule: ThresholdRule
+        severity: Severity
         occurredAt: string
     }
     | {
@@ -38,7 +56,15 @@ export type PulseEvent =
         assignment: TbmAssignmentContext
         errorId: number
         tbmCode: string
-        ringNo: number
+        ringNo: number | null
+        error: string
+        occurredAt: string
+    }
+    | {
+        type: "processing.error"
+        assignment?: TbmAssignmentContext
+        errorId: number
+        tbmCode: string
         error: string
         occurredAt: string
     }

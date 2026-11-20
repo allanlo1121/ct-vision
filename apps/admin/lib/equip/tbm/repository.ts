@@ -9,9 +9,9 @@ import type {
   UpdateTbmInput,
   Tbm,
   ImportTbmInput,
-} from "@workspace/tbm/tbm"
+} from "@workspace/tbm"
 
-import { tbmSchema } from "@workspace/tbm/tbm"
+import { tbmSchema } from "@workspace/tbm"
 
 export const tbmRepository: TbmRepository = {
   async findByCode(code: string): Promise<Tbm | null> {
@@ -42,7 +42,7 @@ export const tbmRepository: TbmRepository = {
 
     assertNoError(error)
 
-    return data
+    return data ? tbmSchema.parse(data) : null
   },
 
   async findAll(): Promise<Tbm[]> {

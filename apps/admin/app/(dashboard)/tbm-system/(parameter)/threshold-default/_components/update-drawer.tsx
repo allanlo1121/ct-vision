@@ -10,10 +10,10 @@ import {
 import { ENTITY } from "@/lib/tbm/parameter-threshold"
 
 import UpdateForm from "./update-form"
-import type { ParameterThresholdListItem } from "@workspace/tbm/parameter"
+import type { ThresholdWithParameter } from "@workspace/tbm/parameter"
 
 interface UpdateDrawerProps {
-  row: ParameterThresholdListItem
+  row: ThresholdWithParameter
   open: boolean
   onOpenChange: (open: boolean) => void
 }
@@ -29,7 +29,7 @@ export function UpdateDrawer({
         <div className="mx-auto w-full max-w-3xl">
           <DrawerHeader>
             <DrawerTitle>
-              更新{ENTITY.label}-{row.parameter_code}-{row.parameter_name}
+              更新{ENTITY.label}-{row.parameter_code}-{row.parameter?.name}
             </DrawerTitle>
             <DrawerDescription>
               修改{ENTITY.label}的基本信息及状态。

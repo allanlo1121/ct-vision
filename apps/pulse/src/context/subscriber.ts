@@ -3,7 +3,7 @@ import type { RealtimeChannel } from "@supabase/supabase-js"
 
 import { supabase } from "../db/supabase"
 import { tbmAssignmentEngine } from "./assignment/engine"
-import { thresholdEngine } from "./threshold/engine"
+import { parameterEngine } from "./parameter/engine"
 
 
 
@@ -110,13 +110,13 @@ export class TbmRealtimeSubscriber {
 
           if (typeof assignmentId !== "string") {
             void this.refresh("threshold", () =>
-              thresholdEngine.start()
+             parameterEngine.start()
             )
             return
           }
 
           void this.refresh("threshold", () =>
-            thresholdEngine.refreshByAssignmentId(assignmentId)
+            parameterEngine.refreshByAssignmentId(assignmentId)
           )
         }
       )
@@ -139,7 +139,7 @@ export class TbmRealtimeSubscriber {
           })
 
           void this.refresh("threshold", () =>
-            thresholdEngine.start()
+            parameterEngine.start()
           )
         }
       )
@@ -177,7 +177,7 @@ export class TbmRealtimeSubscriber {
           )
 
           void this.refresh("threshold", () =>
-            thresholdEngine.start()
+            parameterEngine.start()
           )
           return
         }

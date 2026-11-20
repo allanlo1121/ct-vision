@@ -1,5 +1,5 @@
 import { z } from "zod"
-import { serialIdSchema, timestampSchema, uuidSchema, ringSchema } from "@workspace/shared"
+import { serialIdSchema, timestampSchema, uuidSchema, ringNoSchema } from "@workspace/shared"
 import { aggregationSchema } from "./enum"
 
 
@@ -12,8 +12,8 @@ export const assignmentParameterControlRuleBaseSchema = parameterControlDefaultR
 }).safeExtend({
 
     assignment_id: uuidSchema,
-    start_ring: ringSchema,
-    end_ring: ringSchema,
+    start_ring: ringNoSchema,
+    end_ring: ringNoSchema,
     tbm_parameter_id: serialIdSchema,
 })
 
@@ -98,8 +98,8 @@ export const importAssignmentParameterControlRuleSchema =
     parameterControlDefaultRuleBaseSchema.omit({
         parameter_code: true
     }).safeExtend({
-        start_ring: ringSchema,
-        end_ring: ringSchema
+        start_ring: ringNoSchema,
+        end_ring: ringNoSchema
     })
 
 

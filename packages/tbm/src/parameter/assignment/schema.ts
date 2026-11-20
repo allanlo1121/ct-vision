@@ -70,7 +70,7 @@ export type ImportParameterBindingOutput = z.output<
 >
 
 
-import { tbmParameterBaseSchema } from "../tbm-parameter.schemas";
+import { tbmParameterBaseSchema } from "../tbm-parameter";
 
 export const assignmentParameterWithBaseSchema =
     tbmParameterBaseSchema.extend({

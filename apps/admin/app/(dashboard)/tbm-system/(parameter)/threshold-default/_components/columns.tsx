@@ -4,7 +4,7 @@ import { ColumnDef, createColumnHelper, RowData } from "@tanstack/react-table"
 
 import { Checkbox } from "@workspace/ui/components/checkbox"
 
-import { type ParameterThresholdListItem } from "@workspace/tbm/parameter"
+import { type ThresholdWithParameter } from "@workspace/tbm/parameter"
 import { DataTableColumnHeader } from "@/components/data-table/data-table-column-header"
 import { type DataTableFeatures } from "@/components/data-table/data-table-features"
 import { DataTableRowActions } from "./data-table-row-actions"
@@ -18,13 +18,13 @@ export type DataTableColumn<TData extends RowData> = ColumnDef<
   any
 >
 
-export function createColumns(): DataTableColumn<ParameterThresholdListItem>[] {
+export function createColumns(): DataTableColumn<ThresholdWithParameter>[] {
 
 
   // Use `accessor` for data columns and `display` for columns without one.
   const columnHelper = createColumnHelper<
     DataTableFeatures,
-    ParameterThresholdListItem
+    ThresholdWithParameter
   >()
 
   return columnHelper.columns([
@@ -67,20 +67,22 @@ export function createColumns(): DataTableColumn<ParameterThresholdListItem>[] {
       enableHiding: false,
     }),
 
-    columnHelper.accessor("parameter_name", {
+    columnHelper.accessor((row) => row.parameter?.name, {
+      id: "parameter_name",
       meta: {
-        label: "名称",
+        label: "参数名称",
       },
       header: ({ column }) => (
         <DataTableColumnHeader column={column} title="名称" />
       ),
-      cell: ({ row }) => (
-        <div className="max-w-[200px] truncate font-medium">{row.getValue("parameter_name")}</div>
+      cell: ({ getValue }) => (
+        <div className="max-w-[200px] truncate font-medium">{getValue()}</div>
       ),
       enableSorting: true,
       enableHiding: false,
     }),
-    columnHelper.accessor("unit", {
+    columnHelper.accessor((row) => row.parameter?.unit, {
+      id: "unit",
       meta: {
         label: "单位",
       },
@@ -151,21 +153,6 @@ export function createColumns(): DataTableColumn<ParameterThresholdListItem>[] {
         <div className="max-w-[200px] truncate font-medium">
           {row.getValue("reference_value")}
         </div>
-      ),
-      enableSorting: true,
-      enableHiding: false,
-    }),
-
-    columnHelper.accessor("sort_order", {
-
-      meta: {
-        label: "排序",
-      },
-      header: ({ column }) => (
-        <DataTableColumnHeader column={column} title="排序" />
-      ),
-      cell: ({ row }) => (
-        <div className="max-w-[200px] truncate font-medium">{row.getValue("sort_order")}</div>
       ),
       enableSorting: true,
       enableHiding: false,

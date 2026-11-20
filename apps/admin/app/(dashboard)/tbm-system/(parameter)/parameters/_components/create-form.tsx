@@ -8,9 +8,8 @@ import { useRouter } from "next/navigation"
 import * as z from "zod"
 
 import {
-  type CodeNameOption,
   parameterDataTypeOptions,
-} from "@workspace/shared"
+} from "@workspace/tbm/parameter"
 
 import {
   Field,

@@ -6,3 +6,7 @@ export const chainageSchema = z.number().meta({
 })
 
 export type Chainage = z.infer<typeof chainageSchema>
+
+export const ringNoSchema = z.int32().nonnegative()
+
+export type RingNo = z.infer<typeof ringNoSchema>

@@ -1,23 +1,23 @@
 
 import { createClient } from "@workspace/supabase/server"
+import type { AdminParameterThresholdRepository } from "./interface"
 import { assertNoError } from "@workspace/supabase/errors"
 import { AppError } from "@workspace/errors"
-import { fetchAllPages } from "@workspace/supabase/utils"
+
 
 import {
   type ParameterThreshold,
-  type ParameterThresholdRepository,
   type CreateParameterThresholdInput,
   type UpdateParameterThresholdInput,
-  type ParameterThresholdListItem,
+  type ThresholdWithParameter,
   parameterThresholdSchema,
-  parameterThresholdListItemSchema
+  thresholdWithParameterSchema
 } from "@workspace/tbm/parameter"
 
 import { ENTITY } from "./constants"
 
-export const parameterThresholdRepository: ParameterThresholdRepository = {
-  async findById(id: number): Promise<ParameterThreshold | null> {
+export const parameterThresholdRepository: AdminParameterThresholdRepository = {
+  async find(id: number): Promise<ParameterThreshold | null> {
     const supabase = await createClient()
 
     const { data, error } = await supabase
@@ -32,44 +32,6 @@ export const parameterThresholdRepository: ParameterThresholdRepository = {
     return data ? parameterThresholdSchema.parse(data) : null
   },
 
-  async findByParameterCode(
-    parameterCode: string
-  ): Promise<ParameterThreshold[]> {
-    const supabase = await createClient()
-
-    const { data, error } = await supabase
-      .schema("tbm")
-      .from("parameter_thresholds")
-      .select("*")
-      .eq("parameter_code", parameterCode)
-
-    assertNoError(error)
-
-    return parameterThresholdSchema.array().parse(data ?? [])
-  },
-
-
-  async listBySubsystem(
-    subsystemCode: string | null = null
-  ): Promise<ParameterThresholdListItem[]> {
-    const supabase = await createClient()
-
-    let query = supabase
-      .schema("tbm")
-      .from("v_parameter_thresholds")
-      .select("*")
-
-    if (subsystemCode) {
-      query = query.eq("subsystem_code", subsystemCode)
-    }
-
-    const { data, error } = await query
-      .order("sort_order", { ascending: true })
-
-    assertNoError(error)
-
-    return parameterThresholdListItemSchema.array().parse(data ?? [])
-  },
 
   async create(input: CreateParameterThresholdInput): Promise<void> {
     const supabase = await createClient()
@@ -114,18 +76,6 @@ export const parameterThresholdRepository: ParameterThresholdRepository = {
       })
     }
   },
-  async upsertMany(inputs): Promise<void> {
-    if (inputs.length === 0) return
-    const supabase = await createClient()
-    const { error } = await supabase
-      .schema("tbm")
-      .from("parameter_thresholds")
-      .upsert(inputs, {
-        onConflict: "parameter_code,severity",
-      })
-
-    assertNoError(error)
-  },
 
   async delete(id: number): Promise<void> {
     const supabase = await createClient()
@@ -138,5 +88,34 @@ export const parameterThresholdRepository: ParameterThresholdRepository = {
 
     assertNoError(error)
   },
+
+  async listBySubsystem(
+    subsystemCode: string | null = null
+  ): Promise<ThresholdWithParameter[]> {
+    const supabase = await createClient()
+
+    let query = supabase
+      .schema("tbm")
+      .from("parameter_thresholds")
+      .select(`
+      *,
+      parameter:parameters!inner(*)
+    `)
+
+    if (subsystemCode) {
+      query = query.eq("parameter.subsystem_code", subsystemCode)
+    }
+
+    const { data, error } = await query
+      .order("sort_order", {
+        referencedTable: "parameter",
+        ascending: true,
+      })
+
+    assertNoError(error)
+
+    return thresholdWithParameterSchema.array().parse(data ?? [])
+  }
+
 }
 

@@ -47,45 +47,6 @@ export async function update(
     }
 }
 
-export async function upsertMany(
-    inputs: CreateParameterThresholdInput[]
-): Promise<ActionResult> {
-    try {
-        await parameterThresholdRepository.upsertMany(inputs)
-
-        return {
-            success: true,
-            data: undefined,
-        }
-    } catch (error) {
-        return {
-            success: false,
-            message: (error as Error).message,
-            code: `UPSERT_${ENTITY.code}_FAILED`,
-        }
-    }
-}
-
-// export async function setDisabled(
-//     id: number,
-//     input: { is_disabled: boolean }
-// ): Promise<ActionResult> {
-//     try {
-//         await parameterThresholdRepository.update(id, input)
-
-//         return {
-//             success: true,
-//             data: undefined,
-//         }
-//     } catch (error) {
-//         return {
-//             success: false,
-//             message: (error as Error).message,
-//             code: `SETDISABLED_${ENTITY.code}_FAILED`,
-//         }
-//     }
-// }
-
 export async function remove(
     id: number
 ): Promise<ActionResult> {

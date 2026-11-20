@@ -11,10 +11,10 @@ import { ENTITY } from "@/lib/equip/tbm-assignment"
 
 import UpdateForm from "./update-form"
 
-import type { TbmAssignmentListRow } from "@workspace/tbm/tbm"
+import type { TbmAssignmentListItem } from "@workspace/tbm/assignment"
 
 interface UpdateDrawerProps {
-  row: TbmAssignmentListRow
+  row: TbmAssignmentListItem
   open: boolean
   onOpenChange: (open: boolean) => void
 }

@@ -23,18 +23,15 @@ import { Can } from "@workspace/auth/components"
 import { toast } from "@workspace/ui/components/toast"
 import { useRouter } from "next/navigation"
 import { remove, setDisabled,setSave } from "@/lib/tbm/parameter/action"
-import type { ParameterThresholdDefaultOptions } from "@/lib/tbm/parameter-threshold-default"
-import { CreateDrawer as CreateThresholdDrawer } from "../../threshold-default/_components/create-drawer"
+
 // import { setApplicationDisabled ,deleteApplication } from "@/lib/system/permission/permission.action";
 
 interface DataTableRowActionsProps<TData extends RowData> {
   row: Row<DataTableFeatures, TData>
-  options: ParameterThresholdDefaultOptions
 }
 
 export function DataTableRowActions<TData extends RowData>({
-  row,
-  options,
+  row
 }: DataTableRowActionsProps<TData>) {
   const rowData = parameterSchema.parse(row.original)
   const [editOpen, setEditOpen] = useState(false)
@@ -181,9 +178,6 @@ export function DataTableRowActions<TData extends RowData>({
             <DropdownMenuItem onClick={() => setEditOpen(true)}>
               编辑
             </DropdownMenuItem>
-            <DropdownMenuItem onClick={() => setCreateThresholdOpen(true)}>
-              创建阀值
-            </DropdownMenuItem>
           </Can>
 
           <Can permission={{ module: "master_data", action: "write" }}>
@@ -213,12 +207,7 @@ export function DataTableRowActions<TData extends RowData>({
         open={editOpen}
         onOpenChange={setEditOpen}
       />
-      <CreateThresholdDrawer
-        row={rowData}
-        options={options.severityOptions}
-        open={createThresholdOpen}
-        onOpenChange={setCreateThresholdOpen}
-      />
+
     </>
   )
 }

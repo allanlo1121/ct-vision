@@ -1,6 +1,6 @@
-import type { TbmAssignmentListRow } from "@workspace/tbm/tbm"
+import type { TbmAssignmentListItem } from "@workspace/tbm/assignment"
 
 export type TbmAssignmentSidebarItem = Pick<
-    TbmAssignmentListRow,
+    TbmAssignmentListItem,
     "id" | "tbm_code" | "tbm_name" | "tunnel_name"
 >

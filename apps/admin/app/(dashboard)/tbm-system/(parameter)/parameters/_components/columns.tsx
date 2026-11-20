@@ -15,8 +15,8 @@ import { routes } from "@/lib/routes/routers"
 import {
   parameterDataTypeLabels,
   type ParameterDataType,
-} from "@workspace/shared"
-import type { ParameterThresholdDefaultOptions } from "@/lib/tbm/parameter-threshold-default"
+} from "@workspace/tbm/parameter"
+
 
 export type DataTableColumn<TData extends RowData> = ColumnDef<
   DataTableFeatures,
@@ -25,7 +25,6 @@ export type DataTableColumn<TData extends RowData> = ColumnDef<
 >
 
 export function createColumns(
-  options: ParameterThresholdDefaultOptions
 ): DataTableColumn<Parameter>[] {
   // Use `accessor` for data columns and `display` for columns without one.
   const columnHelper = createColumnHelper<DataTableFeatures, Parameter>()
@@ -274,7 +273,7 @@ export function createColumns(
     columnHelper.display({
       id: "actions",
       cell: ({ row }) => (
-        <DataTableRowActions row={row} options={options} />
+        <DataTableRowActions row={row} />
       ),
     }),
   ])

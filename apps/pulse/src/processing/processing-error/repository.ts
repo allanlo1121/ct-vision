@@ -7,7 +7,7 @@ import {
   type CreateProcessingErrorInput,
   type ProcessingError,
   processingErrorSchema,
-} from "@workspace/tbm/runtime"
+} from "@workspace/tbm/assignment"
 
 export const processingErrorRepository: Pick<
   ProcessingErrorRepository,
@@ -23,7 +23,7 @@ export const processingErrorRepository: Pick<
       .maybeSingle()
     assertNoError(error)
 
-    console.log("ApplyRingPhaseResult",data)
+    console.log("CreateProcessingErrorResult", data)
 
     return processingErrorSchema.parse(data)
   },

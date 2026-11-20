@@ -1,0 +1,133 @@
+// Repository for fetching threshold rules by TBM codes
+import { supabase } from "../../db/supabase"
+import { assertNoError } from "@workspace/supabase/errors"
+import type { ParameterRepository, NotificationPolicyRepository } from "./interface"
+import type { TbmCode } from "@workspace/tbm"
+import type { TbmParameterWithBase, NotificationPolicyBase, AnomalyRuleBindingItem } from "@workspace/tbm/parameter"
+import { tbmParameterWithBaseSchema, anomalyRuleBindingListSchema } from "@workspace/tbm/parameter"
+
+
+import type { TbmThresholdRuleListItem } from "@workspace/tbm/parameter"
+import { tbmThresholdRuleListItemSchema, notificationPolicyBaseSchema, type ParameterCode } from "@workspace/tbm/parameter"
+
+export const thresholdRuleRepository = {
+
+  async findByTbmCodes(
+    tbmCodes: string[]
+  ): Promise<TbmThresholdRuleListItem[]> {
+    if (tbmCodes.length === 0) return []
+
+
+
+    const { data, error } = await supabase
+      .schema("tbm")
+      .rpc("get_active_parameter_threshold_rules", {
+        p_tbm_codes: tbmCodes,
+      })
+
+    assertNoError(error)
+
+    return tbmThresholdRuleListItemSchema.array().parse(data ?? [])
+  },
+}
+
+
+export const parameterRepository: ParameterRepository = {
+  async listProcessingEnabled(
+    tbmCodes: TbmCode[]
+  ): Promise<TbmParameterWithBase[]> {
+    if (tbmCodes.length === 0) return []
+
+    const { data, error } = await supabase
+      .schema("tbm")
+      .from("tbm_parameters")
+      .select(`
+      tbm_code,
+      parameter_code,
+      custom_name,
+      custom_unit,
+      value_max,
+      value_min,
+      parameter:parameters!inner(
+        code,
+        name,
+        subsystem_code,
+        unit,
+        data_type,
+        digits,
+        min_change_value,
+        max_report_interval_ms,
+        sort_order
+      )
+    `)
+      .in("tbm_code", tbmCodes)
+      .eq("parameter.is_alarm_enabled", true)
+      .eq("parameter.is_disabled", false)
+
+    assertNoError(error)
+
+    return tbmParameterWithBaseSchema.array().parse(data ?? [])
+  }
+
+}
+
+
+export const notificationPolicyRepository = {
+  async findApplicable(
+    tbmCodes: TbmCode[],
+    parameterCodes: ParameterCode[]
+  ): Promise<NotificationPolicyBase[]> {
+    if (tbmCodes.length === 0 || parameterCodes.length === 0) {
+      return []
+    }
+
+    const { data, error } = await supabase
+      .schema("tbm")
+      .from("parameter_notification_policies")
+      .select("*")
+      .in("parameter_code", parameterCodes)
+      .or(`tbm_code.is.null,tbm_code.in.(${tbmCodes.join(",")})`)
+      .eq("is_disabled", false)
+
+    assertNoError(error)
+
+    return notificationPolicyBaseSchema.array().parse(data ?? [])
+  },
+}
+
+
+export const anomalyRuleRepository = {
+
+  async findByParameterCodes(
+    parameterCodes: ParameterCode[]
+  ): Promise<AnomalyRuleBindingItem[]> {
+    if (parameterCodes.length === 0) return []
+
+    const { data, error } = await supabase
+      .schema("tbm")
+      .from("parameter_anomaly_rule_bindings")
+      .select(`
+      parameter_code,
+      sort_order,
+      rule:parameter_anomaly_rules!inner (
+        id,
+        name,
+        rule_type,
+        window_ms,
+        min_samples,
+        config,
+        is_enabled,
+        remark
+      )
+    `)
+      .in("parameter_code", parameterCodes)
+      .eq("is_enabled", true)
+      .eq("rule.is_enabled", true)
+      .order("parameter_code")
+      .order("sort_order", { ascending: true })
+
+    assertNoError(error)
+
+    return anomalyRuleBindingListSchema.parse(data ?? [])
+  }
+}

@@ -2,9 +2,9 @@
 import { z } from "zod"
 import {
   uuidSchema,
-  masterDataCodeSchema,
-  ringSchema
+  ringNoSchema
 } from "@workspace/shared/schemas"
+import { severitySchema } from "../parameter"
 
 export const parameterAlarmPayloadSchema = z.object({
   // 设备
@@ -20,12 +20,10 @@ export const parameterAlarmPayloadSchema = z.object({
   parameter_code: z.string(),
   parameter_name: z.string(),
   parameter_unit: z.string().nullable(),
-  severity_code: masterDataCodeSchema,
-  severity_name: z.string(),
-
+  severity: severitySchema,
   // 报警数据
   alarm_value: z.number(),
-  ring_no: ringSchema,
+  ring_no: ringNoSchema,
   chainage: z.number().nullable(),
 })
 

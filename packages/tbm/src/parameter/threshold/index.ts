@@ -1,5 +1,5 @@
 export * from "./default.schema"
 export * from "./default.repository"
 export * from "./enum"
-export * from "./schemas"
+export * from "./schema"
 export * from "./repository"

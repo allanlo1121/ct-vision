@@ -1,7 +1,7 @@
 
 import { supabase } from "../db/supabase"
 import { resolveTbmCodes } from "../services/resolve-tbm-codes"
-import { getRingPhaseSchema, ringPhaseResultSchema, type GetRingPhaseInput } from "@workspace/tbm/ring"
+import { getRingPhaseSchema, ringPhaseResultSchema, type GetRingPhaseInput } from "@workspace/tbm/assignment"
 
 
 export async function getRingPhase(

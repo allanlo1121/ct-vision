@@ -1,17 +1,6 @@
 import { z } from "zod"
 
 
-
-// TBM 参数编码
-export const parameterCodeSchema = z
-  .string()
-  .regex(/^[a-z][0-9]{9}$/)
-
-export type ParameterCode = z.infer<typeof parameterCodeSchema>
-
-
-
-
 export const tbmPhaseChangeTypeSchema = z.enum([
   "initialized",
   "unchanged",
@@ -101,27 +90,3 @@ export const parameterAlarmChangeTypeOptions =
     label: parameterAlarmChangeTypeLabels[value],
   }))
 
-export const parameterDataTypeSchema = z.enum([
-  "boolean",
-  "double",
-  "integer"
-])
-
-export type ParameterDataType = z.infer<
-  typeof parameterDataTypeSchema
->
-
-export const parameterDataTypeLabels: Record<
-  ParameterDataType,
-  string
-> = {
-  boolean: "布尔值",
-  double: "浮点小数",
-  integer: "整数"
-}
-
-export const parameterDataTypeOptions =
-  parameterDataTypeSchema.options.map((value) => ({
-    value,
-    label: parameterDataTypeLabels[value],
-  }))

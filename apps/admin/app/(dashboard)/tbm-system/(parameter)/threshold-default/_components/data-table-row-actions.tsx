@@ -16,7 +16,7 @@ import {
   DropdownMenuTrigger,
 } from "@workspace/ui/components/dropdown-menu"
 
-import { parameterThresholdListItemSchema } from "@workspace/tbm/parameter"
+import { thresholdWithParameterSchema } from "@workspace/tbm/parameter"
 import { type DataTableFeatures } from "@/components/data-table/data-table-features"
 import { UpdateDrawer } from "./update-drawer"
 import { CreateDrawer } from "./create-drawer"
@@ -37,7 +37,7 @@ interface DataTableRowActionsProps<TData extends RowData> {
 export function DataTableRowActions<TData extends RowData>({
   row
 }: DataTableRowActionsProps<TData>) {
-  const rowData = parameterThresholdListItemSchema.parse(row.original)
+  const rowData = thresholdWithParameterSchema.parse(row.original)
 
 
   const [editOpen, setEditOpen] = useState(false)

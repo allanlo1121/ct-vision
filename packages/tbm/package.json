@@ -5,12 +5,10 @@
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
-    "./tbm": "./src/tbm/index.ts",
+    "./tbm": "./src/index.ts",
     "./parameter": "./src/parameter/index.ts",
-    "./runtime": "./src/runtime/index.ts",
-    "./event":"./src/event/index.ts",
-    "./ring":"./src/ring/index.ts"
-   
+    "./assignment": "./src/assignment/index.ts",
+    "./event": "./src/event/index.ts"
   },
   "dependencies": {
     "@workspace/typescript-config": "workspace:*",

@@ -2,8 +2,6 @@ import type {
     AssignmentParameter,
     CreateAssignmentParameterInput,
     UpdateAssignmentParameterInput,
-    ImportParameterBindingInput,
-    AssignmentParameterWithBase,
 
 } from "./schema"
 

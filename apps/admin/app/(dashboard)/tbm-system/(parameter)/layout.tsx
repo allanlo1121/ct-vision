@@ -1,7 +1,6 @@
 import type { ReactNode } from "react"
 
 import { subsystemRepository } from "@/lib/tbm/subsystem/repository"
-import { ParameterNav } from "./_components/parameter-nav"
 import { SubsystemSidebar } from "./_components/subsystem-sidebar"
 
 interface LayoutProps {

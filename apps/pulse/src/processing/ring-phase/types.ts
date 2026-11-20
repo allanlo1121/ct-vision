@@ -1,12 +1,19 @@
-import { TbmRingWarningType } from "@workspace/shared/schemas"
 
-export type RingValidationResult =
+
+import { TbmPhaseType } from "@workspace/tbm/assignment"
+import type { ProcessingErrorCode } from "../processing-error/types"
+
+export type ProcessRingPhaseResult =
   | {
-      valid: true
-      ringNo: number
-    }
+    valid: true
+    phaseType: TbmPhaseType
+    chainage: number | null
+  }
   | {
-      valid: false
-      warning: TbmRingWarningType
-      ringNo: number | null
-    }
+    valid: false
+    phaseType: TbmPhaseType
+    chainage: number | null
+    errorCode: ProcessingErrorCode
+  }
+
+

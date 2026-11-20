@@ -39,23 +39,25 @@ import { TunnelPicker } from "./tunnel-picker"
 
 import {
   updateTbmAssignmentSchema,
+  advanceDirectionOptions,
+  type AdvanceDirection,
+  type TbmAssignmentListItem,
   type UpdateTbmAssignmentInput,
   type UpdateTbmAssignmentOutput,
-  type TbmAssignmentListRow,
-} from "@workspace/tbm/tbm"
+} from "@workspace/tbm/assignment"
 
-import { AdvanceDirection, advanceDirectionOptions } from "@workspace/shared"
+
 
 import { update } from "@/lib/equip/tbm-assignment/action"
 import { ENTITY } from "@/lib/equip/tbm-assignment"
 
 interface UpdateFormProps {
-  row: TbmAssignmentListRow
+  row: TbmAssignmentListItem
   onSuccess?: () => void
   onCancel?: () => void
 }
 
-function getDefaultValues(row: TbmAssignmentListRow): UpdateTbmAssignmentInput {
+function getDefaultValues(row: TbmAssignmentListItem): UpdateTbmAssignmentInput {
   return {
     tbm_code: row.tbm_code,
     tunnel_id: row.tunnel_id,
@@ -89,7 +91,7 @@ export default function UpdateForm({
     form.reset(getDefaultValues(row))
   }, [row, form.reset])
 
-  async function onSubmit(data: UpdateTbmAssignmentOutput) {
+  async function onSubmit(data: UpdateTbmAssignmentInput) {
     // console.log("提交的数据:", data)
     try {
       const result = await update(row.id, data)

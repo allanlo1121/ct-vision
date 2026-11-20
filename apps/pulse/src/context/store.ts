@@ -1,13 +1,16 @@
-import { TbmAssignmentContext } from "@workspace/tbm/tbm"
-import type {TbmCode } from "@workspace/shared/schemas"
+import { TbmAssignmentContext } from "@workspace/tbm/assignment"
+import type { TbmCode } from "@workspace/tbm"
 import type {
-  ThresholdRulesByParameter
+  ParameterCode,
 } from "@workspace/tbm/parameter"
 import type { TbmRealtimeContext } from "./types"
 
+import { ParameterContext } from "./parameter/types"
+
 type ContextPatch = {
   assignment?: TbmAssignmentContext
-  rules?: ThresholdRulesByParameter
+  parameters?: Record<ParameterCode, ParameterContext>
+
 }
 
 type ContextListener = (tbmCode: string) => void
@@ -79,11 +82,6 @@ export class TbmRealtimeContextStore {
     const next: TbmRealtimeContext = {
       ...current,
       ...patch,
-
-      rules: {
-        ...current.rules,
-        ...patch.rules,
-      },
     }
 
     this.map.set(tbmCode, next)
@@ -91,6 +89,7 @@ export class TbmRealtimeContextStore {
 
     return true
   }
+
 
   /**
    * 启动时全量替换
@@ -125,28 +124,52 @@ export class TbmRealtimeContextStore {
   // Assignment
   // ========================================
 
-  updateAssignment(tbmCode: string, assignment: TbmAssignmentContext): boolean {
+  updateAssignment(
+    tbmCode: string,
+    assignment: TbmAssignmentContext
+  ): boolean {
+    const context = this.map.get(tbmCode)
+
+    if (!context) return false
+
+    // 施工任务发生变化
+    if (context.assignment.id !== assignment.id) {
+      this.set(tbmCode, {
+        assignment,
+        parameters: {}
+      })
+
+      return true
+    }
+
+    // 同一施工任务只更新 Assignment
     return this.update(tbmCode, {
       assignment,
     })
   }
 
-  // ========================================
-  // Rules
-  // ========================================
-
-  /**
-   * 整体替换一台 TBM 的参数阈值规则
-   */
-  updateThresholdRules(
+  updateParameters(
     tbmCode: TbmCode,
-    rules: ThresholdRulesByParameter
-  ): void {
-    const context = this.get(tbmCode)
+    parameterRows: ParameterContext[]
+  ): boolean {
+    const context = this.map.get(tbmCode)
+    if (!context) return false
 
-    if (!context) return
+    // 1. 数组转换为 Record
+    const parameters = Object.fromEntries(
+      parameterRows.map((row) => [row.code, row])
+    ) as Record<ParameterCode, ParameterContext>
 
-    context.rules = rules
+
+    // 3. 更新 Context
+    this.map.set(tbmCode, {
+      ...context,
+      parameters,
+    })
+
+    this.emit(tbmCode)
+
+    return true
   }
 
   // ========================================

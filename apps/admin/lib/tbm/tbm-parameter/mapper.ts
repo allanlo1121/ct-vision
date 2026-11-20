@@ -3,25 +3,26 @@ import type {
   ImportTbmParameterInput,
 } from "@workspace/tbm/parameter"
 import type { TbmParameterListItem, TbmParameterImportRow } from "./types"
-import type {} from "./types"
+import type { } from "./types"
 
 import { toNullableNumber, toNullableString } from "@/lib/utils"
 
-export function toTbmParameterListItem(
-  item: TbmParameterWithBase
-): TbmParameterListItem {
-  const { parameter, ...rest } = item
+// export function toTbmParameterListItem(
+//   item: TbmParameterWithBase
+// ): TbmParameterListItem {
+//   const { parameter, ...rest } = item
 
-  return {
-    ...rest,
-    name: parameter.name,
-    unit: parameter.unit,
-    data_type: parameter.data_type,
-    subsystem_code: parameter.subsystem_code,
-    digits: parameter.digits,
-    description: parameter.description,
-  }
-}
+//   return {
+//     ...rest,
+//     id: parameter.id,
+//     name: parameter.name,
+//     unit: parameter.unit,
+//     data_type: parameter.data_type,
+//     subsystem_code: parameter.subsystem_code,
+//     digits: parameter.digits,
+//     remark: parameter.remark,
+//   }
+// }
 
 export function mapTbmParameterImportRows(
   rows: TbmParameterImportRow[]

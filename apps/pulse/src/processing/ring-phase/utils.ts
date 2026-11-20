@@ -1,4 +1,4 @@
-import { TbmPhaseType } from "@workspace/shared"
+import { TbmPhaseType } from "@workspace/tbm/assignment"
 
 export function resolvePhaseType(
   excavationMode: boolean | null,

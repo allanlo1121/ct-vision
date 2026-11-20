@@ -9,7 +9,7 @@ import { DataTableColumnHeader } from "@/components/data-table/data-table-column
 import { type DataTableFeatures } from "@/components/data-table/data-table-features"
 import { DataTableRowActions } from "./data-table-row-actions"
 import { Badge } from "@workspace/ui/components/badge"
-import type { ParameterThresholdDefaultOptions } from "@/lib/tbm/parameter-threshold-default"
+
 
 export type DataTableColumn<TData extends RowData> = ColumnDef<
   DataTableFeatures,

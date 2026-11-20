@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import { Plus } from "lucide-react"
-import type { CodeNameOption } from "@workspace/shared"
+
 
 import { Button } from "@workspace/ui/components/button"
 import {

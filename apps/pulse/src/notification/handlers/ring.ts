@@ -23,7 +23,7 @@ export async function handleRingError(
     if (!error) return
 
     const dedupKey = [
-        "ring.error",
+        "processing.error",
         assignment.id,
         ringNo,
     ].join(":")
@@ -41,8 +41,8 @@ export async function handleRingError(
         source_id: String(errorId),
         event_type_code: "fault",
         level: "error",
-        organization_id: assignment.organization_id,
-        project_id: assignment.project_id,
+        organization_id: assignment?.organization?.id ?? null,
+        project_id: assignment?.project?.id!,
         occurred_at: occurredAt,
         payload: payload,
         processed_at: null,
@@ -81,7 +81,7 @@ export async function handleRingChanged(
 
     // 掘进 → 拼装
     if (
-        previousRing < currentRing 
+        previousRing < currentRing
     ) {
         const dedupKey = [
             "ring.changed",
@@ -103,8 +103,8 @@ export async function handleRingChanged(
             source_id: String(recordId),
             event_type_code: "status_changed",
             level: "info",
-            organization_id: assignment.organization_id,
-            project_id: assignment.project_id,
+            organization_id: assignment?.organization?.id ?? null,
+            project_id: assignment?.project?.id!,
             occurred_at: occurredAt,
             payload: payload,
             processed_at: null,

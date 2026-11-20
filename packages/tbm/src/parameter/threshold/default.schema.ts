@@ -3,14 +3,13 @@ import { z } from "zod"
 
 import {
   serialIdSchema,
-  nameSchema,
   isDisabledSchema,
   auditSchema,
-  codeSchema
+  codeSchema,
 } from "@workspace/shared/schemas"
 import { thresholdTypeSchema, } from "./enum"
 import { severitySchema } from "../enum"
-import { parameterBaseSchema } from "../schemas"
+import { parameterBaseSchema } from "../schema"
 
 /**
  * 参数阀值基础字段规则
@@ -24,20 +23,23 @@ export const parameterThresholdBaseSchema = z.object({
   severity: severitySchema,
 
   reference_value: z.number().nullable(),
-  threshold_value: z.number(),
 
+  threshold_value: z.number(),
 
   remark: z.string().max(50, { message: "描述最多50个字符" }).nullable().meta({
     title: "描述",
     description: "参数阀值的描述",
   }),
 
-  is_disabled: isDisabledSchema,
 })
 
 
 export const parameterThresholdSchema = parameterThresholdBaseSchema.safeExtend({
   id: serialIdSchema,
+  is_disabled: isDisabledSchema
+})
+
+export const parameterThresholdWithAuditSchema = parameterThresholdSchema.safeExtend({
   ...auditSchema.shape
 })
 
@@ -47,15 +49,17 @@ export const parameterThresholdWithBaseSchema = parameterThresholdSchema.safeExt
 
 export const createParameterThresholdSchema =
   parameterThresholdBaseSchema
-    .omit({
-      is_disabled: true,
-    })
-export const updateParameterThresholdSchema = createParameterThresholdSchema
+
+export const updateParameterThresholdSchema = parameterThresholdSchema.omit({
+  id: true
+})
   .partial()
 
 export const importParameterThresholdSchema = createParameterThresholdSchema
 
 export type ParameterThreshold = z.infer<typeof parameterThresholdSchema>
+
+export type ParameterWithAThreshold = z.infer<typeof thresholdWithParameterSchema>
 
 export type ParameterThresholdWithBase = z.infer<typeof parameterThresholdWithBaseSchema>
 
@@ -99,30 +103,31 @@ export const createParameterThresholdDefaults = {
 } satisfies CreateParameterThresholdInput
 
 
-export const parameterThresholdListItemSchema = parameterThresholdBaseSchema.omit({
-  is_disabled: true,
-  remark: true
-}).extend({
-  id: serialIdSchema.nullable(),
-  severity: severitySchema.nullable(),
-  threshold_type: thresholdTypeSchema.nullable(),
-  threshold_value: z.number().nullable(),
-  parameter_name: nameSchema,
-  ...parameterBaseSchema.omit({
+export const thresholdWithParameterSchema =
+  parameterThresholdWithAuditSchema.extend({
+    parameter: parameterBaseSchema,
+  })
+
+export type ThresholdWithParameter = z.infer<typeof thresholdWithParameterSchema>
+
+
+
+export const alarmParameterListItemSchema =
+  parameterBaseSchema.pick({
     code: true,
+    subsystem_code: true,
     name: true,
-    description: true,
-    is_realdata_enabled: true,
-    is_disabled: true
-  }).shape
-})
+    data_type: true,
+    digits: true,
+    unit: true,
+    min_change_value: true,
+    max_report_interval_ms: true,
+  }).safeExtend({
+    thresholds: z.array(parameterThresholdSchema),
+  })
 
-
-export type ParameterThresholdListItem = z.infer<typeof parameterThresholdListItemSchema>
-
-
-
-
+export type AlarmParameterListItem =
+  z.infer<typeof alarmParameterListItemSchema>
 
 
 

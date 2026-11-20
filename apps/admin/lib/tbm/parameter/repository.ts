@@ -9,7 +9,9 @@ import {
   type CreateParameterInput,
   type UpdateParameterInput,
   type Parameter,
-  parameterSchema
+  type ParameterWithAudit,
+  parameterSchema,
+  parameterWithAuditSchema
 } from "@workspace/tbm/parameter"
 
 import { ENTITY } from "./constants"
@@ -57,7 +59,7 @@ export const parameterRepository: ParameterRepository = {
       },
     })
   },
-  async findBySubsystemCode(subsystemCode: string): Promise<Parameter[]> {
+  async findBySubsystemCode(subsystemCode: string): Promise<ParameterWithAudit[]> {
     const supabase = await createClient()
 
     let query = supabase
@@ -71,7 +73,7 @@ export const parameterRepository: ParameterRepository = {
 
     assertNoError(error)
 
-    return data ? data.map((item) => parameterSchema.parse(item)) : []
+    return data ? data.map((item) => parameterWithAuditSchema.parse(item)) : []
   },
 
   async create(input: CreateParameterInput): Promise<void> {

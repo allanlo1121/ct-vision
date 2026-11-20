@@ -41,50 +41,5 @@ export const connectivityStatusLabels: Record<ConnectivityStatus, string> = {
 
 
 
-export const tbmStageTypeSchema = z.enum([
-  "unknown", // 未知
-  "transport", // 运输
-  "assembly", // 组装
-  "commissioning", // 调试
-  "boring", // 掘进施工
-  "maintenance", // 维修保养
-  "dismantling", // 拆机
-])
 
-export type TbmStageType = z.infer<typeof tbmStageTypeSchema>
 
-export const tbmStageTypeLabels: Record<TbmStageType, string> = {
-  unknown: "未知",
-  transport: "运输",
-  assembly: "组装",
-  commissioning: "调试",
-  boring: "掘进施工",
-  maintenance: "维修保养",
-  dismantling: "拆机",
-}
-
-export const tbmStageTypeOptions = Object.entries(tbmStageTypeLabels).map(
-  ([value, label]) => ({
-    value,
-    label,
-  })
-)
-
-export const advanceDirectionSchema = z.enum([
-  "increasing", // 小里程往大里程
-  "decreasing", // 大里程往小里程
-])
-
-export type AdvanceDirection = z.infer<typeof advanceDirectionSchema>
-
-export const advanceDirectionLabels: Record<AdvanceDirection, string> = {
-  increasing: "正向",
-  decreasing: "逆向",
-}
-
-export const advanceDirectionOptions = advanceDirectionSchema.options.map(
-  (value) => ({
-    value,
-    label: advanceDirectionLabels[value],
-  })
-)

@@ -7,7 +7,7 @@ import {
   type ApplyRingPhaseInput,
   type ApplyRingPhaseResult,
   applyRingPhaseResultSchema,
-} from "@workspace/tbm/runtime"
+} from "@workspace/tbm/assignment"
 
 export const ringPhaseRecordRepository: Pick<
   RingPhaseRecordRepository,

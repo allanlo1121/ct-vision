@@ -25,9 +25,9 @@ import {
   type CreateTbmAssignmentInput,
   createTbmAssignmentSchema,
   createTbmAssignmentDefaults
-} from "@workspace/tbm/tbm"
+} from "@workspace/tbm/assignment"
 
-import { advanceDirectionOptions } from "@workspace/shared"
+import { advanceDirectionOptions } from "@workspace/tbm/assignment"
 import { FormTextField } from "@/components/form/form-text-field"
 import { FormDateTimeField } from "@/components/form/form-datetime-field"
 import { FormTextareaField } from "@/components/form/form-textarea-field"

@@ -7,7 +7,7 @@ import {
     type TbmConnectivityRepository,
     type TbmConnectivity,
     tbmConnectivitySchema
-} from "@workspace/tbm/runtime"
+} from "@workspace/tbm/assignment"
 
 
 

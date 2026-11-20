@@ -5,7 +5,7 @@ import {
     getTbmAlarmDetailSchema,
     tbmAlarmDetailResultSchema,
     type GetTbmAlarmDetailInput
-} from "@workspace/tbm/runtime"
+} from "@workspace/tbm/parameter"
 import { getTodayRange } from "@workspace/shared/utils"
 
 
@@ -39,7 +39,7 @@ export async function getTbmAlarmDetails(
 
     if (error) throw error
 
-    console.log("getTbmAlarmDetails",data,error)
+    console.log("getTbmAlarmDetails", data, error)
 
     const items = tbmAlarmDetailSchema.array().parse(data ?? [])
 
