@@ -14,6 +14,7 @@ export const notificationEventBaseSchema = z.object({
   source_type_code: codeSchema,
   source_id: z.string().min(1),
   event_type_code: codeSchema,
+  dedup_key: z.string().min(1),
   level: notificationEventLevelSchema,
   organization_id: uuidSchema.nullable(),
   project_id: uuidSchema.nullable(),

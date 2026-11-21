@@ -8,7 +8,7 @@ import {
     ringProgressResultSchema,
     getRingPhaseSchema,
     ringPhaseResultSchema
-} from "@workspace/tbm/ring"
+} from "@workspace/tbm/assignment"
 import {
     tbmAssignmentDetailResultSchema,
     getTbmAssignmentDetailSchema
@@ -17,7 +17,7 @@ import {
 import {
     tbmAlarmDetailResultSchema,
     getTbmAlarmDetailSchema
-} from "@workspace/tbm/runtime"
+} from "@workspace/tbm/parameter"
 
 
 

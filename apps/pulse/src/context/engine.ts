@@ -1,6 +1,6 @@
 import { tbmAssignmentEngine, TbmAssignmentEngine } from "./assignment/engine"
 
-import { thresholdEngine, ThresholdEngine } from "./threshold/engine"
+import { parameterEngine, ParameterEngine } from "./parameter/engine"
 
 import { tbmRealtimeSubscriber, TbmRealtimeSubscriber } from "./subscriber"
 
@@ -9,9 +9,9 @@ export class TbmContextManager {
 
   constructor(
     private readonly assignmentEngine: TbmAssignmentEngine,
-    private readonly thresholdEngine: ThresholdEngine,
+    private readonly parameterEngine: ParameterEngine,
     private readonly subscriber: TbmRealtimeSubscriber
-  ) {}
+  ) { }
 
   async start(): Promise<void> {
     if (this.started) return
@@ -23,8 +23,8 @@ export class TbmContextManager {
       // 2. 创建 TBM Context
       await this.assignmentEngine.start()
 
-      // 4. 初始化参数阈值规则
-      await this.thresholdEngine.start()
+      // 3. 初始化参数阈值规则
+      await this.parameterEngine.start()
 
       this.started = true
 
@@ -45,6 +45,6 @@ export class TbmContextManager {
 
 export const tbmContextManager = new TbmContextManager(
   tbmAssignmentEngine,
-  thresholdEngine,
+  parameterEngine,
   tbmRealtimeSubscriber
 )

@@ -9,7 +9,9 @@ import {
   type CreateParameterInput,
   type UpdateParameterInput,
   type Parameter,
-  parameterSchema
+  type ParameterWithAudit,
+  parameterSchema,
+  parameterWithAuditSchema
 } from "@workspace/tbm/parameter"
 
 import { ENTITY } from "./constants"
@@ -57,7 +59,7 @@ export const parameterRepository: ParameterRepository = {
       },
     })
   },
-  async findBySubsystemCode(subsystemCode: string): Promise<Parameter[]> {
+  async findBySubsystemCode(subsystemCode: string): Promise<ParameterWithAudit[]> {
     const supabase = await createClient()
 
     let query = supabase
@@ -71,7 +73,7 @@ export const parameterRepository: ParameterRepository = {
 
     assertNoError(error)
 
-    return data ? data.map((item) => parameterSchema.parse(item)) : []
+    return data ? data.map((item) => parameterWithAuditSchema.parse(item)) : []
   },
 
   async create(input: CreateParameterInput): Promise<void> {
@@ -110,6 +112,30 @@ export const parameterRepository: ParameterRepository = {
     if (!data) {
       throw new AppError({
         message: `更新${ENTITY.label}失败：数据库未返回记录`,
+        code: "INTERNAL_ERROR",
+      })
+    }
+  },
+  async updateMany(
+    codes: string[],
+    input: UpdateParameterInput
+  ): Promise<void> {
+    if (codes.length === 0) return
+
+    const supabase = await createClient()
+
+    const { data, error } = await supabase
+      .schema("tbm")
+      .from("parameters")
+      .update(input)
+      .in("code", codes)
+      .select("code")
+
+    assertNoError(error)
+
+    if (!data || data.length !== new Set(codes).size) {
+      throw new AppError({
+        message: `批量更新${ENTITY.label}失败：更新记录数量不匹配`,
         code: "INTERNAL_ERROR",
       })
     }

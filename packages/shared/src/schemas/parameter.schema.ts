@@ -1,36 +1,6 @@
 import { z } from "zod"
 
 
-
-// TBM 参数编码
-export const parameterCodeSchema = z
-  .string()
-  .regex(/^[a-z][0-9]{9}$/)
-
-export type ParameterCode = z.infer<typeof parameterCodeSchema>
-
-
-export const thresholdTypeSchema = z
-  .enum(["upper", "lower", "deviation"])
-  .meta({
-    title: "阈值类型",
-    description: "报警阈值判断方式",
-  })
-
-export type ThresholdType = z.infer<typeof thresholdTypeSchema>
-
-export const thresholdTypeLabels: Record<ThresholdType, string> = {
-  upper: "上限",
-  lower: "下限",
-  deviation: "偏差",
-}
-
-export const thresholdTypeOptions = thresholdTypeSchema.options.map((value)=>({
-  value,
-  label:thresholdTypeLabels[value]
-}))
-
-
 export const tbmPhaseChangeTypeSchema = z.enum([
   "initialized",
   "unchanged",
@@ -120,27 +90,3 @@ export const parameterAlarmChangeTypeOptions =
     label: parameterAlarmChangeTypeLabels[value],
   }))
 
-export const parameterDataTypeSchema = z.enum([
-  "boolean",
-  "double",
-  "integer"
-])
-
-export type ParameterDataType = z.infer<
-  typeof parameterDataTypeSchema
->
-
-export const parameterDataTypeLabels: Record<
-  ParameterDataType,
-  string
-> = {
-  boolean: "布尔值",
-  double: "浮点小数",
-  integer: "整数"
-}
-
-export const parameterDataTypeOptions =
-  parameterDataTypeSchema.options.map((value) => ({
-    value,
-    label: parameterDataTypeLabels[value],
-  }))

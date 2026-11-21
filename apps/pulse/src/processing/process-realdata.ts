@@ -2,13 +2,12 @@
 
 import type { TbmRealData } from "../types"
 import { tbmRealtimeContextStore } from "../context"
-
-import { resolvePhaseType } from "./ring-phase/utils"
-import { toNumber, toBoolean, toNumberFallback } from "../utils"
 import { processRingPhase } from "./ring-phase/process"
-import { processAlarm } from "./parameter-alarm/process"
-import { validateRingRange } from "./ring-phase/validate-ring"
+import { processParameterAlarms } from "./parameter-alarm/"
 
+import { ProcessingErrorCode } from "./processing-error"
+import { reportProcessingError } from "./processing-error/report-processing-error"
+import { processRing } from "./ring-no"
 
 export async function processRealdata(
   tbmCode: string,
@@ -19,101 +18,105 @@ export async function processRealdata(
 
   if (!context) {
     console.warn("TBM context not found", { tbmCode })
+    await reportProcessingError({
+      tbmCode,
+      assignment: undefined,
+      errorCode: "INVALID_TBM_CODE" as ProcessingErrorCode,
+      errorMessage: `TBM编码无效: ${tbmCode}`,
+      occurredAt: new Date().toISOString(),
+    })
     return
   }
 
   // 2. 校验采样时间
-  const { sampledAtMs } = data
+  const { sampledAtMs, values } = data
   if (sampledAtMs === null || !Number.isFinite(sampledAtMs)) {
+    //采集错误，采样时间无效
+    await reportProcessingError({
+      tbmCode,
+      assignment: context?.assignment,
+      errorCode: "INVALID_SAMPLED_AT" as ProcessingErrorCode,
+      errorMessage: `采样时间无效: ${sampledAtMs}`,
+      occurredAt: new Date().toISOString(),
+    })
     return
   }
 
   const sampledAt = new Date(data.sampledAtMs).toISOString()
 
-  const { assignment, rules } = context
+  const { assignment } = context
 
   // console.log("assignment",assignment)
 
-  const ring_no = toNumberFallback(
-    data.values?.s100100008,
-    data.values?.s050100008
-  )
-
-  const ringResult = validateRingRange(
-    ring_no,
-    assignment.start_ring,
-    assignment.end_ring
-  )
-
-  // console.log("validateRingRange", ringResult)
-
+  // 3. 处理环号
+  const ringResult = await processRing(assignment, values)
   if (!ringResult.valid) {
     console.error("Ring validation failed", {
       tbmCode,
-      ringNo: ring_no,
-      startRing: assignment.start_ring,
-      endRing: assignment.end_ring,
-      warning: ringResult.warning,
+      ringNo: ringResult.ringNo,
+      errorCode: ringResult.errorCode
     })
     return
   }
 
-  const chainage = toNumber(data.values?.s100100005)
+  //4. 处理掘进状态
 
-  const excavationMode = toBoolean(data.values?.b000000001)
-  const segmentErectionMode = toBoolean(data.values?.b000000002)
+  const ringPhaseResult = await processRingPhase(
+    assignment,
+    ringResult.ringNo,
+    values,
+    sampledAt,
 
-  const tbm_phase_type = resolvePhaseType(excavationMode, segmentErectionMode)
+  )
 
-  const { values } = data
+  if (ringPhaseResult.valid === false) {
+    console.error("Ring phase validation failed", {
+      tbmCode,
+      ringNo: ringResult.ringNo,
+      errorCode: ringPhaseResult.errorCode
+    })
+    return
+  }
 
+  // console.log("[Pulse] Ring phase result:", ringPhaseResult.phaseType)
 
-  // 5. 执行后续业务计算
-  const tasks = [
-    {
-      name: "phase",
-      run: () =>
-        processRingPhase(
-          assignment.tbm_code,
-          assignment.tunnel_id,
-          ringResult.ringNo,
-          tbm_phase_type,
-          sampledAt,
-          chainage
-        ),
-    },
-
-    {
-      name: "alarm",
-      run: () =>
-        processAlarm(
-          {
-            assignment,
-            rules,
+  // 6. 报警处理（仅掘进阶段）
+  // 6. 报警处理（仅掘进阶段）
+  const alarmTask =
+    ringPhaseResult.phaseType === "excavation"
+      ? runProcessor(
+        "parameter-alarm",
+        tbmCode,
+        () =>
+          processParameterAlarms({
+            context,
             values,
             ringNo: ringResult.ringNo,
-            chainage,
-            phaseType: tbm_phase_type,
+            chainage: ringPhaseResult.chainage,
             sampledAt,
-          }
+          })
+      )
+      : Promise.resolve()
 
-        ),
-    },
-  ]
 
-  // 6. 各模块独立执行，避免一个失败影响其他模块
-  const results = await Promise.allSettled(tasks.map((task) => task.run()))
+  // 7. 等待各业务模块执行完成
+  await Promise.all([alarmTask])
 
-  // console.log("results",results)
 
-  // 7. 统一记录错误
-  results.forEach((result, index) => {
-    if (result.status === "rejected") {
-      console.error("TBM processor failed", {
-        tbmCode,
-        processor: tasks[index].name,
-        error: result.reason,
-      })
-    }
-  })
+}
+
+async function runProcessor(
+  name: string,
+  tbmCode: string,
+  processor: () => Promise<unknown>
+): Promise<void> {
+  try {
+    await processor()
+  } catch (error) {
+    console.error("TBM processor failed", {
+      tbmCode,
+      processor: name,
+      error,
+    })
+  }
 }

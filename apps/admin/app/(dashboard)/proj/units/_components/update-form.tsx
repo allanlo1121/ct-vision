@@ -42,9 +42,9 @@ import {
   UpdateEngineeringUnitOutput,
 } from "@workspace/proj/unit"
 
-import { updateEngineeringUnit } from "@/lib/proj/unit/action"
+import { update } from "@/lib/proj/unit/action"
 import { TITLE } from "../constants"
-import { EngineeringUnitOptions } from "./types"
+import { EngineeringUnitOptions } from "@/lib/proj/unit"
 
 interface UpdateFormProps {
   unit: EngineeringUnit
@@ -54,14 +54,7 @@ interface UpdateFormProps {
 }
 
 function getDefaultValues(unit: EngineeringUnit): UpdateEngineeringUnitInput {
-  return {
-    engineering_unit_type_code: unit.engineering_unit_type_code,
-    name: unit.name,
-    full_name: unit.full_name,
-    overview: unit.overview,
-    is_disabled: unit.is_disabled,
-    sort_order: unit.sort_order,
-  }
+  return updateEngineeringUnitSchema.parse(unit)
 }
 
 export default function UpdateForm({
@@ -91,7 +84,7 @@ export default function UpdateForm({
   async function onSubmit(data: UpdateEngineeringUnitInput) {
     // console.log("提交的数据:", data)
     try {
-      const result = await updateEngineeringUnit(unit.id, data)
+      const result = await update(unit.id, data)
 
       // console.log("更新字典类型结果:", result)
 
@@ -289,7 +282,7 @@ export default function UpdateForm({
             </Field>
           )}
         />
-      {/* 排序 */}
+        {/* 排序 */}
         <Controller
           name="sort_order"
           control={form.control}

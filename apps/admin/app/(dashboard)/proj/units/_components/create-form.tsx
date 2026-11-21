@@ -32,25 +32,24 @@ import {
 } from "@workspace/ui/components/input-group"
 import { toNumberOrUndefined } from "@/components/utils"
 
-import { createEngineeringUnitSchema } from "@workspace/proj/unit"
-import type { CreateEngineeringUnitInput } from "@workspace/proj/unit"
+import { createEngineeringUnitDefaults, createEngineeringUnitSchema } from "@workspace/proj/unit"
+import type { CreateEngineeringUnitInput, CreateEngineeringUnitOutput } from "@workspace/proj/unit"
 import { Input } from "@workspace/ui/components/input"
 import { Button } from "@workspace/ui/components/button"
 
-import { createEngineeringUnit } from "@/lib/proj/unit/action"
-import { TITLE } from "../constants"
-import { Project } from "@workspace/proj/project"
-import type { EngineeringUnitOptions } from "./types"
+import { create } from "@/lib/proj/unit/action"
+
+import { ENTITY, type EngineeringUnitOptions } from "@/lib/proj/unit/"
 
 interface CreateFormProps {
-  project: Project
+  projectId: string
   options: EngineeringUnitOptions
   onSuccess?: () => void
   onCancel?: () => void
 }
 
 export default function CreateForm({
-  project,
+  projectId,
   options,
   onSuccess,
   onCancel,
@@ -59,19 +58,15 @@ export default function CreateForm({
   const form = useForm<CreateEngineeringUnitInput>({
     resolver: zodResolver(createEngineeringUnitSchema),
     defaultValues: {
-      project_id: project.id,
-      name: "",
-      full_name: "",
-      engineering_unit_type_code: "20720001",
-      overview: null,
-      sort_order: 0,
+      ...createEngineeringUnitDefaults,
+      project_id: projectId,
     },
   })
 
-  async function onSubmit(data: CreateEngineeringUnitInput) {
-    console.log("Create section data:", data)
+  async function onSubmit(data: CreateEngineeringUnitOutput) {
+    // console.log("Create section data:", data)
     try {
-      const result = await createEngineeringUnit(data)
+      const result = await create(data)
 
       // console.log("Create application result:", result)
 
@@ -86,17 +81,17 @@ export default function CreateForm({
 
       toast.add({
         type: "success",
-        description: `${TITLE}创建成功`,
+        description: `${ENTITY.label}创建成功`,
       })
 
       form.reset()
       router.refresh()
       onSuccess?.()
     } catch (error) {
-      console.error(`创建${TITLE}请求异常:`, error)
+      console.error(`创建${ENTITY.label}请求异常:`, error)
       toast.add({
         type: "error",
-        description: `创建${TITLE}失败`,
+        description: `创建${ENTITY.label}失败`,
         priority: "high",
       })
     }
@@ -131,7 +126,7 @@ export default function CreateForm({
 
               <Input
                 id="create-engineering-unit-project_id"
-                value={project.name}
+                value={projectId}
                 readOnly
                 aria-invalid={fieldState.invalid}
                 className="min-w-[120px]"
@@ -222,7 +217,7 @@ export default function CreateForm({
           render={({ field, fieldState }) => (
             <Field data-invalid={fieldState.invalid}>
               <FieldLabel
-                htmlFor={`create-engineering-unit-overview-${project.code}`}
+                htmlFor={`create-engineering-unit-overview`}
               >
                 工点概述
               </FieldLabel>
@@ -231,7 +226,7 @@ export default function CreateForm({
                 <InputGroupTextarea
                   {...field}
                   value={field.value ?? ""}
-                  id={`create-engineering-unit-overview-${project.code}`}
+                  id={`create-engineering-unit-overview`}
                   rows={4}
                   maxLength={500}
                   className="min-h-24 resize-none"
@@ -292,7 +287,7 @@ export default function CreateForm({
           form="create-engineering-unit"
           disabled={form.formState.isSubmitting}
         >
-          {form.formState.isSubmitting ? "创建中..." : `创建${TITLE}`}
+          {form.formState.isSubmitting ? "创建中..." : `创建${ENTITY.label}`}
         </Button>
       </div>
     </form>

@@ -3,7 +3,7 @@ import type { RealtimeChannel } from "@supabase/supabase-js"
 
 import { supabase } from "../db/supabase"
 import { tbmAssignmentEngine } from "./assignment/engine"
-import { thresholdEngine } from "./threshold/engine"
+import { parameterEngine } from "./parameter/engine"
 
 
 
@@ -90,7 +90,7 @@ export class TbmRealtimeSubscriber {
         {
           event: "*",
           schema: "tbm",
-          table: "parameter_thresholds",
+          table: "assignment_parameter_thresholds",
         },
         (payload) => {
           if (this.stopping) return
@@ -106,17 +106,17 @@ export class TbmRealtimeSubscriber {
               ? payload.old
               : payload.new
 
-          const tunnelId = row.tunnel_id
+          const assignmentId = row.assignment_id
 
-          if (typeof tunnelId !== "string") {
+          if (typeof assignmentId !== "string") {
             void this.refresh("threshold", () =>
-              thresholdEngine.start()
+             parameterEngine.start()
             )
             return
           }
 
           void this.refresh("threshold", () =>
-            thresholdEngine.refreshByTunnelId(tunnelId)
+            parameterEngine.refreshByAssignmentId(assignmentId)
           )
         }
       )
@@ -127,7 +127,7 @@ export class TbmRealtimeSubscriber {
         {
           event: "*",
           schema: "tbm",
-          table: "parameter_threshold_defaults",
+          table: "parameter_thresholds",
         },
         (payload) => {
           if (this.stopping) return
@@ -139,7 +139,7 @@ export class TbmRealtimeSubscriber {
           })
 
           void this.refresh("threshold", () =>
-            thresholdEngine.start()
+            parameterEngine.start()
           )
         }
       )
@@ -177,7 +177,7 @@ export class TbmRealtimeSubscriber {
           )
 
           void this.refresh("threshold", () =>
-            thresholdEngine.start()
+            parameterEngine.start()
           )
           return
         }

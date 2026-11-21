@@ -1,6 +1,6 @@
 import Fastify from "fastify"
 import swagger from "@fastify/swagger"
-import { ZodError } from "zod"
+
 
 import { healthRoutes } from "./routes/health"
 import { tbmRoutes } from "./routes/tbm"

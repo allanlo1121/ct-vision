@@ -1,22 +1,26 @@
 import { createClient } from "@workspace/supabase/server"
+import type { TbmCode } from "@workspace/tbm"
 
 import { assertNoError } from "@workspace/supabase/errors"
 import { AppError } from "@workspace/errors"
 
 
 import {
-  type TbmAssignmentRepository,
   type CreateTbmAssignmentInput,
   type UpdateTbmAssignmentInput,
   type TbmAssignment,
-  type TbmAssignmentListRow,
-  tbmAssignmentSchema
-} from "@workspace/tbm/tbm"
+  type TbmAssignmentListItem,
+  tbmAssignmentSchema,
+  tbmAssignmentListItemSchema
+} from "@workspace/tbm/assignment"
+
+import { AdminTbmAssignmentRepository } from "./interface"
+import { TbmAssignmentSidebarItem } from "./types"
 
 
 
-export const tbmAssignmentRepository: TbmAssignmentRepository = {
-  async findById(id: string): Promise<TbmAssignment | null> {
+export const tbmAssignmentRepository: AdminTbmAssignmentRepository = {
+  async find(id: string): Promise<TbmAssignment | null> {
     const supabase = await createClient()
 
     const { data, error } = await supabase
@@ -29,78 +33,6 @@ export const tbmAssignmentRepository: TbmAssignmentRepository = {
     assertNoError(error)
 
     return data ? tbmAssignmentSchema.parse(data) : null
-  },
-
-  async findByTbmCode(tbmCode: string): Promise<TbmAssignment[]> {
-    const supabase = await createClient()
-
-    let query = supabase
-      .schema("tbm")
-      .from("assignments")
-      .select("*")
-      .eq("tbm_code", tbmCode)
-
-    const { data, error } = await query.order("sort_order", { ascending: true })
-
-    assertNoError(error)
-
-    return data ? data.map((item) => tbmAssignmentSchema.parse(item)) : []
-  },
-
-  async findCurrent(tbmCode: string): Promise<TbmAssignment | null> {
-    const supabase = await createClient()
-
-    const { data, error } = await supabase
-      .schema("tbm")
-      .from("assignments")
-      .select("*")
-      .eq("tbm_code", tbmCode)
-      .order("sort_order", { ascending: true })
-      .maybeSingle()
-
-    assertNoError(error)
-
-    return data ? tbmAssignmentSchema.parse(data) : null
-  },
-
-  async listCurrent(): Promise<TbmAssignment[]> {
-    const supabase = await createClient()
-
-    let query = supabase.schema("tbm").from("assignments").select("*")
-
-    const { data, error } = await query.order("tbm_code", { ascending: true })
-
-    assertNoError(error)
-
-    return data ? data.map((item) => tbmAssignmentSchema.parse(item)) : []
-  },
-  async listAll(): Promise<TbmAssignmentListRow[]> {
-    const supabase = await createClient()
-
-    const { data, error } = await supabase
-      .schema("tbm")
-      .from("v_tbm_assignments_list")
-      .select("*")
-      .order("created_at", { ascending: false })
-
-    assertNoError(error)
-
-    return data ?? []
-  },
-  async findByTunnelId(tunnelId: string): Promise<TbmAssignment[]> {
-    const supabase = await createClient()
-
-    let query = supabase
-      .schema("tbm")
-      .from("assignments")
-      .select("*")
-      .eq("tunnel_id", tunnelId)
-
-    const { data, error } = await query.order("sort_order", { ascending: true })
-
-    assertNoError(error)
-
-    return data ? data.map((item) => tbmAssignmentSchema.parse(item)) : []
   },
 
   async create(input: CreateTbmAssignmentInput): Promise<void> {
@@ -154,4 +86,42 @@ export const tbmAssignmentRepository: TbmAssignmentRepository = {
 
     assertNoError(error)
   },
+
+  async listByTbmCode(tbmCode: TbmCode | null = null): Promise<TbmAssignmentListItem[]> {
+    const supabase = await createClient()
+
+    let query = supabase
+      .schema("tbm")
+      .from("v_tbm_assignment_list")
+      .select("*")
+
+    if (tbmCode) {
+      query = query.eq("tbm_code", tbmCode)
+    }
+
+    const { data, error } = await query.order("start_date", { ascending: false })
+
+    assertNoError(error)
+
+    return tbmAssignmentListItemSchema.array().parse(data ?? [])
+  },
+
+}
+
+
+
+
+
+export async function listTbmAssignmentSidebarItems(): Promise<TbmAssignmentSidebarItem[]> {
+  const supabase = await createClient()
+
+  const { data, error } = await supabase
+    .schema("tbm")
+    .from("v_tbm_assignments_list")
+    .select("id, tbm_code, tbm_name, tunnel_name")
+    .order("created_at", { ascending: false })
+
+  assertNoError(error)
+
+  return data ?? []
 }

@@ -85,3 +85,21 @@ export function roundParameterValue(
 
   return Number(value.toFixed(precision))
 }
+
+
+export function toFiniteNumber(value: unknown): number | null {
+  if (typeof value === "number") {
+    return Number.isFinite(value) ? value : null
+  }
+
+  if (typeof value === "string") {
+    const trimmed = value.trim()
+
+    if (!trimmed) return null
+
+    const num = Number(trimmed)
+    return Number.isFinite(num) ? num : null
+  }
+
+  return null
+}

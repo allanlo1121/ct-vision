@@ -12,3 +12,9 @@ export const birthDateSchema = z.iso.date().nullable().meta({
 })
 
 
+
+// 毫秒时长，允许 0
+export const durationMsSchema = z.number().int().nonnegative()
+
+// 毫秒间隔，必须大于 0
+export const intervalMsSchema = z.number().int().positive()

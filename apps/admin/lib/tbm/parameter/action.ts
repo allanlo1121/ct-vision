@@ -66,6 +66,64 @@ export async function setDisabled(
     }
   }
 }
+export async function setSave(
+  code: string,
+  input: { is_realdata_enabled: boolean }
+): Promise<ActionResult> {
+  try {
+    await parameterRepository.update(code, input)
+
+    return {
+      success: true,
+      data: undefined,
+    }
+  } catch (error) {
+    return {
+      success: false,
+      message: (error as Error).message,
+      code: `SETSAVE_${ENTITY.code}_FAILED`,
+    }
+  }
+}
+export async function updateDisabledMany(
+  codes: string[],
+  disabled: boolean
+): Promise<ActionResult> {
+  try {
+    await parameterRepository.updateMany(codes, { is_disabled: disabled })
+
+    return {
+      success: true,
+      data: undefined,
+    }
+  } catch (error) {
+    return {
+      success: false,
+      message: (error as Error).message,
+      code: `UPDATEDISABLED_${ENTITY.code}_FAILED`,
+    }
+  }
+}
+
+export async function updateRealdataEnabledMany(
+  codes: string[],
+  enabled: boolean
+): Promise<ActionResult> {
+  try {
+    await parameterRepository.updateMany(codes, { is_realdata_enabled: enabled })
+
+    return {
+      success: true,
+      data: undefined,
+    }
+  } catch (error) {
+    return {
+      success: false,
+      message: (error as Error).message,
+      code: `UPDATEREALDATAENABLED_${ENTITY.code}_FAILED`,
+    }
+  }
+}
 
 export async function remove(code: string): Promise<ActionResult> {
   try {

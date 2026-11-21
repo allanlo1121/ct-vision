@@ -1,128 +1,175 @@
-
+import { anomalyDetectionRepository } from "./anomaly/respository"
 import { TbmParameterValues } from "../../types"
-import { toNumber } from "../../utils"
-import { TbmPhaseType,toNotificationLevel,AlertSeverityCode } from "@workspace/shared"
-import { evaluateThresholds } from "./evaluate-threshold"
+import type { CreateParameterAlarmInput } from "@workspace/tbm/parameter"
+import { evaluateThresholds } from "./threshold"
+import { processParameterAnomalies } from "./anomaly"
+import { pulseEventBus } from "../../notification/event-bus"
+import { TbmRealtimeContext } from "../../context"
+import { parameterStateStore } from "../../realtime/parameter-state"
+import { toFiniteNumber } from "../../utils/math"
 import { parameterAlarmRepository } from "./repository"
-import { thresholdRuleSchema } from "@workspace/tbm/parameter"
-import { notificationEventRepository } from "../../notification"
-import { ApplyParameterAlarmInput } from "@workspace/tbm/runtime";
-import type { TbmAssignmentContext } from "@workspace/tbm/tbm"
-import type { ThresholdRulesByParameter } from "@workspace/tbm/parameter"
-import type { ParameterAlarmPayload } from "@workspace/tbm/event"
-import { roundParameterValue } from "../../utils/math"
 
-export interface ProcessAlarmInput {
-  assignment: TbmAssignmentContext
-  rules: ThresholdRulesByParameter
+export interface ProcessParameterAlarmsInput {
+  context: TbmRealtimeContext
   values: TbmParameterValues
-
   ringNo: number
   chainage: number | null
-  phaseType: TbmPhaseType
   sampledAt: string
 }
 
-export async function processAlarm({
-  assignment,
-  rules,
+export async function processParameterAlarms({
+  context,
   values,
   ringNo,
   chainage,
-  phaseType,
   sampledAt,
-}: ProcessAlarmInput): Promise<void> {
-  // 1. 参数阀值计算
+}: ProcessParameterAlarmsInput): Promise<void> {
 
-  const { tbm_code, tunnel_id } = assignment
+  console.log("[Pulse][Alarm] Processing parameter alarms for TBM", context.assignment.tbm_code)
+  const { tbm_code: tbmCode } = context.assignment
 
-  // 2. 遍历所有配置阈值的参数
-  for (const [parameterCode, parameterRules] of Object.entries(rules)) {
-    // 获取参数实时值
-    const value = toNumber(values[parameterCode])
+  for (const parameter of Object.values(context.parameters)) {
+    // console.log("[Pulse][Alarm] Processing parameter", parameter.code)
+    // 1. 没有阈值规则，不参与报警
+    if (!parameter.alarm?.rules) continue
 
-    // 参数缺失或无效，不进行报警计算
+    const parameterCode = parameter.code
+    const value = toFiniteNumber(values[parameterCode])
+
     if (value === null) continue
+    const minChangeValue = parameter.min_change_value ?? 0
+    const maxReportIntervalMs = parameter.max_report_interval_ms ?? Infinity
 
-    // 3. 计算最高命中报警等级
-    const alarmResult = evaluateThresholds(value, ringNo, parameterRules)
-
-    // console.log("evaluateParameterThreshold", result)
-
-    if (!alarmResult) continue
-
-    const input: ApplyParameterAlarmInput = {
-      tbm_code,
-      tunnel_id,
-      parameter_code: parameterCode,
-
-      severity_code: alarmResult.severityCode,
-      rule_snapshot: alarmResult.rule
-        ? thresholdRuleSchema.parse(alarmResult.rule)
-        : null,
-
-      alarm_value: value,
-      ring_no: ringNo,
-      chainage,
-      occurred_at: sampledAt,
-    }
-
-    // console.log("input", input)
-
-    // 4. 写入数据库
-    const applyResult = await parameterAlarmRepository.applyParameterAlarm(input)
-    // console.log("apply alarm ", applyResult)
-
-    if (!applyResult) continue
-    const alarmId = applyResult
-    console.log("[Pulse][Alarm] Created", {
-      alarmId,
-      tbmCode: tbm_code,
+    // 2. 校验并过滤参数
+    const accepted = parameterStateStore.accept({
+      tbmCode,
       parameterCode,
-      severity: alarmResult.severityCode,
       value,
       ringNo,
+      sampledAtMs: new Date(sampledAt).getTime(),
+      minChangeValue,
+      maxReportIntervalMs,
     })
 
-    const payload = {
-      tbm_code: input.tbm_code,
-      tbm_name: assignment.tbm_name!,
-      project_name: assignment.project_name!,
-      tunnel_id: assignment.tunnel_id,
-      tunnel_name: assignment.tunnel_name!,
+    // console.log("[Pulse][Alarm] Parameter accepted:", accepted)
 
-      parameter_code: input.parameter_code,
-      parameter_name: alarmResult.rule.parameter_name,
-      parameter_unit: alarmResult.rule.parameter_unit,
-      severity_code: alarmResult.rule.severity_code,
-      severity_name: alarmResult.rule.severity_name,
+    if (!accepted) continue
 
-      alarm_value: roundParameterValue(value, alarmResult.rule.digits),
-      ring_no: input.ring_no,
-      chainage: input.chainage,
-    } satisfies ParameterAlarmPayload
+    // 3. 阈值计算（纯计算，不写库）
+    const alarm = evaluateThresholds(
+      value,
+      ringNo,
+      parameter.alarm.rules
+    )
 
-    await notificationEventRepository.create({
-      source_type_code: "parameter",
-      source_id: String(alarmId),
-      event_type_code: alarmResult.rule.subsystem_code,
-      level: toNotificationLevel(alarmResult.severityCode as AlertSeverityCode),
-      organization_id: assignment.organization_id,
-      project_id: assignment.project_id,
-      occurred_at: input.occurred_at,
-      payload: payload,
-      processed_at: null,
-      retry_count: 0,
-      processing_error: null
-    })
+    // console.log("[Pulse][Alarm] Alarm evaluated:", alarm)
 
-    console.log("[Pulse][Notification] Created", {
+    if (!alarm) continue
+
+    // 4. 创建参数报警记录
+    const input: CreateParameterAlarmInput = {
+      tbm_code: tbmCode,
+      assignment_id: context.assignment.id,
+      parameter_code: parameterCode,
+
+      severity: alarm.severity,
+      rule_snapshot: alarm.rule,
+      alarm_value: value,
+      ring_no: ringNo,
+      chainage: chainage,
+      occurred_at: sampledAt,
+      is_false_alarm: null
+    }
+
+    const applyResult = await parameterAlarmRepository.create(input)
+    console.log("apply alarm ", applyResult)
+
+    if (!applyResult) continue
+    const alarmId = applyResult.id
+    console.log("[Pulse][Alarm] Created", {
       alarmId,
-      tbmCode: tbm_code,
+      tbmCode: tbmCode,
       parameterCode,
+      rule: alarm.rule,
+      severity: alarm.severity,
+      value: value,
       ringNo,
     })
-  }
 
+    // 5. 异常检测
+    const anomalyResults = parameter.anomaly?.rules.length
+      ? await processParameterAnomalies(
+        tbmCode,
+        parameterCode,
+        value,
+        parameter.anomaly.rules,
+        sampledAt
+      )
+      : []
+
+    console.log("[Pulse][Alarm] Anomaly results:", anomalyResults)
+
+    // 6. 保存检测结果
+    if (anomalyResults.length > 0) {
+      for (const result of anomalyResults) {
+        // 可以在这里对每个异常结果进行额外处理
+        if (result.status === "suspicious") {
+          await anomalyDetectionRepository.create({
+            tbm_code: tbmCode,
+            parameter_code: parameterCode,
+            ring_no: ringNo,
+            sampled_at: sampledAt,
+            anomaly_rule_id: result.ruleId!,
+            current_value: value,
+            sample_count: result.sampleCount,
+            is_suspicious: result.status === "suspicious",
+            review_status: "pending",
+            reference_value: result.referenceValue!,
+            deviation: result.deviation!,
+
+          })
+          pulseEventBus.publish({
+            type: "alarm.suspicious",
+            assignment: context.assignment,
+            parameter: context.parameters[parameterCode],
+            alarmId: alarmId,
+            ringNo: ringNo,
+            chainage: chainage,
+            tbmCode: input.tbm_code,
+            parameterCode: input.parameter_code,
+            value: input.alarm_value,
+            rule: alarm.rule,
+            severity: input.severity,
+            occurredAt: input.occurred_at,
+          })
+          continue
+        }
+      }
+
+    }
+
+    pulseEventBus.publish({
+      type: "alarm.detected",
+      assignment: context.assignment,
+      parameter: context.parameters[parameterCode],
+      alarmId: alarmId,
+      ringNo: ringNo,
+      chainage: chainage,
+      tbmCode: input.tbm_code,
+      parameterCode: input.parameter_code,
+      value: input.alarm_value,
+      rule: alarm.rule,
+      severity: input.severity,
+      occurredAt: input.occurred_at,
+    })
+
+
+
+
+
+
+
+
+  }
 }
 

@@ -285,9 +285,9 @@ export function createColumns(): DataTableColumn<Tunnel>[] {
       enableHiding: true,
     }),
 
-    // columnHelper.display({
-    //   id: "actions",
-    //   cell: ({ row }) => <DataTableRowActions row={row} dictionaryTypeOptions={dictionaryTypeOptions} />,
-    // }),
+    columnHelper.display({
+      id: "actions",
+      cell: ({ row }) => <DataTableRowActions row={row} />,
+    }),
   ])
 }

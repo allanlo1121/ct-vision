@@ -1,14 +1,14 @@
-import { isDeepStrictEqual } from "node:util"
+
 import { tbmAssignmentRepository } from "./repository"
-// import { createContext } from "./context"
+
 import { tbmRealtimeContextStore } from "../store"
 import { TbmRealtimeContext } from "../types"
 
-import { TbmAssignmentContext } from "@workspace/tbm/tbm"
+import { TbmAssignmentContext } from "@workspace/tbm/assignment"
 
 export class TbmAssignmentEngine {
   async start(): Promise<void> {
-    const assignments = await tbmAssignmentRepository.list()
+    const assignments = await tbmAssignmentRepository.listCurrent()
 
     const contexts = assignments.map(createContext)
 
@@ -16,7 +16,7 @@ export class TbmAssignmentEngine {
   }
 
   async refresh(tbmCode: string): Promise<void> {
-    const assignment = await tbmAssignmentRepository.findByTbmCode(tbmCode)
+    const assignment = await tbmAssignmentRepository.findCurrent(tbmCode)
 
     if (!assignment) {
       tbmRealtimeContextStore.remove(tbmCode)
@@ -32,7 +32,7 @@ export class TbmAssignmentEngine {
 
     tbmRealtimeContextStore.set(tbmCode, {
       assignment,
-      rules: {},
+      parameters: {}
     })
   }
 
@@ -42,7 +42,7 @@ export class TbmAssignmentEngine {
    */
   async refreshAll(): Promise<void> {
 
-    const assignments = await tbmAssignmentRepository.list()
+    const assignments = await tbmAssignmentRepository.listCurrent()
 
     // 数据库当前有效的 TBM
     const activeCodes = new Set(assignments.map((item) => item.tbm_code))
@@ -58,7 +58,7 @@ export class TbmAssignmentEngine {
       } else {
         tbmRealtimeContextStore.set(tbmCode, {
           assignment,
-          rules: {},
+          parameters: {}
         })
       }
     }
@@ -75,12 +75,10 @@ export class TbmAssignmentEngine {
 }
 
 
-
 function createContext(assignment: TbmAssignmentContext): TbmRealtimeContext {
   return {
     assignment,
-
-    rules: {},
+    parameters: {}
   }
 }
 

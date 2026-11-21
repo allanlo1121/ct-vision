@@ -1,10 +1,6 @@
 "use client"
 
-import { useState } from "react"
 import { Plus } from "lucide-react"
-import type { CodeNameOption } from "@workspace/shared"
-import type { Project } from "@workspace/proj/project"
-
 import { Button } from "@workspace/ui/components/button"
 import {
   Drawer,
@@ -16,30 +12,58 @@ import {
 } from "@workspace/ui/components/drawer"
 
 import CreateForm from "./create-form"
-import { TITLE } from "../constants"
-import { EngineeringUnit } from "@workspace/proj/unit"
+import { ENTITY } from "@/lib/proj/tunnel"
+import { useState } from "react"
 
 interface CreateDrawerProps {
-  unit: EngineeringUnit
-  open: boolean
-  onOpenChange: (open: boolean) => void
+  unitId: string | null
+
 }
 
-export function CreateDrawer({ unit, open, onOpenChange }: CreateDrawerProps) {
+export function CreateDrawer({
+  unitId,
+}: CreateDrawerProps) {
+  if (!unitId) return null
+
   return (
-    <Drawer open={open} onOpenChange={onOpenChange}>
+    <CreateDrawerContent
+      unitId={unitId}
+    />
+  )
+}
+
+function CreateDrawerContent({
+  unitId
+}: {
+  unitId: string
+}) {
+  const [open, setOpen] = useState(false)
+
+  return (
+    <Drawer open={open} onOpenChange={setOpen}>
+      <DrawerTrigger
+        render={
+          <Button size="sm">
+            <Plus className="size-4" />
+            新增{ENTITY.label}
+          </Button>
+        }
+      />
+
       <DrawerContent>
         <div className="mx-auto w-full max-w-3xl">
           <DrawerHeader>
-            <DrawerTitle>新增{TITLE}</DrawerTitle>
-            <DrawerDescription>配置{TITLE}的相关信息。</DrawerDescription>
+            <DrawerTitle>新增{ENTITY.label}</DrawerTitle>
+            <DrawerDescription>
+              配置{ENTITY.label}的相关信息。
+            </DrawerDescription>
           </DrawerHeader>
 
           <div className="px-4 pb-6">
             <CreateForm
-              unit={unit}
-              onSuccess={() => onOpenChange(false)}
-              onCancel={() => onOpenChange(false)}
+              unitId={unitId}
+              onSuccess={() => setOpen(false)}
+              onCancel={() => setOpen(false)}
             />
           </div>
         </div>

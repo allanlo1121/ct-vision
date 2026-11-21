@@ -2,58 +2,35 @@
 
 import { supabase } from "../../db/supabase"
 import { assertNoError } from "@workspace/supabase/errors"
-import { TbmAssignmentContext } from "@workspace/tbm/tbm"
+import { TbmAssignmentContext, tbmAssignmentContextSchema } from "@workspace/tbm/assignment"
+import { PulseAssignmentRepository } from "./interface"
 
-export const tbmAssignmentRepository = {
-  async findById(id: string): Promise<TbmAssignmentContext | null> {
+export const tbmAssignmentRepository: PulseAssignmentRepository = {
+
+  async listCurrent(): Promise<TbmAssignmentContext[]> {
     const { data, error } = await supabase
       .schema("tbm")
-      .from("v_current_assignments")
+      .from("v_assignment_context")
       .select("*")
-      .eq("id", id)
-      .maybeSingle()
-      .overrideTypes<TbmAssignmentContext>()
-
-    assertNoError(error)
-
-    return data ?? null
-  },
-  async findByTunnelId(tunnelId: string): Promise<TbmAssignmentContext | null> {
-    const { data, error } = await supabase
-      .schema("tbm")
-      .from("v_current_assignments")
-      .select("*")
-      .eq("tunnel_id", tunnelId)
-      .select("*")
-      .maybeSingle()
-      .overrideTypes<TbmAssignmentContext>()
-
-    assertNoError(error)
-
-    return data ?? null
-  },
-  async list(): Promise<TbmAssignmentContext[]> {
-    const { data, error } = await supabase
-      .schema("tbm")
-      .from("v_current_assignments")
-      .select("*")
+      .is("end_date", null)
       .overrideTypes<TbmAssignmentContext[]>()
 
     assertNoError(error)
 
-    return data ?? []
+    return tbmAssignmentContextSchema.array().parse(data ?? [])
   },
-  async findByTbmCode(tbmCode: string): Promise<TbmAssignmentContext | null> {
+  async findCurrent(tbmCode: string): Promise<TbmAssignmentContext | null> {
     const { data, error } = await supabase
       .schema("tbm")
-      .from("v_current_assignments")
+      .from("v_assignment_context")
       .select("*")
       .eq("tbm_code", tbmCode)
+      .is("end_date", null)
       .maybeSingle()
       .overrideTypes<TbmAssignmentContext>()
 
     assertNoError(error)
 
-    return data ?? null
+    return tbmAssignmentContextSchema.nullable().parse(data)
   },
 }

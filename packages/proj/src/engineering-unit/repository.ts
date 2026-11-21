@@ -11,7 +11,7 @@ export interface EngineeringUnitRepository {
 
   findByProjectId(projectId: string | null): Promise<EngineeringUnit[]>
 
-  create(project_id: string, input: CreateEngineeringUnitInput): Promise<void>
+  create(input: CreateEngineeringUnitInput): Promise<void>
 
   update(id: string, input: UpdateEngineeringUnitInput): Promise<void>
 

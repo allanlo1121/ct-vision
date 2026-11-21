@@ -7,20 +7,19 @@ import {
   DrawerTitle,
   DrawerDescription,
 } from "@workspace/ui/components/drawer"
-import { TITLE } from "../constants"
+import { ENTITY } from "@/lib/proj/tunnel"
 
 import UpdateForm from "./update-form"
 import type { Tunnel } from "@workspace/proj/tunnel"
 
 interface UpdateDrawerProps {
-  tunnel: Tunnel
+  row: Tunnel
   open: boolean
   onOpenChange: (open: boolean) => void
 }
 
 export function UpdateDrawer({
-  tunnel,
-
+  row,
   open,
   onOpenChange,
 }: UpdateDrawerProps) {
@@ -29,14 +28,14 @@ export function UpdateDrawer({
       <DrawerContent>
         <div className="mx-auto w-full max-w-3xl">
           <DrawerHeader>
-            <DrawerTitle>更新{TITLE}</DrawerTitle>
-            <DrawerDescription>修改{TITLE}的基本信息及状态。</DrawerDescription>
+            <DrawerTitle>更新{ENTITY.label}</DrawerTitle>
+            <DrawerDescription>修改{ENTITY.label}的基本信息及状态。</DrawerDescription>
           </DrawerHeader>
 
           <div className="px-4 pb-6">
             <UpdateForm
-              key={tunnel.id}
-              tunnel={tunnel}
+              key={row.id}
+              row={row}
               onSuccess={() => onOpenChange(false)}
               onCancel={() => onOpenChange(false)}
             />

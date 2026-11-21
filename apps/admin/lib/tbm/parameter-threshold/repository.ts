@@ -1,28 +1,23 @@
-import { createClient } from "@workspace/supabase/server"
 
+import { createClient } from "@workspace/supabase/server"
+import type { AdminParameterThresholdRepository } from "./interface"
 import { assertNoError } from "@workspace/supabase/errors"
 import { AppError } from "@workspace/errors"
-import { fetchAllPages } from "@workspace/supabase/utils"
+
 
 import {
-  type TbmParameterThresholdRepository,
-  type CreateTbmParameterThresholdInput,
-  type UpdateTbmParameterThresholdInput,
-  type TbmParameterThreshold,
-  type TbmThresholdRuleList,
-  type TbmParameterThresholdWithBase,
-  tbmParameterThresholdSchema,
-  tbmParameterThresholdWithBaseSchema,
-  tbmThresholdRuleListSchema
+  type ParameterThreshold,
+  type CreateParameterThresholdInput,
+  type UpdateParameterThresholdInput,
+  type ThresholdWithParameter,
+  parameterThresholdSchema,
+  thresholdWithParameterSchema
 } from "@workspace/tbm/parameter"
-
-import { } from "@workspace/tbm/parameter"
 
 import { ENTITY } from "./constants"
 
-
-export const tbmParameterThresholdRepository: TbmParameterThresholdRepository = {
-  async findById(id: number): Promise<TbmParameterThreshold | null> {
+export const parameterThresholdRepository: AdminParameterThresholdRepository = {
+  async find(id: number): Promise<ParameterThreshold | null> {
     const supabase = await createClient()
 
     const { data, error } = await supabase
@@ -34,104 +29,11 @@ export const tbmParameterThresholdRepository: TbmParameterThresholdRepository = 
 
     assertNoError(error)
 
-    return data ? tbmParameterThresholdSchema.parse(data) : null
+    return data ? parameterThresholdSchema.parse(data) : null
   },
 
-  async findByTbmParameterId(
-    tbmParameterId: number
-  ): Promise<TbmParameterThreshold | null> {
-    const supabase = await createClient()
 
-    const { data, error } = await supabase
-      .schema("tbm")
-      .from("parameter_thresholds")
-      .select("*")
-      .eq("tbm_parameter_id", tbmParameterId)
-      .maybeSingle()
-
-    assertNoError(error)
-
-    return data ? tbmParameterThresholdSchema.parse(data) : null
-  },
-  async listByTbmCode(
-    tbmCode: string,
-    subsystemCode: string | null = null
-  ): Promise<TbmParameterThresholdWithBase[]> {
-    const supabase = await createClient()
-
-    let query = supabase
-      .schema("tbm")
-      .from("parameter_thresholds")
-      .select(`
-      *,
-      tbm_parameter:tbm_parameters!inner(
-        *,
-        parameter:parameters!inner(*)
-      )
-    `)
-      .eq("tbm_parameter.tbm_code", tbmCode)
-
-    if (subsystemCode) {
-      query = query.eq(
-        "tbm_parameter.parameter.subsystem_code",
-        subsystemCode
-      )
-    }
-
-    const { data, error } = await query.order("id")
-
-    assertNoError(error)
-
-    return tbmParameterThresholdWithBaseSchema.array().parse(data ?? [])
-  },
-
-  async findByTbmCodes(
-    tbmCodes: string[],
-    subsystemCode: string | null = null
-  ): Promise<TbmThresholdRuleList[]> {
-    if (tbmCodes.length === 0) return []
-
-    const supabase = await createClient()
-
-    let query = supabase
-      .schema("tbm")
-      .from("v_parameter_threshold_rules")
-      .select("*")
-      .in("tbm_code", tbmCodes)
-
-    if (subsystemCode) {
-      query = query.eq("subsystem_code", subsystemCode)
-    }
-
-    const { data, error } = await query
-      .order("parameter_code")
-      .order("severity_code")
-
-    assertNoError(error)
-
-    return tbmThresholdRuleListSchema.array().parse(data ?? [])
-  },
-
-  async findAll(): Promise<TbmParameterThreshold[]> {
-    const supabase = await createClient()
-
-    return fetchAllPages<TbmParameterThreshold>({
-      fetchPage: async (from, to) => {
-        const { data, error } = await supabase
-          .schema("tbm")
-          .from("parameter_thresholds")
-          .select("*")
-          .order("sort_order")
-          .range(from, to)
-
-        assertNoError(error)
-
-        return tbmParameterThresholdSchema.array().parse(data ?? [])
-      },
-    })
-  },
-
-  async create(input: CreateTbmParameterThresholdInput): Promise<void> {
+  async create(input: CreateParameterThresholdInput): Promise<void> {
     const supabase = await createClient()
 
 
@@ -141,7 +43,6 @@ export const tbmParameterThresholdRepository: TbmParameterThresholdRepository = 
       .insert(input)
       .select("*")
       .maybeSingle()
-
 
     assertNoError(error)
 
@@ -154,7 +55,7 @@ export const tbmParameterThresholdRepository: TbmParameterThresholdRepository = 
   },
   async update(
     id: number,
-    input: UpdateTbmParameterThresholdInput
+    input: UpdateParameterThresholdInput
   ): Promise<void> {
     const supabase = await createClient()
 
@@ -170,22 +71,10 @@ export const tbmParameterThresholdRepository: TbmParameterThresholdRepository = 
 
     if (!data) {
       throw new AppError({
-        message: `更新${ENTITY.label}失败：数据库未返回记录`,
+        message: `更新${ENTITY.label}失败：记录不存在或未返回数据`,
         code: "INTERNAL_ERROR",
       })
     }
-  },
-  async upsertMany(inputs): Promise<void> {
-    if (inputs.length === 0) return
-    const supabase = await createClient()
-    const { error } = await supabase
-      .schema("tbm")
-      .from("parameter_thresholds")
-      .upsert(inputs, {
-        onConflict: "tbm_parameter_id,severity_code",
-      })
-
-    assertNoError(error)
   },
 
   async delete(id: number): Promise<void> {
@@ -199,5 +88,34 @@ export const tbmParameterThresholdRepository: TbmParameterThresholdRepository = 
 
     assertNoError(error)
   },
+
+  async listBySubsystem(
+    subsystemCode: string | null = null
+  ): Promise<ThresholdWithParameter[]> {
+    const supabase = await createClient()
+
+    let query = supabase
+      .schema("tbm")
+      .from("parameter_thresholds")
+      .select(`
+      *,
+      parameter:parameters!inner(*)
+    `)
+
+    if (subsystemCode) {
+      query = query.eq("parameter.subsystem_code", subsystemCode)
+    }
+
+    const { data, error } = await query
+      .order("sort_order", {
+        referencedTable: "parameter",
+        ascending: true,
+      })
+
+    assertNoError(error)
+
+    return thresholdWithParameterSchema.array().parse(data ?? [])
+  }
+
 }
 
