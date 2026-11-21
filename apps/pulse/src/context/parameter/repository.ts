@@ -17,8 +17,6 @@ export const thresholdRuleRepository = {
   ): Promise<TbmThresholdRuleListItem[]> {
     if (tbmCodes.length === 0) return []
 
-
-
     const { data, error } = await supabase
       .schema("tbm")
       .rpc("get_active_parameter_threshold_rules", {

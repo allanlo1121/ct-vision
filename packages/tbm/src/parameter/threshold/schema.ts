@@ -120,7 +120,12 @@ export type ThresholdRulesByTbm = Record<TbmCode, ThresholdRulesByParameter>
 
 
 export const tbmThresholdRuleListItemSchema = thresholdWithParameterSchema.omit({
+  id: true,
   is_disabled: true,
+  created_at: true,
+  updated_at: true,
+  created_by: true,
+  updated_by: true,
   remark: true
 }).safeExtend({
   start_ring: ringNoSchema.nullable(),

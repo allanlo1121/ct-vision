@@ -22,7 +22,7 @@ export const tbmAssignmentRepository: PulseAssignmentRepository = {
   async findCurrent(tbmCode: string): Promise<TbmAssignmentContext | null> {
     const { data, error } = await supabase
       .schema("tbm")
-      .from("v_current_assignments")
+      .from("v_assignment_context")
       .select("*")
       .eq("tbm_code", tbmCode)
       .is("end_date", null)
