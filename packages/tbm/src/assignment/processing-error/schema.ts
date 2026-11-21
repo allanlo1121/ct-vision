@@ -5,9 +5,9 @@ import {
   timestampSchema,
   uuidSchema,
   serialIdSchema,
-
+  reviewStatusSchema
 } from "@workspace/shared/schemas"
-import { processingErrorStatusSchema } from "./enum"
+
 
 export const processingErrorBaseSchema = z.object({
 
@@ -34,7 +34,7 @@ export const processingErrorBaseSchema = z.object({
     title: "发生时间",
     description: "处理错误发生的时间",
   }),
-  status: processingErrorStatusSchema.meta({
+  review_status: reviewStatusSchema.meta({
     title: "状态",
     description: "处理错误的状态",
   }),

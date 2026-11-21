@@ -31,20 +31,20 @@ export const tbmPhaseTypeOptions = tbmPhaseTypeSchema.options.map((value) => ({
 
 
 
-export const processingErrorStatusSchema = z.enum([
-    "open",
-    "resolved",
-])
+// export const processingErrorStatusSchema = z.enum([
+//     "open",
+//     "resolved",
+// ])
 
-export type ProcessingErrorStatus =
-    z.infer<typeof processingErrorStatusSchema>
+// export type ProcessingErrorStatus =
+//     z.infer<typeof processingErrorStatusSchema>
 
-export const processingErrorStatusLabels = {
-    open: "未处理",
-    resolved: "已处理",
-} as const satisfies Record<ProcessingErrorStatus, string>
+// export const processingErrorStatusLabels = {
+//     open: "未处理",
+//     resolved: "已处理",
+// } as const satisfies Record<ProcessingErrorStatus, string>
 
-export const processingErrorStatusOptions = processingErrorStatusSchema.options.map((value) => ({
-    value,
-    label: processingErrorStatusLabels[value]
-}))
+// export const processingErrorStatusOptions = processingErrorStatusSchema.options.map((value) => ({
+//     value,
+//     label: processingErrorStatusLabels[value]
+// }))

@@ -20,7 +20,7 @@ export async function reportProcessingError({
         error_code: errorCode,
         error_message: errorMessage,
         occurred_at: occurredAt,
-        status: "open",
+        review_status: "pending",
     }
 
     // 1. 保存错误记录

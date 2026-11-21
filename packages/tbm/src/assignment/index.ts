@@ -106,14 +106,6 @@ export type { ProcessingErrorRepository } from "./processing-error"
 
 
 export {
-  processingErrorStatusSchema,
-  processingErrorStatusLabels,
-  processingErrorStatusOptions,
-  type ProcessingErrorStatus
-} from "./processing-error"
-
-
-export {
   getRingPhaseSchema,
   ringPhaseResultSchema,
   ringPhaseItemSchema,

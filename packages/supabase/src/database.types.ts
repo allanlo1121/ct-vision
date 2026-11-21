@@ -1108,12 +1108,6 @@ isOneToOne: false
       foreignKeyName: "parameter_alarms_parameter_code_fkey"
       columns: ["parameter_code"]
 isOneToOne: false
-      referencedRelation: "v_parameter_threshold_defaults"
-      referencedColumns: ["parameter_code"]
-    },{
-      foreignKeyName: "parameter_alarms_parameter_code_fkey"
-      columns: ["parameter_code"]
-isOneToOne: false
       referencedRelation: "v_parameter_thresholds"
       referencedColumns: ["parameter_code"]
     },{
@@ -1159,12 +1153,6 @@ isOneToOne: false
       columns: ["parameter_code"]
 isOneToOne: false
       referencedRelation: "v_parameter_control_default_rules"
-      referencedColumns: ["parameter_code"]
-    },{
-      foreignKeyName: "parameter_anomaly_detections_parameter_code_fkey"
-      columns: ["parameter_code"]
-isOneToOne: false
-      referencedRelation: "v_parameter_threshold_defaults"
       referencedColumns: ["parameter_code"]
     },{
       foreignKeyName: "parameter_anomaly_detections_parameter_code_fkey"
@@ -1220,12 +1208,6 @@ isOneToOne: false
       foreignKeyName: "parameter_anomaly_rule_bindings_parameter_code_fkey"
       columns: ["parameter_code"]
 isOneToOne: false
-      referencedRelation: "v_parameter_threshold_defaults"
-      referencedColumns: ["parameter_code"]
-    },{
-      foreignKeyName: "parameter_anomaly_rule_bindings_parameter_code_fkey"
-      columns: ["parameter_code"]
-isOneToOne: false
       referencedRelation: "v_parameter_thresholds"
       referencedColumns: ["parameter_code"]
     }
@@ -1273,12 +1255,6 @@ isOneToOne: false
       columns: ["parameter_code"]
 isOneToOne: false
       referencedRelation: "v_parameter_control_default_rules"
-      referencedColumns: ["parameter_code"]
-    },{
-      foreignKeyName: "parameter_control_default_rules_parameter_code_fkey"
-      columns: ["parameter_code"]
-isOneToOne: false
-      referencedRelation: "v_parameter_threshold_defaults"
       referencedColumns: ["parameter_code"]
     },{
       foreignKeyName: "parameter_control_default_rules_parameter_code_fkey"
@@ -1384,12 +1360,6 @@ isOneToOne: false
       foreignKeyName: "parameter_notification_policies_parameter_code_fkey"
       columns: ["parameter_code"]
 isOneToOne: false
-      referencedRelation: "v_parameter_threshold_defaults"
-      referencedColumns: ["parameter_code"]
-    },{
-      foreignKeyName: "parameter_notification_policies_parameter_code_fkey"
-      columns: ["parameter_code"]
-isOneToOne: false
       referencedRelation: "v_parameter_thresholds"
       referencedColumns: ["parameter_code"]
     },{
@@ -1402,14 +1372,14 @@ isOneToOne: false
                   ]
                 },"parameter_threshold_defaults": {
                   Row: {
-                    "created_at": string,"created_by": string | null,"id": number,"is_disabled": boolean,"min_record_delta": number,"min_record_interval_seconds": number,"parameter_code": string,"reference_value": number | null,"remark": string | null,"severity_code": string,"threshold_type": string,"threshold_value": number,"updated_at": string | null,"updated_by": string | null
+                    "created_at": string,"created_by": string | null,"id": number,"is_disabled": boolean,"parameter_code": string,"reference_value": number | null,"remark": string | null,"severity": number,"threshold_type": string,"threshold_value": number,"updated_at": string | null,"updated_by": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "created_at"?: string,"created_by"?: string | null,"id"?: never,"is_disabled"?: boolean,"min_record_delta"?: number,"min_record_interval_seconds"?: number,"parameter_code": string,"reference_value"?: number | null,"remark"?: string | null,"severity_code": string,"threshold_type": string,"threshold_value": number,"updated_at"?: string | null,"updated_by"?: string | null
+                    "created_at"?: string,"created_by"?: string | null,"id"?: never,"is_disabled"?: boolean,"parameter_code": string,"reference_value"?: number | null,"remark"?: string | null,"severity"?: number,"threshold_type": string,"threshold_value": number,"updated_at"?: string | null,"updated_by"?: string | null
                   }
                   Update: {
-                    "created_at"?: string,"created_by"?: string | null,"id"?: never,"is_disabled"?: boolean,"min_record_delta"?: number,"min_record_interval_seconds"?: number,"parameter_code"?: string,"reference_value"?: number | null,"remark"?: string | null,"severity_code"?: string,"threshold_type"?: string,"threshold_value"?: number,"updated_at"?: string | null,"updated_by"?: string | null
+                    "created_at"?: string,"created_by"?: string | null,"id"?: never,"is_disabled"?: boolean,"parameter_code"?: string,"reference_value"?: number | null,"remark"?: string | null,"severity"?: number,"threshold_type"?: string,"threshold_value"?: number,"updated_at"?: string | null,"updated_by"?: string | null
                   }
                   Relationships: [
                     {
@@ -1429,12 +1399,6 @@ isOneToOne: false
       columns: ["parameter_code"]
 isOneToOne: false
       referencedRelation: "v_parameter_control_default_rules"
-      referencedColumns: ["parameter_code"]
-    },{
-      foreignKeyName: "parameter_threshold_defaults_parameter_code_fkey"
-      columns: ["parameter_code"]
-isOneToOne: false
-      referencedRelation: "v_parameter_threshold_defaults"
       referencedColumns: ["parameter_code"]
     },{
       foreignKeyName: "parameter_threshold_defaults_parameter_code_fkey"
@@ -1478,12 +1442,6 @@ isOneToOne: false
       foreignKeyName: "parameter_thresholds_parameter_code_fkey"
       columns: ["parameter_code"]
 isOneToOne: false
-      referencedRelation: "v_parameter_threshold_defaults"
-      referencedColumns: ["parameter_code"]
-    },{
-      foreignKeyName: "parameter_thresholds_parameter_code_fkey"
-      columns: ["parameter_code"]
-isOneToOne: false
       referencedRelation: "v_parameter_thresholds"
       referencedColumns: ["parameter_code"]
     }
@@ -1510,14 +1468,14 @@ isOneToOne: false
                   ]
                 },"processing_errors": {
                   Row: {
-                    "assignment_id": string | null,"created_at": string,"error_code": string,"error_message": string,"id": number,"occurred_at": string,"status": string,"tbm_code": string
+                    "assignment_id": string | null,"created_at": string,"error_code": string,"error_message": string,"id": number,"occurred_at": string,"review_status": string,"tbm_code": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "assignment_id"?: string | null,"created_at"?: string,"error_code": string,"error_message": string,"id"?: never,"occurred_at": string,"status"?: string,"tbm_code": string
+                    "assignment_id"?: string | null,"created_at"?: string,"error_code": string,"error_message": string,"id"?: never,"occurred_at": string,"review_status"?: string,"tbm_code": string
                   }
                   Update: {
-                    "assignment_id"?: string | null,"created_at"?: string,"error_code"?: string,"error_message"?: string,"id"?: never,"occurred_at"?: string,"status"?: string,"tbm_code"?: string
+                    "assignment_id"?: string | null,"created_at"?: string,"error_code"?: string,"error_message"?: string,"id"?: never,"occurred_at"?: string,"review_status"?: string,"tbm_code"?: string
                   }
                   Relationships: [
                     {
@@ -1774,12 +1732,6 @@ isOneToOne: false
       foreignKeyName: "tbm_parameters_parameter_code_fkey"
       columns: ["parameter_code"]
 isOneToOne: false
-      referencedRelation: "v_parameter_threshold_defaults"
-      referencedColumns: ["parameter_code"]
-    },{
-      foreignKeyName: "tbm_parameters_parameter_code_fkey"
-      columns: ["parameter_code"]
-isOneToOne: false
       referencedRelation: "v_parameter_thresholds"
       referencedColumns: ["parameter_code"]
     },{
@@ -1838,12 +1790,6 @@ isOneToOne: false
       columns: ["parameter_code"]
 isOneToOne: false
       referencedRelation: "v_parameter_control_default_rules"
-      referencedColumns: ["parameter_code"]
-    },{
-      foreignKeyName: "parameter_thresholds_parameter_code_fkey"
-      columns: ["parameter_code"]
-isOneToOne: false
-      referencedRelation: "v_parameter_threshold_defaults"
       referencedColumns: ["parameter_code"]
     },{
       foreignKeyName: "parameter_thresholds_parameter_code_fkey"
@@ -2009,12 +1955,6 @@ isOneToOne: false
       foreignKeyName: "tbm_parameters_parameter_code_fkey"
       columns: ["parameter_code"]
 isOneToOne: false
-      referencedRelation: "v_parameter_threshold_defaults"
-      referencedColumns: ["parameter_code"]
-    },{
-      foreignKeyName: "tbm_parameters_parameter_code_fkey"
-      columns: ["parameter_code"]
-isOneToOne: false
       referencedRelation: "v_parameter_thresholds"
       referencedColumns: ["parameter_code"]
     },{
@@ -2048,20 +1988,6 @@ isOneToOne: false
                 },"v_parameter_control_default_rules": {
                   Row: {
                     "aggregation": string | null,"data_type": string,"description": string | null,"digits": number | null,"id": number | null,"is_enabled": boolean | null,"max_value": number | null,"min_value": number | null,"parameter_code": string,"parameter_name": string,"severity": number | null,"sort_order": number,"subsystem_code": string,"target_value": number | null,"unit": string | null
-                  }
-                  ComputedFields: never
-                  Relationships: [
-                    {
-      foreignKeyName: "parameters_subsystem_code_fkey"
-      columns: ["subsystem_code"]
-isOneToOne: false
-      referencedRelation: "subsystems"
-      referencedColumns: ["code"]
-    }
-                  ]
-                },"v_parameter_threshold_defaults": {
-                  Row: {
-                    "data_type": string,"description": string | null,"digits": number | null,"id": number | null,"is_disabled": boolean,"parameter_code": string,"parameter_name": string,"reference_value": number | null,"severity_code": string | null,"sort_order": number,"subsystem_code": string,"threshold_type": string | null,"threshold_value": number | null,"unit": string | null
                   }
                   ComputedFields: never
                   Relationships: [
@@ -2150,12 +2076,6 @@ isOneToOne: false
       columns: ["parameter_code"]
 isOneToOne: false
       referencedRelation: "v_parameter_control_default_rules"
-      referencedColumns: ["parameter_code"]
-    },{
-      foreignKeyName: "tbm_parameters_parameter_code_fkey"
-      columns: ["parameter_code"]
-isOneToOne: false
-      referencedRelation: "v_parameter_threshold_defaults"
       referencedColumns: ["parameter_code"]
     },{
       foreignKeyName: "tbm_parameters_parameter_code_fkey"
