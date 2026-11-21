@@ -1,9 +1,8 @@
 import mqtt, { type MqttClient } from "mqtt"
-import { promisify } from "node:util"
+
 import os from "node:os"
-import { handleRealdata } from "../ingestion/hendle-realdata"
-import { mapRealdata } from "../ingestion/mappers/realdata.mapper"
-import { handleHeartbeat } from "../ingestion/handle-heartbeat"
+
+import { mapRealdata } from "../realtime/realdata/mapper"
 import { processRealdata } from "../processing/process-realdata"
 
 let client: MqttClient | null = null
@@ -28,8 +27,7 @@ export async function startMqtt(): Promise<void> {
 
     mqttClient.subscribe(
       [
-        "chengtong/+/up/realdata",
-        "chengtong/+/up/heartbeat",
+        "chengtong/+/up/realdata"
       ],
       (error) => {
         if (error) {
@@ -79,16 +77,6 @@ async function dispatchMqttMessage(
   const tbmCode = parts[1]
   const messageType = parts[3]
 
-  // const context = tbmRealtimeContextStore.get(tbmCode)
-
-  // if (!context) {
-  //   console.warn("MQTT message from inactive TBM", {
-  //     tbmCode,
-  //     topic,
-  //   })
-  //   return
-  // }
-
   let raw: unknown
 
   try {
@@ -112,14 +100,6 @@ async function dispatchMqttMessage(
       )
       const data = mapRealdata(raw)
 
-      // 原始数据存储
-      void handleRealdata(tbmCode, data).catch((error) => {
-        console.error("Realdata ingestion failed", {
-          tbmCode,
-          error,
-        })
-      })
-
       // 业务计算
       void processRealdata(tbmCode, data).catch((error) => {
         console.error("Realdata processing failed", {
@@ -128,10 +108,6 @@ async function dispatchMqttMessage(
         })
       })
 
-      break
-
-    case "heartbeat":
-      await handleHeartbeat(tbmCode, raw)
       break
 
     default:

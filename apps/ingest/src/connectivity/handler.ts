@@ -1,5 +1,5 @@
-import { connectivityRepository } from "./repositories/connectivity.repository"
-import type { CreateTbmConnectivityInput } from "@workspace/tbm/runtime"
+import { connectivityRepository } from "../connectivity/repository"
+import type { CreateTbmConnectivityInput } from "@workspace/tbm/assignment"
 
 export async function handleHeartbeat(
   tbmCode: string,

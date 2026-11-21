@@ -7,25 +7,26 @@ import type { TbmParameterWithBase, NotificationPolicyBase, AnomalyRuleBindingIt
 import { tbmParameterWithBaseSchema, anomalyRuleBindingListSchema } from "@workspace/tbm/parameter"
 
 
-import type { TbmThresholdRuleListItem } from "@workspace/tbm/parameter"
-import { tbmThresholdRuleListItemSchema, notificationPolicyBaseSchema, type ParameterCode } from "@workspace/tbm/parameter"
+import type { TbmThresholdRuleItem } from "@workspace/tbm/parameter"
+import { tbmThresholdRuleItemSchema, notificationPolicyBaseSchema, type ParameterCode } from "@workspace/tbm/parameter"
 
 export const thresholdRuleRepository = {
 
   async findByTbmCodes(
-    tbmCodes: string[]
-  ): Promise<TbmThresholdRuleListItem[]> {
+    tbmCodes: TbmCode[]
+  ): Promise<TbmThresholdRuleItem[]> {
     if (tbmCodes.length === 0) return []
 
     const { data, error } = await supabase
       .schema("tbm")
-      .rpc("get_active_parameter_threshold_rules", {
-        p_tbm_codes: tbmCodes,
-      })
+      .from("v_active_parameter_threshold_rules")
+      .select("*")
+      .in("tbm_code", tbmCodes)
+
 
     assertNoError(error)
 
-    return tbmThresholdRuleListItemSchema.array().parse(data ?? [])
+    return tbmThresholdRuleItemSchema.array().parse(data ?? [])
   },
 }
 

@@ -5,7 +5,7 @@ import type {
   Severity,
   ParameterCode,
   TbmParameterWithBase,
-  TbmThresholdRuleListItem,
+  TbmThresholdRuleItem,
   ThresholdRulesByTbm,
   NotificationPolicyBase,
   AnomalyRuleBindingItem,
@@ -20,7 +20,7 @@ import type { ParameterContext } from "./types"
 export function buildParameterContexts(
   tbmCodes: TbmCode[],
   parameterRows: TbmParameterWithBase[],
-  thresholdRows: TbmThresholdRuleListItem[],
+  thresholdRows: TbmThresholdRuleItem[],
   anomalyRuleRows: AnomalyRuleBindingItem[],
   notificationPolicies: NotificationPolicyBase[]
 ): Map<TbmCode, Record<ParameterCode, ParameterContext>> {
@@ -162,7 +162,7 @@ export function buildAnomalyRulesByParameter(
 
 
 export function buildTbmThresholdRules(
-  rows: TbmThresholdRuleListItem[]
+  rows: TbmThresholdRuleItem[]
 ): ThresholdRulesByParameter {
   const result: ThresholdRulesByParameter = {}
 
@@ -176,11 +176,9 @@ export function buildTbmThresholdRules(
     result[parameterCode][severity].push({
       start_ring: row.start_ring,
       end_ring: row.end_ring,
-      severity: row.severity,
       threshold_type: row.threshold_type,
       reference_value: row.reference_value,
-      threshold_value: row.threshold_value,
-
+      threshold_value: row.threshold_value
     })
   }
 
@@ -193,7 +191,7 @@ export type MultiTbmThresholdRules = ThresholdRulesByTbm
  * 将多台 TBM 的数据库规则转换为缓存结构
  */
 export function buildMultiTbmThresholdRules(
-  rows: TbmThresholdRuleListItem[]
+  rows: TbmThresholdRuleItem[]
 ): MultiTbmThresholdRules {
   const result: MultiTbmThresholdRules = {}
 
@@ -209,10 +207,9 @@ export function buildMultiTbmThresholdRules(
     result[tbmCode][parameterCode][severity].push({
       start_ring: row.start_ring,
       end_ring: row.end_ring,
-      severity: row.severity,
       threshold_type: row.threshold_type,
       reference_value: row.reference_value,
-      threshold_value: row.threshold_value,
+      threshold_value: row.threshold_value
     })
   }
 

@@ -2,7 +2,7 @@
 import type { AnomalyRuleItem } from "@workspace/tbm/parameter"
 import type { TbmCode } from "@workspace/tbm/"
 import type { ParameterAnomalyResult } from "./types"
-import { realdataRepository } from "../../../ingestion/repositories/realdata.repository"
+import { realdataRepository } from "../../../realtime/realdata/repository"
 import { toFiniteNumber } from "../../../utils/math"
 import { evaluateMeanDeviation } from "./mean-deviation"
 

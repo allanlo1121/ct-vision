@@ -130,7 +130,7 @@ export {
   parameterRuleSnapshotSchema,
   tbmThresholdRuleSchema,
   assignmentParameterThresholdListItemSchema,
-  tbmThresholdRuleListItemSchema
+  tbmThresholdRuleItemSchema
 } from "./threshold"
 
 
@@ -144,8 +144,7 @@ export type {
   ImportAssignmentParameterThresholdInput,
   ImportAssignmentParameterThresholdOutput,
   ParameterThresholdFields,
-  AssignmentParameterThresholdListItem,
-  TbmThresholdRuleListItem
+  AssignmentParameterThresholdListItem  
 } from "./threshold"
 
 export type { AssignmentParameterThresholdRepository } from "./threshold"
@@ -157,6 +156,7 @@ export type {
   ThresholdRulesBySeverity,
   ThresholdRulesByParameter,
   ThresholdRulesByTbm,
+  TbmThresholdRuleItem
 } from "./threshold"
 
 

@@ -1,6 +1,5 @@
-import { realdataSupabase, supabase } from "../../db/supabase"
+import { realdataSupabase } from "../../db/supabase"
 import { assertNoError } from "@workspace/supabase/errors"
-import type { TbmRealData } from "../../types"
 
 export type RealdataTableName = `shield_${string}`
 
@@ -8,18 +7,6 @@ function getShieldTableName(tbmCode: string): RealdataTableName {
   const normalized = tbmCode.toLowerCase().replace(/[^a-z0-9_]/g, "_")
 
   return `shield_${normalized}` as RealdataTableName
-}
-
-async function getAllowedParameterCodes(): Promise<Set<string>> {
-  const { data, error } = await supabase
-    .schema("tbm")
-    .from("parameters")
-    .select("code")
-    .eq("is_realdata_enabled", true)
-
-  if (error) throw error
-
-  return new Set((data ?? []).map((row) => row.code))
 }
 
 
@@ -70,33 +57,6 @@ function prepareQuery(parameterCodes: string[]) {
 
 
 export const realdataRepository = {
-  insert: async function (tbmCode: string, assignmentId: string | null, data: TbmRealData): Promise<void> {
-    const tableName = getShieldTableName(tbmCode)
-
-    const allowedCodes = await getAllowedParameterCodes()
-
-    const values = Object.fromEntries(
-      Object.entries(data.values).filter(
-        ([code, value]) => allowedCodes.has(code) && value !== undefined
-      )
-    )
-
-    // console.log("Inserting row into table:", tableName, values)
-
-    const row = {
-      tbm_code: tbmCode,
-      sampled_at: new Date(data.sampledAtMs).toISOString(),
-      assignment_id: assignmentId,
-      ...values,
-    }
-
-    const { error } = await realdataSupabase
-      .schema("tbm")
-      .from(tableName)
-      .insert(row as never)
-
-    if (error) throw error
-  },
   async findByTimeRange(
     input: FindByTimeRangeInput
   ): Promise<RealdataRow[]> {
@@ -141,6 +101,7 @@ export const realdataRepository = {
 
     return (data ?? []) as unknown as RealdataRow[]
   },
+
 
   async findByRingRange(
     input: FindByRingRangeInput

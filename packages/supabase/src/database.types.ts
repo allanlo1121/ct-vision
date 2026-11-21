@@ -1807,7 +1807,15 @@ isOneToOne: false
                 }
           }
           Views: {
-            "v_alarm_parameter_thresholds": {
+            "v_active_parameter_threshold_rules": {
+                  Row: {
+                    "assignment_id": string | null,"end_ring": number | null,"parameter_code": string | null,"reference_value": number | null,"severity": number | null,"source": string | null,"start_ring": number | null,"tbm_code": string | null,"threshold_type": string | null,"threshold_value": number | null
+                  }
+                  ComputedFields: never
+                  Relationships: [
+                    
+                  ]
+                },"v_alarm_parameter_thresholds": {
                   Row: {
                     "created_at": string | null,"created_by": string | null,"data_type": string,"digits": number | null,"id": number | null,"is_disabled": boolean | null,"max_report_interval_ms": number,"min_change_value": number,"parameter_code": string | null,"parameter_name": string,"reference_value": number | null,"remark": string | null,"severity": number | null,"sort_order": number,"subsystem_code": string,"threshold_type": string | null,"threshold_value": number | null,"unit": string | null,"updated_at": string | null,"updated_by": string | null
                   }

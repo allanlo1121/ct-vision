@@ -224,6 +224,46 @@ importers:
         specifier: ^6.0.3
         version: 6.0.3
 
+  apps/ingest:
+    dependencies:
+      '@workspace/errors':
+        specifier: workspace:*
+        version: link:../../packages/errors
+      '@workspace/shared':
+        specifier: workspace:*
+        version: link:../../packages/shared
+      '@workspace/tbm':
+        specifier: workspace:*
+        version: link:../../packages/tbm
+      dotenv:
+        specifier: ^17.4.2
+        version: 17.4.2
+      mqtt:
+        specifier: ^5.15.1
+        version: 5.16.1(supports-color@7.2.0)
+      pg:
+        specifier: ^8.21.0
+        version: 8.23.1
+      zod:
+        specifier: 'catalog:'
+        version: 4.6.5
+    devDependencies:
+      '@types/node':
+        specifier: ^26.1.2
+        version: 26.6.5
+      '@types/pg':
+        specifier: ^8.20.0
+        version: 8.23.1
+      tsup:
+        specifier: ^9.0.0
+        version: 9.0.0(jiti@2.7.0)(postcss@8.5.23)(tsx@4.23.15)(typescript@6.0.3)(yaml@2.9.1)
+      tsx:
+        specifier: ^4.23.8
+        version: 4.23.15
+      typescript:
+        specifier: ^6.0.3
+        version: 6.0.3
+
   apps/message-worker:
     dependencies:
       '@supabase/supabase-js':

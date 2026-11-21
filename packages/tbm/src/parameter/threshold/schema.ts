@@ -114,44 +114,30 @@ export const parameterRuleSnapshotSchema = assignmentParameterThresholdBaseSchem
 
 
 
-// 一台 TBM 的所有参数规则
-export type ThresholdRulesByTbm = Record<TbmCode, ThresholdRulesByParameter>
+// // 一台 TBM 的所有参数规则
+// export type ThresholdRulesByTbm = Record<TbmCode, ThresholdRulesByParameter>
 
 
 
-export const tbmThresholdRuleListItemSchema = thresholdWithParameterSchema.omit({
-  id: true,
-  is_disabled: true,
-  created_at: true,
-  updated_at: true,
-  created_by: true,
-  updated_by: true,
+export const tbmThresholdRuleItemSchema = parameterThresholdBaseSchema.omit({ remark: true }).safeExtend({
+  tbm_code: tbmCodeSchema,
+  start_ring: ringNoSchema.nullable(),
+  end_ring: ringNoSchema.nullable(),
+})
+
+
+export type TbmThresholdRuleItem = z.infer<typeof tbmThresholdRuleItemSchema>
+
+
+
+export const thresholdRuleSchema = parameterThresholdBaseSchema.omit({
+  parameter_code: true,
+  severity: true,
   remark: true
 }).safeExtend({
   start_ring: ringNoSchema.nullable(),
   end_ring: ringNoSchema.nullable(),
-  tbm_code: tbmCodeSchema,
-  assignment_id: uuidSchema.nullable(),
-  source: z.enum(["default", "assignment"])
 })
-
-
-export type TbmThresholdRuleListItem = z.infer<typeof tbmThresholdRuleListItemSchema>
-
-
-
-export const thresholdRuleSchema = tbmThresholdRuleListItemSchema
-  .pick({
-    start_ring: true,
-    end_ring: true,
-    threshold_type: true,
-    reference_value: true,
-    threshold_value: true,
-    severity: true
-  }).extend({
-    start_ring: ringNoSchema.nullable(),
-    end_ring: ringNoSchema.nullable(),
-  })
 
 export type ThresholdRule = z.infer<typeof thresholdRuleSchema>
 
@@ -163,13 +149,14 @@ export const tbmThresholdRuleSchema = thresholdRuleSchema.safeExtend({
 export type TbmThresholdRule = z.infer<typeof tbmThresholdRuleSchema>
 
 
-// 按报警等级分组
 export type ThresholdRulesBySeverity = Partial<
   Record<Severity, ThresholdRule[]>
 >
 
-// 按参数编码分组
-export type ThresholdRulesByParameter = Record<
-  ParameterCode,
-  ThresholdRulesBySeverity
+export type ThresholdRulesByParameter = Partial<
+  Record<ParameterCode, ThresholdRulesBySeverity>
+>
+
+export type ThresholdRulesByTbm = Partial<
+  Record<TbmCode, ThresholdRulesByParameter>
 >
