@@ -4,149 +4,173 @@ import { parameterControlRepository } from "./parameter-control.repository"
 import { realdataRepository } from "./realdata.repository"
 import type { ParameterCode } from "@workspace/tbm/parameter"
 import type { RingStatsSummary } from "../schemas/realdata"
-
+import { parameterRepo } from "./parameter.repo"
 
 export const DEFAULT_RING_PARAMETER_CODES: ParameterCode[] = [
-    "b000000001", // 掘进状态
-    "b000000002", // 拼装状态
-    "s010102004", // 刀盘扭矩
-    "s010109001",//刀盘转速
-    "s020901001",//顶部土压
-    "s050001001",//总推进力
-    "s050009003",//推进速度
-    "s050109001"//贯入度
-    // 后续添加其他必查参数
+  "b000000001", // 掘进状态
+  "b000000002", // 拼装状态
+  "s010102004", // 刀盘扭矩
+  "s010109001", // 刀盘转速
+  "s020901001", // 顶部土压
+  "s050001001", // 总推进力
+  "s050009003", // 推进速度
+  "s050109001", // 贯入度
 ]
 
 const EXCAVATION_CODE = "b000000001"
 const SEGMENT_ERECTION_CODE = "b000000002"
 const SAMPLE_INTERVAL_SECONDS = 10
 
-
-
 export const parameterControlService = {
-    async getRingStats(input: {
-        tbmCode: TbmCode
-        assignmentId: string
-        ringNo: number
-    }): Promise<RingStatsSummary | null> {
-        const { tbmCode, assignmentId, ringNo } = input
+  async getRingStats(input: {
+    tbmCode: TbmCode
+    assignmentId: string
+    ringNo: number
+  }): Promise<RingStatsSummary | null> {
+    const { tbmCode, assignmentId, ringNo } = input
 
-        // 1. 获取本环需要统计的参数和有效控制规则
-        const rules =
-            await parameterControlRepository.findEffectiveRules(
-                assignmentId,
-                ringNo
-            )
+    // 1. 查询本环有效的参数控制规则
+    const rules =
+      await parameterControlRepository.findEffectiveRules(
+        assignmentId,
+        ringNo
+      )
 
+    // 2. 合并默认参数与 Control 参数，去重
+    const parameterCodes: ParameterCode[] = [
+      ...new Set<ParameterCode>([
+        ...DEFAULT_RING_PARAMETER_CODES,
+        ...rules.map((rule) => rule.parameter_code),
+      ]),
+    ]
 
-        // 2. 合并默认参数与 Control 参数，并去重
-        const parameterCodes: ParameterCode[] = [
-            ...new Set<ParameterCode>([
-                ...DEFAULT_RING_PARAMETER_CODES,
-                ...rules.map(rule => rule.parameter_code),
-            ]),
-        ]
+    if (parameterCodes.length === 0) {
+      return null
+    }
 
-        // 3. 没有需要查询的参数才返回
-        if (parameterCodes.length === 0) {
-            return null
-        }
+    // 3. 并行获取参数元数据和单环统计数据
+    const [parameterMetas, stats] = await Promise.all([
+      parameterRepo.findByCodes(
+        tbmCode,
+        parameterCodes
+      ),
 
-        // 3. RPC 一次获取所有参数统计
-        const stats = await realdataRepository.getStatsByRing({
-            assignmentId,
-            ringNo,
-            parameterCodes,
-        })
+      realdataRepository.getStatsByRing({
+        assignmentId,
+        ringNo,
+        parameterCodes,
+      }),
+    ])
 
-        // 1. 建立 Control 规则映射
-        const ruleMap = new Map(
-            rules.map(rule => [rule.parameter_code, rule])
+    // 4. 建立参数元数据映射
+    const parameterMap = new Map(
+      parameterMetas.map((parameter) => [
+        parameter.parameter_code,
+        parameter,
+      ])
+    )
+
+    // 5. 建立 Control 规则映射
+    const ruleMap = new Map(
+      rules.map((rule) => [
+        rule.parameter_code,
+        rule,
+      ])
+    )
+
+    // 6. 获取掘进、拼装状态统计
+    const excavation = stats.find(
+      (stat) => stat.parameter_code === EXCAVATION_CODE
+    )
+
+    const segmentErection = stats.find(
+      (stat) => stat.parameter_code === SEGMENT_ERECTION_CODE
+    )
+
+    // 7. 计算各阶段时长
+    const excavationSeconds =
+      (excavation?.sample_count ?? 0) *
+      SAMPLE_INTERVAL_SECONDS
+
+    const segmentErectionSeconds =
+      (segmentErection?.sample_count ?? 0) *
+      SAMPLE_INTERVAL_SECONDS
+
+    const totalSeconds =
+      (excavation?.total_count ?? 0) *
+      SAMPLE_INTERVAL_SECONDS
+
+    const stoppedSeconds = Math.max(
+      0,
+      totalSeconds -
+        excavationSeconds -
+        segmentErectionSeconds
+    )
+
+    // 8. 组装普通参数统计结果
+    const parameters = stats
+      .filter(
+        (stat) =>
+          stat.parameter_code !== EXCAVATION_CODE &&
+          stat.parameter_code !== SEGMENT_ERECTION_CODE
+      )
+      .map((stat) => {
+        const meta = parameterMap.get(
+          stat.parameter_code
         )
 
-        // 2. 提取掘进、拼装状态
-        const excavation = stats.find(
-            stat => stat.parameter_code === EXCAVATION_CODE
+        const rule = ruleMap.get(
+          stat.parameter_code
         )
-
-        const segmentErection = stats.find(
-            stat => stat.parameter_code === SEGMENT_ERECTION_CODE
-        )
-
-
-        // 1. 掘进时长
-        const excavationSeconds =
-            (excavation?.sample_count ?? 0) * SAMPLE_INTERVAL_SECONDS
-
-        // 2. 拼装时长
-        const segmentErectionSeconds =
-            (segmentErection?.sample_count ?? 0) * SAMPLE_INTERVAL_SECONDS
-
-        // 3. 整环总时长
-        const totalSeconds =
-            (excavation?.total_count ?? 0) * SAMPLE_INTERVAL_SECONDS
-
-        // 4. 停机时长
-        const stoppedSeconds = Math.max(
-            0,
-            totalSeconds - excavationSeconds - segmentErectionSeconds
-        )
-
-
-
-        // 4. 过滤状态参数，处理普通参数
-        const parameters = stats
-            .filter(
-                stat =>
-                    stat.parameter_code !== EXCAVATION_CODE &&
-                    stat.parameter_code !== SEGMENT_ERECTION_CODE
-            )
-            .map(stat => {
-                const rule = ruleMap.get(stat.parameter_code)
-
-                return {
-                    parameter_code: stat.parameter_code,
-
-                    // 无 Control 时先使用参数编码作为名称
-                    // 更推荐从参数主数据查询真实名称
-                    parameter_name: rule?.parameter_name ?? stat.parameter_code,
-                    unit: rule?.parameter_unit ?? null,
-
-                    // RPC 已统一使用绝对值统计
-                    stats: {
-                        avg: stat.avg,
-                        min: stat.min,
-                        max: stat.max,
-                        non_zero_avg: stat.non_zero_avg,
-                        sample_count: stat.sample_count,
-                        total_count: stat.total_count,
-                    },
-
-                    // Control 作为可选附加信息
-                    control: rule
-                        ? {
-                            min_value: rule.min_value,
-                            max_value: rule.max_value,
-                            aggregation: rule.aggregation,
-                            exclude_zero: rule.exclude_zero,
-                        }
-                        : null,
-                }
-            })
 
         return {
-            ring: {
-                ringNo: ringNo,
-                excavationSeconds: excavationSeconds,
-                segmentErectionSeconds: segmentErectionSeconds,
-                stoppedSeconds: stoppedSeconds,
-                totalSeconds: totalSeconds,
-            },
-            parameters,
+          parameter_code: stat.parameter_code,
 
+          // 优先采用设备参数名称（包含 custom_name）
+          // 缺失时使用规则名称，最后回退到编码
+          parameter_name:
+            meta?.parameter_name ??
+            rule?.parameter_name ??
+            stat.parameter_code,
+
+          // 优先采用设备参数单位
+          unit:
+            meta?.parameter_unit ??
+            rule?.parameter_unit ??
+            null,
+
+          stats: {
+            avg: stat.avg,
+            min: stat.min,
+            max: stat.max,
+            non_zero_avg: stat.non_zero_avg,
+            sample_count: stat.sample_count,
+            total_count: stat.total_count,
+          },
+
+          // Control 作为可选附加信息
+          control: rule
+            ? {
+                min_value: rule.min_value,
+                max_value: rule.max_value,
+                aggregation: rule.aggregation,
+                exclude_zero: rule.exclude_zero,
+              }
+            : null,
         }
-    },
+      })
+
+    return {
+      ring: {
+        ringNo,
+        excavationSeconds,
+        segmentErectionSeconds,
+        stoppedSeconds,
+        totalSeconds,
+      },
+      parameters,
+    }
+  },
 }
 
 
