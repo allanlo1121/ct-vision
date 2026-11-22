@@ -13,6 +13,7 @@ import {
 } from "fastify-type-provider-zod"
 
 import { errorHandler } from "./errors/error-handler"
+import { tbmQueryRoutes } from "./routes/tbm-query"
 
 export async function buildApp() {
   const app = Fastify({
@@ -63,9 +64,13 @@ export async function buildApp() {
   // 4. 注册业务路由
   await app.register(healthRoutes)
 
-  await app.register(tbmRoutes, {
-    prefix: "/api/agent/tbm",
-  })
+  // await app.register(tbmRoutes, {
+  //   prefix: "/api/agent/tbm",
+  // })
+
+  app.register(tbmQueryRoutes, {
+  prefix: "/api/agent/tbm",
+})
 
   return app
 }

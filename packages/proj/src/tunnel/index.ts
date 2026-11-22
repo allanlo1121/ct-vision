@@ -1,5 +1,6 @@
 export {
   tunnelSchema,
+  tunnelBaseSchema,
   createTunnelSchema,
   createTunnelDefaults,
   updateTunnelSchema,

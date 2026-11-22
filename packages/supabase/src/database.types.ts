@@ -2013,6 +2013,56 @@ isOneToOne: false
       referencedColumns: ["code"]
     }
                   ]
+                },"v_ring_records_summary": {
+                  Row: {
+                    "assignment_id": string,"ended_at": string | null,"ring_no": number,"started_at": string | null,"tbm_code": string
+                  }
+                  ComputedFields: never
+                  Relationships: [
+                    {
+      foreignKeyName: "ring_phase_records_assignment_id_fkey"
+      columns: ["assignment_id"]
+isOneToOne: false
+      referencedRelation: "assignments"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "ring_phase_records_assignment_id_fkey"
+      columns: ["assignment_id"]
+isOneToOne: false
+      referencedRelation: "v_assignment_context"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "ring_phase_records_assignment_id_fkey"
+      columns: ["assignment_id"]
+isOneToOne: false
+      referencedRelation: "v_assignment_details"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "ring_phase_records_assignment_id_fkey"
+      columns: ["assignment_id"]
+isOneToOne: false
+      referencedRelation: "v_current_assignments"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "ring_phase_records_assignment_id_fkey"
+      columns: ["assignment_id"]
+isOneToOne: false
+      referencedRelation: "v_tbm_assignment_list"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "ring_phase_records_assignment_id_fkey"
+      columns: ["assignment_id"]
+isOneToOne: false
+      referencedRelation: "v_tbm_assignments_list"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "ring_phase_records_tbm_code_fkey"
+      columns: ["tbm_code"]
+isOneToOne: false
+      referencedRelation: "tbms"
+      referencedColumns: ["code"]
+    }
+                  ]
                 },"v_tbm_assignment_list": {
                   Row: {
                     "advance_direction": string,"created_at": string,"created_by": string | null,"end_date": string | null,"engineering_unit_name": string | null,"id": string,"project_name": string | null,"remark": string | null,"start_date": string,"tbm_code": string,"tbm_name": string | null,"tunnel_id": string,"tunnel_name": string | null,"updated_at": string | null,"updated_by": string | null
@@ -2109,12 +2159,12 @@ isOneToOne: false
                            },
 "get_ring_phase_details":
 { Args: { "p_end_time": string,"p_start_time": string,"p_tbm_codes": (string)[] }; Returns: {
-              "cutter_change_seconds": number,"engineering_unit_name": string,"excavation_seconds": number,"fault_seconds": number,"maintenance_seconds": number,"project_name": string,"ring_no": number,"segment_erection_seconds": number,"stopped_seconds": number,"tbm_code": string,"tbm_name": string,"total_seconds": number,"tunnel_name": string,"unknown_seconds": number,"waiting_seconds": number
+              "cutter_change_seconds": number,"excavation_seconds": number,"fault_seconds": number,"maintenance_seconds": number,"project_name": string,"ring_no": number,"segment_erection_seconds": number,"stopped_seconds": number,"tbm_code": string,"tbm_name": string,"total_seconds": number,"tunnel_name": string,"unknown_seconds": number,"waiting_seconds": number
             }[]
                            },
 "get_ring_progress":
 { Args: { "p_end_time": string,"p_start_time": string,"p_tbm_codes": (string)[] }; Returns: {
-              "completed_rings": number,"engineering_unit_name": string,"project_name": string,"ring_numbers": (number)[],"tbm_code": string,"tbm_name": string,"tunnel_name": string
+              "first_ring": number,"last_ring": number,"observed_ring_count": number,"project_name": string,"ring_numbers": (number)[],"ring_span": number,"tbm_code": string,"tbm_name": string,"tunnel_name": string
             }[]
                            },
 "import_assignment_parameter_thresholds":

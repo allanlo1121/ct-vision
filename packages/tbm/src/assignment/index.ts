@@ -77,6 +77,7 @@ export {
 
 export type {
   RingPhaseRecord,
+  RingPhaseRecordBase,
   CreateRingPhaseRecordInput,
   ApplyRingPhaseInput,
   ApplyRingPhaseResult,
@@ -84,6 +85,7 @@ export type {
 
 export {
   ringPhaseRecordSchema,
+  ringPhaseRecordBaseSchema,
   createRingPhaseRecordSchema,
   applyRingPhaseResultSchema,
 } from "./ring-phase"
@@ -110,7 +112,7 @@ export {
   ringPhaseResultSchema,
   ringPhaseItemSchema,
   RingPhaseResponseSchema,
-  getRingProgressSchema ,
+  getRingProgressSchema,
   ringProgressItemSchema,
   ringProgressResultSchema
 } from "./ring"
@@ -121,7 +123,7 @@ export type {
   GetRingPhaseInput,
   GetRingPhaseParams,
   RingPhaseItem,
-  RingPhaseResult ,
+  RingPhaseResult,
   GetRingProgressInput,
   GetRingProgressParams,
   RingProgressItem,

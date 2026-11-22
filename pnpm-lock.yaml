@@ -177,6 +177,9 @@ importers:
       '@workspace/errors':
         specifier: workspace:*
         version: link:../../packages/errors
+      '@workspace/hrm':
+        specifier: workspace:*
+        version: link:../../packages/hrm
       '@workspace/proj':
         specifier: workspace:*
         version: link:../../packages/proj

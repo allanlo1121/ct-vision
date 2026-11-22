@@ -15,34 +15,35 @@ import { tbmCodeSchema } from "./enum"
 
 export const tbmBaseSchema = z.object({
   code: tbmCodeSchema,
-  device_id: uuidSchema.nullable().meta({
-    title: "所属设备ID",
-  }),
+
   name: nameSchema.meta({
-    title: "TBM名称",
-    description: "TBM名称",
+    title: "盾构机名称",
+    description: "盾构机中文名称",
   }),
 
   tbm_type_code: masterDataCodeSchema.meta({
-    title: "TBM类型",
-    description: "主数据-TBM类型-TBM_TYPE-XXXX",
+    title: "盾构机类型",
+    description: "盾构机类型，如土压平衡、TBM等",
   }),
 
   diameter: z.number().nullable().meta({
-    title: "TBM直径",
+    title: "盾构机直径",
+    description: "盾构机设备直径",
+  })
+
+})
+
+export const tbmSchema = tbmBaseSchema.safeExtend({
+  device_id: uuidSchema.nullable().meta({
+    title: "所属设备ID",
   }),
-
-
-
   is_disabled: isDisabledSchema,
 })
 
-export const tbmSchema = tbmBaseSchema.safeExtend(auditSchema.shape)
 
-export const createTbmSchema = tbmBaseSchema.omit({
-  device_id: true,
-  is_disabled: true,
-})
+export const tbmWithAuditSchema = tbmSchema.safeExtend(auditSchema.shape)
+
+export const createTbmSchema = tbmBaseSchema
 
 export const updateTbmSchema = tbmSchema
   .omit({
@@ -50,18 +51,13 @@ export const updateTbmSchema = tbmSchema
   })
   .partial()
 
-export const importTbmSchema = tbmSchema.omit({
-  is_disabled: true,
-  device_id: true,
-  created_at: true,
-  updated_at: true,
-  created_by: true,
-  updated_by: true,
-})
+export const importTbmSchema = tbmBaseSchema
 
 export type Tbm = z.infer<typeof tbmSchema>
 
 export type TbmBase = z.infer<typeof tbmBaseSchema>
+
+export type TbmWithAudit = z.infer<typeof tbmWithAuditSchema>
 
 export type CreateTbmInput = z.input<typeof createTbmSchema>
 

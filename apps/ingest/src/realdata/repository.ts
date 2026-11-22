@@ -24,6 +24,14 @@ async function insertRealdata(
 
     const allowedColumns = await getRealdataColumns(tableName)
 
+    const assignmentId = await resolveAssignmentId(
+        tbmCode,
+        data.sampledAtMs
+    )
+
+    console.log("Resolved assignment ID:", assignmentId)
+
+
     const entries = Object.entries(data.values).filter(
         ([code, value]) =>
             PARAMETER_CODE_PATTERN.test(code) &&
@@ -33,12 +41,14 @@ async function insertRealdata(
 
     const columns = [
         "tbm_code",
+        "assignment_id",
         "sampled_at",
         ...entries.map(([code]) => code),
     ]
 
     const values = [
         tbmCode,
+        assignmentId,
         new Date(data.sampledAtMs).toISOString(),
         ...entries.map(([, value]) => value),
     ]
@@ -86,4 +96,25 @@ export const realdataRepository = {
             throw error
         }
     },
+}
+
+
+
+
+// 查询采样日期对应的施工任务
+async function resolveAssignmentId(
+    tbmCode: string
+): Promise<string | null> {
+    const { rows } = await pool.query<{ id: string }>(
+        `
+    select id
+    from tbm.assignments
+    where tbm_code = $1
+      and end_date is null
+    limit 1
+    `,
+        [tbmCode]
+    )
+
+    return rows[0]?.id ?? null
 }

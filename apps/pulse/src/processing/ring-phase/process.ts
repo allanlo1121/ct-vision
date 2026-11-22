@@ -11,6 +11,8 @@ import { TbmParameterValues } from "../../types"
 import { toNumber, toBoolean } from "../../utils"
 import { resolvePhaseType } from "./utils"
 import { ProcessRingPhaseResult } from "./types"
+import type { AdpEvent } from "../../integrations/adp/types"
+import { triggerAdpEvent } from "../../integrations/adp/trigger"
 
 export async function processRingPhase(
   assignment: TbmAssignmentContext,
@@ -101,6 +103,14 @@ export async function processRingPhase(
       previousRing: res.previousRing,
       currentRing: input.ring_no,
       occurredAt: input.started_at,
+    })
+    await triggerAdpEvent({
+      type: "ring.completed",
+      payload: {
+        tbm_code: tbmCode,
+        assignment_id: assignmentId,
+        ring_no: res.previousRing,
+      },
     })
   }
 

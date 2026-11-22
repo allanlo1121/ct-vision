@@ -1,5 +1,6 @@
 export {
   projectSchema,
+  projectBaseSchema,
   createProjectSchema,
   createProjectDefaults,
   updateProjectSchema,

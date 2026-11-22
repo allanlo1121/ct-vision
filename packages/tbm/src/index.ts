@@ -4,6 +4,8 @@ export { type TbmCode, tbmCodeSchema } from "./enum"
 
 export {
   tbmSchema,
+  tbmBaseSchema,
+  tbmWithAuditSchema,
   createTbmSchema,
   updateTbmSchema,
   importTbmSchema,
@@ -12,6 +14,7 @@ export {
 export type {
   Tbm,
   TbmBase,
+  TbmWithAudit,
   CreateTbmInput,
   CreateTbmOutput,
   UpdateTbmInput,

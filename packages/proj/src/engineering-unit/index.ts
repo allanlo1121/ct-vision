@@ -1,5 +1,6 @@
 export {
   engineeringUnitSchema,
+  engineeringUnitBaseSchema,
   createEngineeringUnitSchema,
   createEngineeringUnitDefaults,
   updateEngineeringUnitSchema,

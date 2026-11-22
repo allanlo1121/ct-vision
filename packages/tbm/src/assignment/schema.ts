@@ -190,3 +190,16 @@ export const tbmAssignmentContextSchema = tbmAssignmentSchema.omit({
 
 export type TbmAssignmentContext =
   z.infer<typeof tbmAssignmentContextSchema>
+
+
+export const tbmAssignmentAgentSchema =
+  tbmAssignmentContextSchema.omit({
+    tbm_code: true,
+    tunnel_id: true
+  })
+
+export const tbmAssignmentAgentResultSchema =
+  z.array(tbmAssignmentAgentSchema)
+
+export type TbmAssignmentAgent =
+  z.infer<typeof tbmAssignmentAgentSchema>
