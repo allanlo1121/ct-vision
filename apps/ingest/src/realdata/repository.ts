@@ -24,13 +24,7 @@ async function insertRealdata(
 
     const allowedColumns = await getRealdataColumns(tableName)
 
-    const assignmentId = await resolveAssignmentId(
-        tbmCode,
-        data.sampledAtMs
-    )
-
-    console.log("Resolved assignment ID:", assignmentId)
-
+    const assignmentId = await resolveAssignmentId(tbmCode)
 
     const entries = Object.entries(data.values).filter(
         ([code, value]) =>
