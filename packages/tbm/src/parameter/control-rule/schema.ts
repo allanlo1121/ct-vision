@@ -1,10 +1,12 @@
 import { z } from "zod"
-import { serialIdSchema, timestampSchema, uuidSchema, ringNoSchema } from "@workspace/shared"
+import { serialIdSchema, timestampSchema, uuidSchema, ringNoSchema, nameSchema } from "@workspace/shared"
 import { aggregationSchema } from "./enum"
 
 
 
 import { parameterControlDefaultRuleBaseSchema, parameterControlDefaultRuleListItemSchema } from "./default.schema"
+
+import { parameterCodeSchema } from "../enum"
 
 
 export const assignmentParameterControlRuleBaseSchema = parameterControlDefaultRuleBaseSchema.omit({
@@ -28,7 +30,7 @@ export const createAssignmentParameterControlRuleSchema =
     assignmentParameterControlRuleBaseSchema
         .extend({
             aggregation: aggregationSchema.default("avg"),
-            severity: z.number().int().min(1).default(1),
+         
             is_enabled: z.boolean().default(true),
 
             target_value: z.number().nullable().default(null),
@@ -124,4 +126,20 @@ export const assignmentParameterControlRuleListItemSchema = parameterControlDefa
 
 export type AssignmentParameterControlRuleListItem = z.infer<
     typeof assignmentParameterControlRuleListItemSchema
+>
+
+
+
+export const assignmentParameterControlRuleItemSchema = assignmentParameterControlRuleBaseSchema.omit({
+    tbm_parameter_id: true,
+    description: true
+}).safeExtend({  
+    parameter_code: parameterCodeSchema,
+    parameter_name: nameSchema,
+    parameter_unit: z.string().nullable(),
+    exclude_zero: z.boolean()
+})
+
+export type AssignmentParameterControlRuleItem = z.infer<
+    typeof assignmentParameterControlRuleItemSchema
 >

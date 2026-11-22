@@ -1,0 +1,552 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "TBM 智能播报",
+    "description": "盾构生产智能体查询接口",
+    "version": "1.0.0"
+  },
+  "components": {
+    "securitySchemes": {
+      "ApiKeyAuth": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-Key"
+      }
+    },
+    "schemas": {}
+  },
+  "paths": {
+    "/api/agent/broadcast/ring-completed": {
+      "post": {
+        "summary": "获取环完成统计数据",
+        "tags": [
+          "Broadcast"
+        ],
+        "description": "查询指定盾构机的环完成统计数据，包括推进各阶段时长、主要参数的指标以及区间信息等。",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "tbmCode": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 50,
+                    "pattern": "^[a-z0-9_-]+$",
+                    "title": "设备编码",
+                    "description": "设备编码"
+                  },
+                  "assignmentId": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                    "description": "盾构机作业ID"
+                  },
+                  "ringNo": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 2147483647,
+                    "description": "环号"
+                  }
+                },
+                "required": [
+                  "tbmCode",
+                  "assignmentId",
+                  "ringNo"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "assignment": {
+                          "type": "object",
+                          "properties": {
+                            "advance_direction": {
+                              "type": "string",
+                              "enum": [
+                                "increasing",
+                                "decreasing"
+                              ],
+                              "description": "推进方向"
+                            },
+                            "start_date": {
+                              "type": "string",
+                              "format": "date",
+                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$",
+                              "description": "开始日期"
+                            },
+                            "end_date": {
+                              "nullable": true,
+                              "description": "结束日期",
+                              "type": "string",
+                              "format": "date",
+                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                            },
+                            "tbm": {
+                              "type": "object",
+                              "properties": {
+                                "code": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 20,
+                                  "pattern": "^[a-z0-9_-]+$",
+                                  "title": "盾构机编码",
+                                  "description": "盾构机唯一标识编码"
+                                },
+                                "name": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 100,
+                                  "title": "盾构机名称",
+                                  "description": "盾构机中文名称"
+                                }
+                              },
+                              "required": [
+                                "code",
+                                "name"
+                              ],
+                              "additionalProperties": false,
+                              "description": "盾构机信息"
+                            },
+                            "tunnel": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "string",
+                                  "format": "uuid",
+                                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                                },
+                                "name": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 100,
+                                  "title": "隧道名称后缀",
+                                  "description": "隧道的名称,如XX左线,右线,上行线等"
+                                },
+                                "full_name": {
+                                  "nullable": true,
+                                  "title": "隧道全称",
+                                  "description": "隧道的全称",
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 100
+                                },
+                                "start_ring": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "maximum": 2147483647,
+                                  "title": "起始环号",
+                                  "description": "隧道的起始环号"
+                                },
+                                "end_ring": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "maximum": 2147483647,
+                                  "title": "结束环号",
+                                  "description": "隧道的结束环号"
+                                },
+                                "start_chainage": {
+                                  "type": "number",
+                                  "title": "起始里程",
+                                  "description": "隧道的起始里程"
+                                },
+                                "end_chainage": {
+                                  "type": "number",
+                                  "title": "结束里程",
+                                  "description": "隧道的结束里程"
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "name",
+                                "full_name",
+                                "start_ring",
+                                "end_ring",
+                                "start_chainage",
+                                "end_chainage"
+                              ],
+                              "additionalProperties": false,
+                              "description": "施工隧道信息"
+                            },
+                            "engineering_unit": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "string",
+                                  "format": "uuid",
+                                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                                },
+                                "name": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 100,
+                                  "title": "工点名称",
+                                  "description": "工点的名称"
+                                },
+                                "full_name": {
+                                  "nullable": true,
+                                  "title": "工点简称",
+                                  "description": "工点的简称",
+                                  "type": "string",
+                                  "maxLength": 100
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "name",
+                                "full_name"
+                              ],
+                              "additionalProperties": false,
+                              "description": "所属工点信息"
+                            },
+                            "project": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "string",
+                                  "format": "uuid",
+                                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                                },
+                                "name": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 100,
+                                  "title": "项目名称",
+                                  "description": "项目机构的名称"
+                                },
+                                "full_name": {
+                                  "type": "string",
+                                  "maxLength": 100,
+                                  "title": "项目简称",
+                                  "description": "项目机构的简称"
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "name",
+                                "full_name"
+                              ],
+                              "additionalProperties": false,
+                              "description": "所属工程项目信息"
+                            }
+                          },
+                          "required": [
+                            "advance_direction",
+                            "start_date",
+                            "end_date",
+                            "tbm",
+                            "tunnel",
+                            "engineering_unit",
+                            "project"
+                          ],
+                          "additionalProperties": false,
+                          "description": "TBM、项目、工点、隧道信息"
+                        },
+                        "ring": {
+                          "type": "object",
+                          "properties": {
+                            "ringNo": {
+                              "type": "number",
+                              "description": "环号"
+                            },
+                            "excavationSeconds": {
+                              "type": "number",
+                              "description": "掘进时间（秒）"
+                            },
+                            "segmentErectionSeconds": {
+                              "type": "number",
+                              "description": "拼装时间（秒）"
+                            },
+                            "stoppedSeconds": {
+                              "type": "number",
+                              "description": "停机时间（秒）"
+                            },
+                            "totalSeconds": {
+                              "type": "number",
+                              "description": "总时间（秒）"
+                            }
+                          },
+                          "required": [
+                            "ringNo",
+                            "excavationSeconds",
+                            "segmentErectionSeconds",
+                            "stoppedSeconds",
+                            "totalSeconds"
+                          ],
+                          "additionalProperties": false,
+                          "description": "环信息"
+                        },
+                        "parameters": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "parameter_code": {
+                                "type": "string",
+                                "pattern": "^[a-z]\\d{9}$",
+                                "description": "盾构机参数编码"
+                              },
+                              "parameter_name": {
+                                "type": "string",
+                                "description": "参数名称"
+                              },
+                              "unit": {
+                                "nullable": true,
+                                "description": "单位",
+                                "type": "string"
+                              },
+                              "stats": {
+                                "type": "object",
+                                "properties": {
+                                  "avg": {
+                                    "nullable": true,
+                                    "description": "平均值",
+                                    "type": "number"
+                                  },
+                                  "min": {
+                                    "nullable": true,
+                                    "description": "最小值",
+                                    "type": "number"
+                                  },
+                                  "max": {
+                                    "nullable": true,
+                                    "description": "最大值",
+                                    "type": "number"
+                                  },
+                                  "non_zero_avg": {
+                                    "nullable": true,
+                                    "description": "非零平均值",
+                                    "type": "number"
+                                  },
+                                  "sample_count": {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "maximum": 9007199254740991,
+                                    "description": "样本非空数量"
+                                  },
+                                  "total_count": {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "maximum": 9007199254740991,
+                                    "description": "总数量"
+                                  }
+                                },
+                                "required": [
+                                  "avg",
+                                  "min",
+                                  "max",
+                                  "non_zero_avg",
+                                  "sample_count",
+                                  "total_count"
+                                ],
+                                "additionalProperties": false,
+                                "description": "参数统计信息"
+                              },
+                              "control": {
+                                "nullable": true,
+                                "description": "参数控制信息",
+                                "type": "object",
+                                "properties": {
+                                  "min_value": {
+                                    "nullable": true,
+                                    "description": "控制下限",
+                                    "type": "number"
+                                  },
+                                  "max_value": {
+                                    "nullable": true,
+                                    "description": "控制上限",
+                                    "type": "number"
+                                  },
+                                  "aggregation": {
+                                    "type": "string",
+                                    "enum": [
+                                      "avg",
+                                      "min",
+                                      "max",
+                                      "sum",
+                                      "delta",
+                                      "last"
+                                    ],
+                                    "description": "聚合方式"
+                                  },
+                                  "exclude_zero": {
+                                    "type": "boolean",
+                                    "description": "是否排除零值"
+                                  }
+                                },
+                                "required": [
+                                  "min_value",
+                                  "max_value",
+                                  "aggregation",
+                                  "exclude_zero"
+                                ],
+                                "additionalProperties": false
+                              }
+                            },
+                            "required": [
+                              "parameter_code",
+                              "parameter_name",
+                              "unit",
+                              "stats",
+                              "control"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "description": "参数统计及 Control"
+                        }
+                      },
+                      "required": [
+                        "assignment",
+                        "ring",
+                        "parameters"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        false
+                      ]
+                    },
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "requestId": {
+                      "type": "string"
+                    },
+                    "details": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "field": {
+                            "type": "string"
+                          },
+                          "message": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "field",
+                          "message"
+                        ],
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "code",
+                    "message"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        false
+                      ]
+                    },
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "requestId": {
+                      "type": "string"
+                    },
+                    "details": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "field": {
+                            "type": "string"
+                          },
+                          "message": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "field",
+                          "message"
+                        ],
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "code",
+                    "message"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "http://129.28.39.68:3100"
+    }
+  ],
+  "security": [
+    {
+      "ApiKeyAuth": []
+    }
+  ]
+}

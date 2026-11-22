@@ -21,7 +21,7 @@ export const ringRecordRoutes: FastifyPluginAsync = async (app) => {
         {
             schema: {
                 operationId: "get_ring",
-                tags: ["TBM"],
+                tags: ["TBM Query"],
                 summary: "查询盾构机施工每环时长,或者每环掘进状态时长",
                 description:
                     "查询指定时间范围内实际出现的环号时长或者施工各阶段时长。",

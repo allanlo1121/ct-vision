@@ -39,7 +39,7 @@ export const parameterCodeSchema = z
     /^[a-z]\d{9}$/,
     "参数编码必须为1位小写字母加9位数字，如 s100100008"
   )
-  .describe("TBM参数编码")
+  .describe("盾构机参数编码")
 
 export type ParameterCode = z.infer<typeof parameterCodeSchema>
 

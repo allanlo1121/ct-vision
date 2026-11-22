@@ -1228,14 +1228,14 @@ isOneToOne: false
                   ]
                 },"parameter_control_default_rules": {
                   Row: {
-                    "aggregation": string,"created_at": string,"description": string | null,"id": number,"is_enabled": boolean,"max_value": number | null,"min_value": number | null,"parameter_code": string,"severity": number,"target_value": number | null,"updated_at": string
+                    "aggregation": string,"created_at": string,"description": string | null,"exclude_zero": boolean,"id": number,"is_enabled": boolean,"max_value": number | null,"min_value": number | null,"parameter_code": string,"severity": number,"target_value": number | null,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "aggregation"?: string,"created_at"?: string,"description"?: string | null,"id"?: never,"is_enabled"?: boolean,"max_value"?: number | null,"min_value"?: number | null,"parameter_code": string,"severity"?: number,"target_value"?: number | null,"updated_at"?: string
+                    "aggregation"?: string,"created_at"?: string,"description"?: string | null,"exclude_zero"?: boolean,"id"?: never,"is_enabled"?: boolean,"max_value"?: number | null,"min_value"?: number | null,"parameter_code": string,"severity"?: number,"target_value"?: number | null,"updated_at"?: string
                   }
                   Update: {
-                    "aggregation"?: string,"created_at"?: string,"description"?: string | null,"id"?: never,"is_enabled"?: boolean,"max_value"?: number | null,"min_value"?: number | null,"parameter_code"?: string,"severity"?: number,"target_value"?: number | null,"updated_at"?: string
+                    "aggregation"?: string,"created_at"?: string,"description"?: string | null,"exclude_zero"?: boolean,"id"?: never,"is_enabled"?: boolean,"max_value"?: number | null,"min_value"?: number | null,"parameter_code"?: string,"severity"?: number,"target_value"?: number | null,"updated_at"?: string
                   }
                   Relationships: [
                     {
@@ -1266,14 +1266,14 @@ isOneToOne: false
                   ]
                 },"parameter_control_rules": {
                   Row: {
-                    "aggregation": string,"assignment_id": string,"control_description": string | null,"created_at": string,"end_ring": number,"id": number,"is_enabled": boolean,"max_value": number | null,"min_value": number | null,"remark": string | null,"severity": number,"start_ring": number,"target_value": number | null,"tbm_parameter_id": number,"updated_at": string
+                    "aggregation": string,"assignment_id": string,"control_description": string | null,"created_at": string,"end_ring": number,"exclude_zero": boolean,"id": number,"is_enabled": boolean,"max_value": number | null,"min_value": number | null,"remark": string | null,"severity": number,"start_ring": number,"target_value": number | null,"tbm_parameter_id": number,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "aggregation"?: string,"assignment_id": string,"control_description"?: string | null,"created_at"?: string,"end_ring": number,"id"?: never,"is_enabled"?: boolean,"max_value"?: number | null,"min_value"?: number | null,"remark"?: string | null,"severity"?: number,"start_ring": number,"target_value"?: number | null,"tbm_parameter_id": number,"updated_at"?: string
+                    "aggregation"?: string,"assignment_id": string,"control_description"?: string | null,"created_at"?: string,"end_ring": number,"exclude_zero"?: boolean,"id"?: never,"is_enabled"?: boolean,"max_value"?: number | null,"min_value"?: number | null,"remark"?: string | null,"severity"?: number,"start_ring": number,"target_value"?: number | null,"tbm_parameter_id": number,"updated_at"?: string
                   }
                   Update: {
-                    "aggregation"?: string,"assignment_id"?: string,"control_description"?: string | null,"created_at"?: string,"end_ring"?: number,"id"?: never,"is_enabled"?: boolean,"max_value"?: number | null,"min_value"?: number | null,"remark"?: string | null,"severity"?: number,"start_ring"?: number,"target_value"?: number | null,"tbm_parameter_id"?: number,"updated_at"?: string
+                    "aggregation"?: string,"assignment_id"?: string,"control_description"?: string | null,"created_at"?: string,"end_ring"?: number,"exclude_zero"?: boolean,"id"?: never,"is_enabled"?: boolean,"max_value"?: number | null,"min_value"?: number | null,"remark"?: string | null,"severity"?: number,"start_ring"?: number,"target_value"?: number | null,"tbm_parameter_id"?: number,"updated_at"?: string
                   }
                   Relationships: [
                     {
@@ -1999,6 +1999,92 @@ isOneToOne: false
       referencedColumns: ["code"]
     }
                   ]
+                },"v_parameter_control_rules": {
+                  Row: {
+                    "aggregation": string,"assignment_id": string,"control_description": string | null,"created_at": string,"end_ring": number,"exclude_zero": boolean,"id": number,"is_enabled": boolean,"max_value": number | null,"min_value": number | null,"parameter_code": string,"parameter_name": string | null,"parameter_unit": string | null,"remark": string | null,"severity": number,"start_ring": number,"target_value": number | null,"tbm_code": string,"tbm_parameter_id": number,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Relationships: [
+                    {
+      foreignKeyName: "assignments_tbm_code_fkey"
+      columns: ["tbm_code"]
+isOneToOne: false
+      referencedRelation: "tbms"
+      referencedColumns: ["code"]
+    },{
+      foreignKeyName: "parameter_control_rules_assignment_id_fkey"
+      columns: ["assignment_id"]
+isOneToOne: false
+      referencedRelation: "assignments"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "parameter_control_rules_assignment_id_fkey"
+      columns: ["assignment_id"]
+isOneToOne: false
+      referencedRelation: "v_assignment_context"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "parameter_control_rules_assignment_id_fkey"
+      columns: ["assignment_id"]
+isOneToOne: false
+      referencedRelation: "v_assignment_details"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "parameter_control_rules_assignment_id_fkey"
+      columns: ["assignment_id"]
+isOneToOne: false
+      referencedRelation: "v_current_assignments"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "parameter_control_rules_assignment_id_fkey"
+      columns: ["assignment_id"]
+isOneToOne: false
+      referencedRelation: "v_tbm_assignment_list"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "parameter_control_rules_assignment_id_fkey"
+      columns: ["assignment_id"]
+isOneToOne: false
+      referencedRelation: "v_tbm_assignments_list"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "parameter_control_rules_tbm_parameter_id_fkey"
+      columns: ["tbm_parameter_id"]
+isOneToOne: false
+      referencedRelation: "tbm_parameters"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "parameter_control_rules_tbm_parameter_id_fkey"
+      columns: ["tbm_parameter_id"]
+isOneToOne: false
+      referencedRelation: "v_tbm_parameters"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "tbm_parameters_parameter_code_fkey"
+      columns: ["parameter_code"]
+isOneToOne: false
+      referencedRelation: "parameters"
+      referencedColumns: ["code"]
+    },{
+      foreignKeyName: "tbm_parameters_parameter_code_fkey"
+      columns: ["parameter_code"]
+isOneToOne: false
+      referencedRelation: "v_alarm_parameters"
+      referencedColumns: ["parameter_code"]
+    },{
+      foreignKeyName: "tbm_parameters_parameter_code_fkey"
+      columns: ["parameter_code"]
+isOneToOne: false
+      referencedRelation: "v_parameter_control_default_rules"
+      referencedColumns: ["parameter_code"]
+    },{
+      foreignKeyName: "tbm_parameters_parameter_code_fkey"
+      columns: ["parameter_code"]
+isOneToOne: false
+      referencedRelation: "v_parameter_thresholds"
+      referencedColumns: ["parameter_code"]
+    }
+                  ]
                 },"v_parameter_thresholds": {
                   Row: {
                     "data_type": string,"digits": number | null,"id": number | null,"parameter_code": string,"parameter_name": string,"reference_value": number | null,"severity": number | null,"sort_order": number,"subsystem_code": string,"threshold_type": string | null,"threshold_value": number | null,"unit": string | null
@@ -2152,9 +2238,19 @@ isOneToOne: false
               "assignment_id": string,"end_ring": number,"parameter_code": string,"reference_value": number,"severity": number,"source": string,"start_ring": number,"tbm_code": string,"threshold_type": string,"threshold_value": number
             }[]
                            },
+"get_effective_parameter_controls":
+{ Args: { "p_assignment_id": string,"p_ring_no": number }; Returns: {
+              "aggregation": string,"exclude_zero": boolean,"max_value": number,"min_value": number,"parameter_code": string,"parameter_name": string,"parameter_unit": string,"rule_id": number,"rule_source": string
+            }[]
+                           },
 "get_organization_context":
 { Args: { "p_tbm_code": string }; Returns: {
               "engineering_unit_id": string,"organization_id": string,"project_id": string,"tbm_code": string,"tunnel_id": string
+            }[]
+                           },
+"get_ring_parameter_stats":
+{ Args: { "p_assignment_id": string,"p_parameter_codes": (string)[],"p_ring_no": number }; Returns: {
+              "abs_avg": number,"abs_max": number,"abs_min": number,"avg": number,"max": number,"min": number,"non_zero_avg": number,"non_zero_count": number,"non_zero_min": number,"parameter_code": string,"sample_count": number
             }[]
                            },
 "get_ring_phase_details":

@@ -8,17 +8,17 @@ import { severitySchema } from "../enum";
 // 基础 Schema
 export const parameterControlDefaultRuleBaseSchema = z.object({
 
-    parameter_code: z.string().min(1),
+    parameter_code: z.string().min(1).describe("参数编码"),
 
-    aggregation: aggregationSchema,
+    aggregation: aggregationSchema.describe("聚合方式"),
 
-    target_value: z.number().nullable(),
-    min_value: z.number().nullable(),
-    max_value: z.number().nullable(),
+    target_value: z.number().nullable().describe("目标值"),
+    min_value: z.number().nullable().describe("控制下限"),
+    max_value: z.number().nullable().describe("控制上限"),
 
-    description: z.string().nullable(),
+    description: z.string().nullable().describe("描述"),
 
-    severity: severitySchema,
+    exclude_zero: z.boolean().describe("是否排除零值")
 
 
 })
@@ -40,7 +40,7 @@ export const createParameterControlDefaultRuleSchema =
     parameterControlDefaultRuleBaseSchema
         .extend({
             aggregation: aggregationSchema.default("avg"),
-            severity: z.number().int().min(1).default(1),
+
             is_enabled: z.boolean().default(true),
 
             target_value: z.number().nullable().default(null),
@@ -143,13 +143,25 @@ export const parameterControlDefaultRuleListItemSchema = parameterControlDefault
 export type ParameterControlDefaultRuleListItem = z.infer<typeof parameterControlDefaultRuleListItemSchema>
 
 export const createParameterControlDefaultRuleDefaults = {
-    parameter_code: "",
-    severity: 1,
+    parameter_code: "",  
     aggregation: "avg",
     is_enabled: true,
     target_value: 0,
     min_value: 0,
     max_value: 0,
-    description: null
+    description: null,
+    exclude_zero: false
 
 } satisfies CreateParameterControlDefaultRuleInput
+
+
+
+export const parameterControlRuleItemSchema = parameterControlDefaultRuleBaseSchema.omit({
+    description: true
+}).extend({
+    parameter_name: nameSchema,
+    parameter_unit: z.string().nullable(),
+})
+
+
+export type ParameterControlRuleItem = z.infer<typeof parameterControlRuleItemSchema>

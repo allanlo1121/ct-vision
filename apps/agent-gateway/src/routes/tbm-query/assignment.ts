@@ -22,7 +22,7 @@ export const assignmentRoutes: FastifyPluginAsync = async (app) => {
         {
             schema: {
                 operationId: "get_tbm_assignment",
-                tags: ["TBM-Query"],
+                tags: ["TBM Query"],
                 summary: "查询盾构机施工隧道相关信息",
                 description:
                     "查询指定时间范围内正在施工的盾构机，以及相关隧道、工点、工程项目、经理部等信息。",

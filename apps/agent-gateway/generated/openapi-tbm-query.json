@@ -1,0 +1,716 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "TBM 数据查询",
+    "description": "盾构生产智能体查询接口",
+    "version": "1.0.0"
+  },
+  "components": {
+    "securitySchemes": {
+      "ApiKeyAuth": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-Key"
+      }
+    },
+    "schemas": {}
+  },
+  "paths": {
+    "/api/agent/tbm/assignment": {
+      "post": {
+        "operationId": "get_tbm_assignment",
+        "summary": "查询盾构机施工隧道相关信息",
+        "tags": [
+          "TBM Query"
+        ],
+        "description": "查询指定时间范围内正在施工的盾构机，以及相关隧道、工点、工程项目、经理部等信息。",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "tbmCodes": {
+                    "description": "盾构机编码列表，不传或空数组表示查询全部盾构机",
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 20,
+                      "pattern": "^[a-z0-9_-]+$",
+                      "title": "盾构机编码",
+                      "description": "盾构机唯一标识编码"
+                    }
+                  },
+                  "startDate": {
+                    "description": "查询开始日期，格式YYYY-MM-DD；仅传一个日期时查询该日；两个日期都不传时查询今天",
+                    "type": "string",
+                    "format": "date",
+                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                  },
+                  "endDate": {
+                    "description": "查询结束日期，格式YYYY-MM-DD，包含当日；仅传一个日期时查询该日",
+                    "type": "string",
+                    "format": "date",
+                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "period": {
+                          "type": "object",
+                          "properties": {
+                            "startDate": {
+                              "type": "string",
+                              "description": "返回开始日期"
+                            },
+                            "endDate": {
+                              "nullable": true,
+                              "description": "返回结束日期",
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "startDate",
+                            "endDate"
+                          ],
+                          "additionalProperties": false,
+                          "description": "返回查询日期范围"
+                        },
+                        "total": {
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991,
+                          "description": ""
+                        },
+                        "items": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "advance_direction": {
+                                "type": "string",
+                                "enum": [
+                                  "increasing",
+                                  "decreasing"
+                                ],
+                                "description": "推进方向"
+                              },
+                              "start_date": {
+                                "type": "string",
+                                "format": "date",
+                                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$",
+                                "description": "开始日期"
+                              },
+                              "end_date": {
+                                "nullable": true,
+                                "description": "结束日期",
+                                "type": "string",
+                                "format": "date",
+                                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                              },
+                              "tbm": {
+                                "type": "object",
+                                "properties": {
+                                  "code": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 20,
+                                    "pattern": "^[a-z0-9_-]+$",
+                                    "title": "盾构机编码",
+                                    "description": "盾构机唯一标识编码"
+                                  },
+                                  "name": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 100,
+                                    "title": "盾构机名称",
+                                    "description": "盾构机中文名称"
+                                  }
+                                },
+                                "required": [
+                                  "code",
+                                  "name"
+                                ],
+                                "additionalProperties": false,
+                                "description": "盾构机信息"
+                              },
+                              "tunnel": {
+                                "type": "object",
+                                "properties": {
+                                  "id": {
+                                    "type": "string",
+                                    "format": "uuid",
+                                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                                  },
+                                  "name": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 100,
+                                    "title": "隧道名称后缀",
+                                    "description": "隧道的名称,如XX左线,右线,上行线等"
+                                  },
+                                  "full_name": {
+                                    "nullable": true,
+                                    "title": "隧道全称",
+                                    "description": "隧道的全称",
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 100
+                                  },
+                                  "start_ring": {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "maximum": 2147483647,
+                                    "title": "起始环号",
+                                    "description": "隧道的起始环号"
+                                  },
+                                  "end_ring": {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "maximum": 2147483647,
+                                    "title": "结束环号",
+                                    "description": "隧道的结束环号"
+                                  },
+                                  "start_chainage": {
+                                    "type": "number",
+                                    "title": "起始里程",
+                                    "description": "隧道的起始里程"
+                                  },
+                                  "end_chainage": {
+                                    "type": "number",
+                                    "title": "结束里程",
+                                    "description": "隧道的结束里程"
+                                  }
+                                },
+                                "required": [
+                                  "id",
+                                  "name",
+                                  "full_name",
+                                  "start_ring",
+                                  "end_ring",
+                                  "start_chainage",
+                                  "end_chainage"
+                                ],
+                                "additionalProperties": false,
+                                "description": "施工隧道信息"
+                              },
+                              "engineering_unit": {
+                                "type": "object",
+                                "properties": {
+                                  "id": {
+                                    "type": "string",
+                                    "format": "uuid",
+                                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                                  },
+                                  "name": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 100,
+                                    "title": "工点名称",
+                                    "description": "工点的名称"
+                                  },
+                                  "full_name": {
+                                    "nullable": true,
+                                    "title": "工点简称",
+                                    "description": "工点的简称",
+                                    "type": "string",
+                                    "maxLength": 100
+                                  }
+                                },
+                                "required": [
+                                  "id",
+                                  "name",
+                                  "full_name"
+                                ],
+                                "additionalProperties": false,
+                                "description": "所属工点信息"
+                              },
+                              "project": {
+                                "type": "object",
+                                "properties": {
+                                  "id": {
+                                    "type": "string",
+                                    "format": "uuid",
+                                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                                  },
+                                  "name": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 100,
+                                    "title": "项目名称",
+                                    "description": "项目机构的名称"
+                                  },
+                                  "full_name": {
+                                    "type": "string",
+                                    "maxLength": 100,
+                                    "title": "项目简称",
+                                    "description": "项目机构的简称"
+                                  }
+                                },
+                                "required": [
+                                  "id",
+                                  "name",
+                                  "full_name"
+                                ],
+                                "additionalProperties": false,
+                                "description": "所属工程项目信息"
+                              }
+                            },
+                            "required": [
+                              "advance_direction",
+                              "start_date",
+                              "end_date",
+                              "tbm",
+                              "tunnel",
+                              "engineering_unit",
+                              "project"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "description": "返回细目"
+                        }
+                      },
+                      "required": [
+                        "period",
+                        "total",
+                        "items"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        false
+                      ]
+                    },
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "requestId": {
+                      "type": "string"
+                    },
+                    "details": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "field": {
+                            "type": "string"
+                          },
+                          "message": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "field",
+                          "message"
+                        ],
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "code",
+                    "message"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        false
+                      ]
+                    },
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "requestId": {
+                      "type": "string"
+                    },
+                    "details": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "field": {
+                            "type": "string"
+                          },
+                          "message": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "field",
+                          "message"
+                        ],
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "code",
+                    "message"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/agent/tbm/ring": {
+      "post": {
+        "operationId": "get_ring",
+        "summary": "查询盾构机施工每环时长,或者每环掘进状态时长",
+        "tags": [
+          "TBM Query"
+        ],
+        "description": "查询指定时间范围内实际出现的环号时长或者施工各阶段时长。",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "tbmCodes": {
+                    "description": "需要查询的盾构机编码列表",
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 50,
+                      "pattern": "^[a-z0-9_-]+$",
+                      "title": "设备编码",
+                      "description": "设备编码"
+                    }
+                  },
+                  "startTime": {
+                    "description": "查询开始时间，ISO 8601格式，包含时区",
+                    "type": "string",
+                    "format": "date-time",
+                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                  },
+                  "endTime": {
+                    "description": "查询结束时间，ISO 8601格式，包含时区",
+                    "type": "string",
+                    "format": "date-time",
+                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                  },
+                  "includePhases": {
+                    "default": false,
+                    "description": "是否返回施工阶段明细。false返回每环起止时间；true返回掘进、拼装等各阶段起止时间，查询时间范围最多24小时",
+                    "type": "boolean"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "period": {
+                          "type": "object",
+                          "properties": {
+                            "startTime": {
+                              "type": "string",
+                              "description": "返回开始时间"
+                            },
+                            "endTime": {
+                              "type": "string",
+                              "description": "返回结束时间"
+                            }
+                          },
+                          "required": [
+                            "startTime",
+                            "endTime"
+                          ],
+                          "additionalProperties": false,
+                          "description": "返回查询时间范围"
+                        },
+                        "total": {
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991,
+                          "description": "返回总记录数"
+                        },
+                        "items": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "assignment_id": {
+                                "type": "string",
+                                "format": "uuid",
+                                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                                "title": "任务ID",
+                                "description": "所属任务的唯一ID"
+                              },
+                              "tbm_code": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 50,
+                                "pattern": "^[a-z0-9_-]+$",
+                                "title": "TBM编码",
+                                "description": "所属TBM的唯一编码"
+                              },
+                              "ring_no": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 2147483647,
+                                "title": "环号",
+                                "description": "掘进环号"
+                              },
+                              "tbm_phase_type": {
+                                "nullable": true,
+                                "description": "施工阶段类型；null表示按环汇总，不区分阶段",
+                                "type": "string",
+                                "enum": [
+                                  "excavation",
+                                  "segment_erection",
+                                  "waiting",
+                                  "stopped",
+                                  "fault",
+                                  "cutter_change",
+                                  "maintenance",
+                                  "unknown"
+                                ],
+                                "title": "相位类型编码"
+                              },
+                              "started_at": {
+                                "type": "string",
+                                "format": "date-time",
+                                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+                                "title": "开始时间",
+                                "description": "连接状态的开始时间"
+                              },
+                              "ended_at": {
+                                "nullable": true,
+                                "title": "结束时间",
+                                "description": "连接状态的结束时间",
+                                "type": "string",
+                                "format": "date-time",
+                                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                              }
+                            },
+                            "required": [
+                              "assignment_id",
+                              "tbm_code",
+                              "ring_no",
+                              "tbm_phase_type",
+                              "started_at",
+                              "ended_at"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "description": "返回细目"
+                        }
+                      },
+                      "required": [
+                        "period",
+                        "total",
+                        "items"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        false
+                      ]
+                    },
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "requestId": {
+                      "type": "string"
+                    },
+                    "details": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "field": {
+                            "type": "string"
+                          },
+                          "message": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "field",
+                          "message"
+                        ],
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "code",
+                    "message"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        false
+                      ]
+                    },
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "requestId": {
+                      "type": "string"
+                    },
+                    "details": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "field": {
+                            "type": "string"
+                          },
+                          "message": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "field",
+                          "message"
+                        ],
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "code",
+                    "message"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "http://129.28.39.68:3100"
+    }
+  ],
+  "security": [
+    {
+      "ApiKeyAuth": []
+    }
+  ]
+}

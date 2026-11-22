@@ -1,7 +1,7 @@
 import { supabase } from "../db/supabase"
 import { tbmAssignmentAgentSchema } from "../schemas/assignment"
 import { assertNoError } from "@workspace/supabase/errors"
-import { resolveTbmCodes } from "../services/resolve-tbm-codes"
+
 
 import { TbmCode } from "@workspace/tbm"
 
@@ -9,6 +9,15 @@ import { TbmCode } from "@workspace/tbm"
 export const assignmentRepository = {
     async findById(id: string) {
         // Supabase 查询
+        const { data, error } = await supabase
+            .schema("tbm")
+            .from("v_assignment_context")
+            .select("*")
+            .eq("id", id)
+            .is("end_date", null)
+            .maybeSingle()
+        assertNoError(error)
+        return tbmAssignmentAgentSchema.parse(data ?? [])
     },
 
     async findByTbmCodes(tbmCodes: TbmCode[], activeOnly: boolean = true) {

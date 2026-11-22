@@ -3,7 +3,7 @@ import swagger from "@fastify/swagger"
 
 
 import { healthRoutes } from "./routes/health"
-import { tbmRoutes } from "./routes/tbm"
+import { broadcastRoutes } from "./routes/broadcast"
 
 import {
   validatorCompiler,
@@ -64,13 +64,12 @@ export async function buildApp() {
   // 4. 注册业务路由
   await app.register(healthRoutes)
 
-  // await app.register(tbmRoutes, {
-  //   prefix: "/api/agent/tbm",
-  // })
-
   app.register(tbmQueryRoutes, {
-  prefix: "/api/agent/tbm",
-})
+    prefix: "/api/agent/tbm",
+  })
+  app.register(broadcastRoutes, {
+    prefix: "/api/agent/broadcast",
+  })
 
   return app
 }
