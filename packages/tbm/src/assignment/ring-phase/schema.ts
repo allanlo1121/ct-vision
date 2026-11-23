@@ -97,6 +97,10 @@ export const applyRingPhaseResultSchema = z.object({
   recordId: z.number().nullable(),
   previousRing: z.number().nullable(),
   previousPhase: tbmPhaseTypeSchema.nullable(),
+  durationRingNo: z.number().nullable(),
+  ringDurationSeconds: z.number().nullable(),
+  phaseDurationSeconds: z.number().nullable(),
+  ringChanged: z.boolean(),
   error: z.string().nullable(),
 })
 

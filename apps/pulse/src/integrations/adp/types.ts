@@ -1,29 +1,32 @@
 import type { TbmCode } from "@workspace/tbm"
 
 export interface AdpRingCompletedPayload {
-    tbm_code: TbmCode
-    assignment_id: string
-    ring_no: number
+  tbm_code: TbmCode
+  assignment_id: string
+  ring_no: number
+  tunnel_name: string
+  project_name: string
+  ring_duration_seconds: number | null
 }
 
 export interface AdpParameterAlarmPayload {
-    tbm_code: TbmCode
-    assignment_id: string
-    alarm_id: number
-    parameter_code: string
-    ring_no: number | null
+  tbm_code: TbmCode
+  assignment_id: string
+  alarm_id: number
+  parameter_code: string
+  ring_no: number | null
 }
 
 export interface AdpParameterControlPayload {
-    tbm_code: TbmCode
-    assignment_id: string
-    ring_no: number
+  tbm_code: TbmCode
+  assignment_id: string
+  ring_no: number
 }
 
 export interface AdpConnectivityPayload {
-    tbm_code: TbmCode
-    assignment_id: string | null
-    occurred_at: string
+  tbm_code: TbmCode
+  assignment_id: string | null
+  occurred_at: string
 }
 
 

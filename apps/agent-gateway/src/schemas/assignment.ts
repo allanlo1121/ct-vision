@@ -19,7 +19,7 @@ import {
 import {
   engineeringUnitBaseSchema,
 } from "@workspace/proj/unit"
-import { ApiSuccessSchema, dateSchema } from "@workspace/shared/schemas"
+import { ApiSuccessSchema, dateSchema, uuidSchema } from "@workspace/shared/schemas"
 
 export const tbmAssignmentAgentSchema =
   tbmAssignmentBaseSchema
@@ -29,6 +29,7 @@ export const tbmAssignmentAgentSchema =
       tunnel_id: true,
     })
     .safeExtend({
+      id: uuidSchema.describe("分配记录ID,assignment ID"),
       tbm: tbmBaseSchema.pick({
         code: true,
         name: true,

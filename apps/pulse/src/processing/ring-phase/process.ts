@@ -94,7 +94,7 @@ export async function processRingPhase(
   }
 
   // 环号变化
-  if (res.previousRing !== input.ring_no) {
+  if (res.ringChanged) {
     pulseEventBus.publish({
       type: "ring.changed",
       assignment: assignment,
@@ -109,7 +109,10 @@ export async function processRingPhase(
       payload: {
         tbm_code: tbmCode,
         assignment_id: assignmentId,
+        tunnel_name: assignment.tunnel.full_name,
+        project_name: assignment.project.name,
         ring_no: res.previousRing,
+        ring_duration_seconds: res.ringDurationSeconds
       },
     })
   }
