@@ -42,7 +42,7 @@
 //   type Tbm,
 //   type CreateTbmAssignmentInput,
 //   createTbmAssignmentSchema,
-// } from "@workspace/tbm/tbm"
+// } from "@workspace/tbm-core/tbm"
 
 // import { advanceDirectionOptions } from "@workspace/shared"
 // import { getToday } from "@workspace/shared/utils"

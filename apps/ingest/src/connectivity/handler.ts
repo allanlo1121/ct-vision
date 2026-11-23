@@ -1,5 +1,5 @@
 import { connectivityRepository } from "../connectivity/repository"
-import type { CreateTbmConnectivityInput } from "@workspace/tbm/assignment"
+import type { CreateTbmConnectivityInput } from "@workspace/tbm-core/assignment"
 
 export async function handleHeartbeat(
   tbmCode: string,

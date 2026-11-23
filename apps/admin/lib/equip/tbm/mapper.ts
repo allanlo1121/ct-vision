@@ -1,4 +1,4 @@
-import type { ImportTbmInput } from "@workspace/tbm/tbm"
+import type { ImportTbmInput } from "@workspace/tbm-core/tbm"
 import type { TbmImportRow } from "./types"
 
 import { toNullableNumber, toNullableString } from "@/lib/utils"

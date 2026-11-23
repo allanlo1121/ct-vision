@@ -8,7 +8,7 @@ import { useRouter } from "next/navigation"
 import type { z } from "zod"
 import {
   parameterDataTypeOptions,
-} from "@workspace/tbm/parameter"
+} from "@workspace/tbm-core/parameter"
 
 import {
   Field,
@@ -32,7 +32,7 @@ import {
   SelectValue,
 } from "@workspace/ui/components/select"
 
-import { updateParameterSchema, type Parameter } from "@workspace/tbm/parameter"
+import { updateParameterSchema, type Parameter } from "@workspace/tbm-core/parameter"
 import { toNumberOrUndefined } from "@/components/utils"
 
 import { update } from "@/lib/tbm/parameter/action"

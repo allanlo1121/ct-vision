@@ -18,7 +18,7 @@
     "@workspace/shared": "workspace:*",
     "@workspace/supabase": "workspace:*",
     "@workspace/system": "workspace:*",
-    "@workspace/tbm": "workspace:*",
+    "@workspace/tbm-core": "workspace:*",
     "date-fns": "^4.1.0",
     "date-fns-tz": "^3.2.0",
     "dotenv": "^17.4.2",

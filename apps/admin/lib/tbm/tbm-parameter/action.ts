@@ -5,7 +5,7 @@ import type {
   CreateTbmParameterInput,
   UpdateTbmParameterInput,
   ImportTbmParameterInput,
-} from "@workspace/tbm/parameter"
+} from "@workspace/tbm-core/parameter"
 import { tbmParameterRepository } from "./repository"
 
 export async function createTbmParameter(

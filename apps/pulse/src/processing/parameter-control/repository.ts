@@ -5,7 +5,7 @@
 // import {
 //   type ApplyParameterAlarmInput,
 //   ParameterAlarmRepository,
-// } from "@workspace/tbm/assignment"
+// } from "@workspace/tbm-core/assignment"
 
 // export const parameterAlarmRepository: Pick<
 //   ParameterAlarmRepository,

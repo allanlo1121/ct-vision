@@ -12,7 +12,7 @@
   "dependencies": {
     "@workspace/errors": "workspace:*",
     "@workspace/shared": "workspace:*",
-    "@workspace/tbm": "workspace:*",
+    "@workspace/tbm-core": "workspace:*",
     "dotenv": "^17.4.2",
     "mqtt": "^5.15.1",
     "pg": "^8.21.0",

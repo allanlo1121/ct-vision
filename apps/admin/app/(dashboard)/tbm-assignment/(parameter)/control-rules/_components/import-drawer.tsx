@@ -18,7 +18,7 @@
 
 // import { ENTITY } from "@/lib/tbm/parameter-threshold"
 
-// import type { ImportTbmParameterInput } from "@workspace/tbm/parameter"
+// import type { ImportTbmParameterInput } from "@workspace/tbm-core/parameter"
 // import { mapTbmParameterImportRows } from "@/lib/tbm/tbm-parameter/mapper"
 // import { importTbmParameters } from "@/lib/tbm/tbm-parameter/action"
 // import { CsvUploader } from "@/components/import/csv-uploader"

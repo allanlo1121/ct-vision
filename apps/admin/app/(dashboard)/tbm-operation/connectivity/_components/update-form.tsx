@@ -42,7 +42,7 @@
 //   type UpdateTbmAssignmentInput,
 //   type UpdateTbmAssignmentOutput,
 //   type TbmAssignmentListRow,
-// } from "@workspace/tbm/tbm"
+// } from "@workspace/tbm-core/tbm"
 
 // import { AdvanceDirection, advanceDirectionOptions } from "@workspace/shared"
 

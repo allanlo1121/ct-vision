@@ -1,7 +1,7 @@
 "use client"
 
 import { ColumnDef, createColumnHelper, RowData } from "@tanstack/react-table"
-import type { Parameter } from "@workspace/tbm/parameter"
+import type { Parameter } from "@workspace/tbm-core/parameter"
 
 import { Checkbox } from "@workspace/ui/components/checkbox"
 import Link from "next/link"
@@ -114,7 +114,7 @@ export function createColumns(
         <div className="max-w-[200px] truncate font-medium">
           {
             parameterDataTypeLabels[
-              row.getValue<ParameterDataType>("data_type")
+            row.getValue<ParameterDataType>("data_type")
             ]
           }
         </div>

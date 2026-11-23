@@ -24,7 +24,7 @@
     "@workspace/shared": "workspace:*",
     "@workspace/supabase": "workspace:*",
     "@workspace/system": "workspace:*",
-    "@workspace/tbm": "workspace:*",
+    "@workspace/tbm-core": "workspace:*",
     "@workspace/ui": "workspace:*",
     "cmdk": "^1.1.1",
     "cn": "^0.4.0",

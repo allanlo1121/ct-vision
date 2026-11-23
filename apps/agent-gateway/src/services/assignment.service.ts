@@ -1,5 +1,5 @@
 
-import { TbmCode } from "@workspace/tbm"
+import { TbmCode } from "@workspace/tbm-core"
 import { assignmentRepository } from "./assignment.respository"
 
 

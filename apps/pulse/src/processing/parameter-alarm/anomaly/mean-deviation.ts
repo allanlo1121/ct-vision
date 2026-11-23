@@ -1,6 +1,6 @@
 
 
-import type { AnomalyRuleItem, MeanDeviationConfig } from "@workspace/tbm/parameter"
+import type { AnomalyRuleItem, MeanDeviationConfig } from "@workspace/tbm-core/parameter"
 
 
 // 检测结果

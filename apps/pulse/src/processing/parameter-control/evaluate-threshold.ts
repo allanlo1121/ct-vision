@@ -1,5 +1,5 @@
 
-// import { ThresholdRule, ThresholdRulesBySeverity, } from "@workspace/tbm/parameter"
+// import { ThresholdRule, ThresholdRulesBySeverity, } from "@workspace/tbm-core/parameter"
 // import { SeverityCode } from "@workspace/shared"
 
 

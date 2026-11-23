@@ -1,7 +1,7 @@
 "use client"
 
 import { ColumnDef, createColumnHelper, RowData } from "@tanstack/react-table"
-import type { Parameter } from "@workspace/tbm/parameter"
+import type { Parameter } from "@workspace/tbm-core/parameter"
 
 import { Checkbox } from "@workspace/ui/components/checkbox"
 import Link from "next/link"
@@ -15,7 +15,7 @@ import { routes } from "@/lib/routes/routers"
 import {
   parameterDataTypeLabels,
   type ParameterDataType,
-} from "@workspace/tbm/parameter"
+} from "@workspace/tbm-core/parameter"
 
 
 export type DataTableColumn<TData extends RowData> = ColumnDef<

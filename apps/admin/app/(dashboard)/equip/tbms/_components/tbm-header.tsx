@@ -1,6 +1,6 @@
 import { Card, CardContent } from "@workspace/ui/components/card"
 
-import type { Tbm } from "@workspace/tbm/tbm"
+import type { Tbm } from "@workspace/tbm-core/tbm"
 
 interface TbmHeaderCardProps {
   tbm: Tbm

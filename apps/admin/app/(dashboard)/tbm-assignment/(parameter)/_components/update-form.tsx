@@ -28,11 +28,11 @@ import { Input } from "@workspace/ui/components/input"
 import { Button } from "@workspace/ui/components/button"
 import { Switch } from "@workspace/ui/components/switch"
 
-import { updateTbmParameterSchema } from "@workspace/tbm/parameter"
+import { updateTbmParameterSchema } from "@workspace/tbm-core/parameter"
 
 import { updateTbmParameter } from "@/lib/tbm/tbm-parameter/action"
 import { ENTITY } from "@/lib/tbm/tbm-parameter"
-import type { TbmParameterWithBase } from "@workspace/tbm/parameter"
+import type { TbmParameterWithBase } from "@workspace/tbm-core/parameter"
 
 type UpdateTbmParameterInput = z.input<typeof updateTbmParameterSchema>
 type UpdateTbmParameterOutput = z.output<typeof updateTbmParameterSchema>

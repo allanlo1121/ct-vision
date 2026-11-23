@@ -10,7 +10,7 @@ import {
 import { ENTITY } from "@/lib/tbm/subsystem"
 
 import UpdateForm from "./update-form"
-import type { Subsystem } from "@workspace/tbm/parameter"
+import type { Subsystem } from "@workspace/tbm-core/parameter"
 
 interface UpdateDrawerProps {
   subsystem: Subsystem
@@ -28,7 +28,7 @@ export function UpdateDrawer({
       <DrawerContent>
         <div className="mx-auto w-full max-w-3xl">
           <DrawerHeader>
-                     <DrawerTitle>
+            <DrawerTitle>
               更新{ENTITY.label}-{subsystem.code}
             </DrawerTitle>
             <DrawerDescription>

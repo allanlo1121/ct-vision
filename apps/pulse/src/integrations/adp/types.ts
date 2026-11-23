@@ -1,4 +1,4 @@
-import type { TbmCode } from "@workspace/tbm"
+import type { TbmCode } from "@workspace/tbm-core"
 
 export interface AdpRingCompletedPayload {
   tbm_code: TbmCode

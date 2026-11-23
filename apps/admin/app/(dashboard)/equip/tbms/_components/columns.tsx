@@ -4,7 +4,7 @@ import { ColumnDef, createColumnHelper, RowData } from "@tanstack/react-table"
 
 import { Checkbox } from "@workspace/ui/components/checkbox"
 import Link from "next/link"
-import { type Tbm } from "@workspace/tbm/tbm"
+import { type Tbm } from "@workspace/tbm-core/tbm"
 import type { CodeNameOption } from "@workspace/shared"
 import { DataTableColumnHeader } from "@/components/data-table/data-table-column-header"
 import { type DataTableFeatures } from "@/components/data-table/data-table-features"

@@ -22,9 +22,9 @@ import {
   type CreateParameterThresholdInput,
   createParameterThresholdSchema,
   createParameterThresholdDefaults,
-} from "@workspace/tbm/parameter"
+} from "@workspace/tbm-core/parameter"
 
-import { thresholdTypeOptions, severityOptions } from "@workspace/tbm/parameter"
+import { thresholdTypeOptions, severityOptions } from "@workspace/tbm-core/parameter"
 
 
 interface CreateFormProps {

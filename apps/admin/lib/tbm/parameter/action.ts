@@ -4,7 +4,7 @@ import type { ActionResult } from "@workspace/shared"
 import type {
   CreateParameterInput,
   UpdateParameterInput,
-} from "@workspace/tbm/parameter"
+} from "@workspace/tbm-core/parameter"
 import { parameterRepository } from "./repository"
 import { ENTITY } from "./constants"
 

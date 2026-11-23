@@ -1,5 +1,5 @@
 import { createClient } from "@workspace/supabase/server"
-import type { TbmCode } from "@workspace/tbm"
+import type { TbmCode } from "@workspace/tbm-core"
 
 import { assertNoError } from "@workspace/supabase/errors"
 import { AppError } from "@workspace/errors"
@@ -12,7 +12,7 @@ import {
   type TbmAssignmentListItem,
   tbmAssignmentSchema,
   tbmAssignmentListItemSchema
-} from "@workspace/tbm/assignment"
+} from "@workspace/tbm-core/assignment"
 
 import { AdminTbmAssignmentRepository } from "./interface"
 import { TbmAssignmentSidebarItem } from "./types"

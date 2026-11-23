@@ -6,7 +6,7 @@ import type {
   CreateTbmInput,
   UpdateTbmInput,
   ImportTbmInput,
-} from "@workspace/tbm/tbm"
+} from "@workspace/tbm-core/tbm"
 import { tbmRepository } from "./repository"
 import { mapTbmImportRowsToEntities } from "./mapper"
 import { ENTITY } from "./constants"

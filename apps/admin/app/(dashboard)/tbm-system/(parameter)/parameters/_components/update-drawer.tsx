@@ -11,7 +11,7 @@ import { ENTITY } from "@/lib/tbm/parameter"
 
 import UpdateForm from "./update-form"
 
-import { Parameter } from "@workspace/tbm/parameter"
+import { Parameter } from "@workspace/tbm-core/parameter"
 
 interface UpdateDrawerProps {
   parameter: Parameter

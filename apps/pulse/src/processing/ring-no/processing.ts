@@ -5,7 +5,7 @@ import { toNumber } from "../../utils"
 import { validateRingRange } from "./validate-ring"
 import { reportProcessingError } from "../processing-error"
 import type { ProcessRingResult } from "./types"
-import { TbmAssignmentContext } from "@workspace/tbm/assignment"
+import { TbmAssignmentContext } from "@workspace/tbm-core/assignment"
 
 export async function processRing(
     assignment: TbmAssignmentContext,

@@ -1,7 +1,7 @@
 "use client"
 
 import { type Row, type RowData } from "@tanstack/react-table"
-import { tbmAssignmentListItemSchema } from "@workspace/tbm/assignment"
+import { tbmAssignmentListItemSchema } from "@workspace/tbm-core/assignment"
 
 import { MoreHorizontal } from "lucide-react"
 import { ENTITY } from "@/lib/equip/tbm-assignment"

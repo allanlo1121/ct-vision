@@ -6,7 +6,7 @@ import { subsystemRepository } from "./repository"
 import type {
   CreateSubsystemInput,
   UpdateSubsystemInput,
-} from "@workspace/tbm/parameter"
+} from "@workspace/tbm-core/parameter"
 import { ENTITY } from "./constants"
 export async function create(
   input: CreateSubsystemInput

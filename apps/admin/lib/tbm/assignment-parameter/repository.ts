@@ -11,7 +11,7 @@ import {
   UpdateAssignmentParameterInput,
   ImportParameterBindingInput,
   AssignmentParameter,
-} from "@workspace/tbm/parameter"
+} from "@workspace/tbm-core/parameter"
 
 
 

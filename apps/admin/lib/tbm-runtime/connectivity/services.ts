@@ -1,5 +1,5 @@
 
-import { TbmConnectivity } from "@workspace/tbm/assignment"
+import { TbmConnectivity } from "@workspace/tbm-core/assignment"
 import { tbmConnectivityRepository } from "./repository"
 
 

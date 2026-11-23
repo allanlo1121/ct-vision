@@ -6,7 +6,7 @@ import {
   advanceDirectionSchema,
   advanceDirectionLabels,
   type AdvanceDirection,
-} from "@workspace/tbm/assignment"
+} from "@workspace/tbm-core/assignment"
 
 import { Checkbox } from "@workspace/ui/components/checkbox"
 import Link from "next/link"

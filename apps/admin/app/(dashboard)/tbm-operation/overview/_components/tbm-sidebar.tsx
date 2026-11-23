@@ -3,7 +3,7 @@
 import Link from "next/link"
 import { usePathname, useSearchParams } from "next/navigation"
 import { Folder } from "lucide-react"
-import { Tbm } from "@workspace/tbm/tbm"
+import { Tbm } from "@workspace/tbm-core/tbm"
 
 import { cn } from "cn"
 

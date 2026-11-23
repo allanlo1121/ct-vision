@@ -1,8 +1,8 @@
 
 import { z } from "zod";
-import type { ParameterCode } from "@workspace/tbm/parameter"
+import type { ParameterCode } from "@workspace/tbm-core/parameter"
 import { nameSchema } from "@workspace/shared";
-import { parameterControlDefaultRuleBaseSchema } from "@workspace/tbm/parameter";
+import { parameterControlDefaultRuleBaseSchema } from "@workspace/tbm-core/parameter";
 
 export const parameterRuleSchemma = parameterControlDefaultRuleBaseSchema.safeExtend({
     parameter_name: nameSchema.describe("参数名称"),

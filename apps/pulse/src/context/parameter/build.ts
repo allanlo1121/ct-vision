@@ -1,5 +1,5 @@
 
-import type { TbmCode } from "@workspace/tbm"
+import type { TbmCode } from "@workspace/tbm-core"
 
 import type {
   Severity,
@@ -11,7 +11,7 @@ import type {
   AnomalyRuleBindingItem,
   AnomalyRuleItem,
   ThresholdRulesByParameter
-} from "@workspace/tbm/parameter"
+} from "@workspace/tbm-core/parameter"
 
 import type { ParameterContext } from "./types"
 

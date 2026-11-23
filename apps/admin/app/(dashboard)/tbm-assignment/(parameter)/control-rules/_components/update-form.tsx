@@ -5,11 +5,11 @@ import { zodResolver } from "@hookform/resolvers/zod"
 import { Controller, useForm } from "react-hook-form"
 import { toast } from "@workspace/ui/components/toast"
 import { useRouter } from "next/navigation"
-import {} from "@workspace/tbm/parameter"
+import { } from "@workspace/tbm-core/parameter"
 import {
   type TbmParameterThresholdWithBase,
   updateTbmParameterThresholdSchema,
-} from "@workspace/tbm/parameter"
+} from "@workspace/tbm-core/parameter"
 
 import {
   Field,
@@ -43,7 +43,7 @@ import { ENTITY } from "@/lib/tbm/parameter-threshold"
 import {
   UpdateTbmParameterThresholdInput,
   UpdateTbmParameterThresholdOutput,
-} from "@workspace/tbm/parameter"
+} from "@workspace/tbm-core/parameter"
 import type { ParameterThresholdOptions } from "@/lib/tbm/parameter-threshold/types"
 import { thresholdTypeOptions, type ThresholdType } from "@workspace/shared"
 import type { ParameterThresholdDefaultOptions } from "@/lib/tbm/parameter-threshold-default"

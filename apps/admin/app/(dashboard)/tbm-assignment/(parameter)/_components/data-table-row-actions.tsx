@@ -27,7 +27,7 @@ import { toast } from "@workspace/ui/components/toast"
 import { useRouter } from "next/navigation"
 import { remove } from "@/lib/tbm/tbm-parameter/action"
 
-import { TbmParameterWithBase } from "@workspace/tbm/parameter"
+import { TbmParameterWithBase } from "@workspace/tbm-core/parameter"
 // import { CreateDrawer } from "../../parameter_thresholds/_components/create-drawer"
 
 

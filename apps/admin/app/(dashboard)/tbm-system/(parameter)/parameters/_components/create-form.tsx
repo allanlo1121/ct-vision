@@ -9,7 +9,7 @@ import * as z from "zod"
 
 import {
   parameterDataTypeOptions,
-} from "@workspace/tbm/parameter"
+} from "@workspace/tbm-core/parameter"
 
 import {
   Field,
@@ -29,7 +29,7 @@ import {
   SelectValue,
 } from "@workspace/ui/components/select"
 
-import { createParameterSchema } from "@workspace/tbm/parameter"
+import { createParameterSchema } from "@workspace/tbm-core/parameter"
 import { Input } from "@workspace/ui/components/input"
 import { Button } from "@workspace/ui/components/button"
 import { ENTITY } from "@/lib/tbm/parameter/constants"

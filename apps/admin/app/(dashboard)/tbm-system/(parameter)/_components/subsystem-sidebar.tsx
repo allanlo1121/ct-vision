@@ -5,7 +5,7 @@ import { usePathname, useSearchParams } from "next/navigation"
 import { Folder, Layers3 } from "lucide-react"
 
 import { cn } from "cn"
-import type { Subsystem } from "@workspace/tbm/parameter"
+import type { Subsystem } from "@workspace/tbm-core/parameter"
 
 interface Props {
   subsystems: Subsystem[]
@@ -46,7 +46,7 @@ export function SubsystemSidebar({ subsystems }: Props) {
             "flex items-center gap-2 rounded-md px-3 py-2 text-sm",
             "hover:bg-accent hover:text-accent-foreground",
             !selectedCode &&
-              "bg-primary/10 font-medium text-primary"
+            "bg-primary/10 font-medium text-primary"
           )}
         >
           <Layers3 className="size-4" />
@@ -61,7 +61,7 @@ export function SubsystemSidebar({ subsystems }: Props) {
               "flex items-center gap-2 rounded-md px-3 py-2 text-sm",
               "hover:bg-accent hover:text-accent-foreground",
               selectedCode === subsystem.code &&
-                "bg-primary/10 font-medium text-primary"
+              "bg-primary/10 font-medium text-primary"
             )}
           >
             <Folder className="size-4 shrink-0" />

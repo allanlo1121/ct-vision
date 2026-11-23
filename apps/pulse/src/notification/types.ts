@@ -1,6 +1,6 @@
-import { TbmPhaseType } from "@workspace/tbm/assignment"
-import { TbmAssignmentContext } from "@workspace/tbm/tbm"
-import type { Severity, ThresholdRule } from "@workspace/tbm/parameter"
+import { TbmPhaseType } from "@workspace/tbm-core/assignment"
+import { TbmAssignmentContext } from "@workspace/tbm-core/tbm"
+import type { Severity, ThresholdRule } from "@workspace/tbm-core/parameter"
 import { ParameterContext } from "../context/parameter/types"
 
 export type PulseEvent =

@@ -10,7 +10,7 @@
 
 // import CreateForm from "./create-form"
 // import { ENTITY } from "@/lib/equip/tbm-assignment"
-// import type { Tbm } from "@workspace/tbm/tbm"
+// import type { Tbm } from "@workspace/tbm-core/tbm"
 
 
 // interface CreateDrawerProps {

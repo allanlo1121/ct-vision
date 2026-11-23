@@ -4,9 +4,9 @@ import type {
     SubsystemCode,
     ParameterCode,
     AnomalyRuleItem
-} from "@workspace/tbm/parameter"
-import { ParameterDataType } from "@workspace/tbm/parameter"
-import type { NotificationPolicyBase } from "@workspace/tbm/parameter"
+} from "@workspace/tbm-core/parameter"
+import { ParameterDataType } from "@workspace/tbm-core/parameter"
+import type { NotificationPolicyBase } from "@workspace/tbm-core/parameter"
 
 
 export type ParameterContext = {

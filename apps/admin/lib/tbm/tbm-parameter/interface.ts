@@ -4,7 +4,7 @@ import type {
     TbmParameterWithBase,
     ImportTbmParameterInput,
     TbmParameter,
-} from "@workspace/tbm/parameter"
+} from "@workspace/tbm-core/parameter"
 
 
 export interface AdminTbmParameterRepository extends TbmParameterRepository {

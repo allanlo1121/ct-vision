@@ -1,4 +1,4 @@
-import type { TbmParameter } from "@workspace/tbm/parameter"
+import type { TbmParameter } from "@workspace/tbm-core/parameter"
 import type { CodeNameOption } from "@workspace/shared"
 export type TbmParameterListItem = TbmParameter & {
   name: string

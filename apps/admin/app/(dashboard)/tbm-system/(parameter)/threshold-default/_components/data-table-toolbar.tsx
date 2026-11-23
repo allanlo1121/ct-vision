@@ -11,7 +11,7 @@ import { DataTableViewOptions } from "@/components/data-table/data-table-view-op
 import { DataTableFacetedFilter } from "@/components/data-table/data-table-faceted-filter"
 import { type DataTableFeatures } from "@/components/data-table/data-table-features"
 
-import { thresholdTypeOptions, severityFilterOptions } from "@workspace/tbm/parameter"
+import { thresholdTypeOptions, severityFilterOptions } from "@workspace/tbm-core/parameter"
 
 interface DataTableToolbarProps<TData extends RowData> {
   table: ReactTable<DataTableFeatures, TData>

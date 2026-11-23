@@ -16,13 +16,13 @@ import {
   DropdownMenuTrigger,
 } from "@workspace/ui/components/dropdown-menu"
 
-import { parameterSchema } from "@workspace/tbm/parameter"
+import { parameterSchema } from "@workspace/tbm-core/parameter"
 import { type DataTableFeatures } from "@/components/data-table/data-table-features"
 import { UpdateDrawer } from "./update-drawer"
 import { Can } from "@workspace/auth/components"
 import { toast } from "@workspace/ui/components/toast"
 import { useRouter } from "next/navigation"
-import { remove, setDisabled,setSave } from "@/lib/tbm/parameter/action"
+import { remove, setDisabled, setSave } from "@/lib/tbm/parameter/action"
 
 // import { setApplicationDisabled ,deleteApplication } from "@/lib/system/permission/permission.action";
 

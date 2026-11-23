@@ -5,7 +5,7 @@ import { useRouter } from "next/dist/client/components/navigation"
 import type { ReactTable } from "@tanstack/react-table"
 import { type DataTableFeatures } from "@/components/data-table/data-table-features"
 import { Button } from "@workspace/ui/components/button"
-import { Parameter } from "@workspace/tbm/parameter"
+import { Parameter } from "@workspace/tbm-core/parameter"
 
 import { toast } from "@workspace/ui/components/toast"
 import { ENTITY } from "@/lib/tbm/parameter"

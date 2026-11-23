@@ -1,6 +1,6 @@
 
 
-import type { ThresholdWithParameter, ParameterThresholdRepository } from "@workspace/tbm/parameter"
+import type { ThresholdWithParameter, ParameterThresholdRepository } from "@workspace/tbm-core/parameter"
 
 export interface AdminParameterThresholdRepository extends ParameterThresholdRepository {
     listBySubsystem(

@@ -4,12 +4,12 @@
 // import { TbmPhaseType,toNotificationLevel,AlertSeverityCode } from "@workspace/shared"
 // import { evaluateThresholds } from "./evaluate-threshold"
 // import { parameterAlarmRepository } from "./repository"
-// import { thresholdRuleSchema } from "@workspace/tbm/parameter"
+// import { thresholdRuleSchema } from "@workspace/tbm-core/parameter"
 // import { notificationEventRepository } from "../../notification"
-// import { ApplyParameterAlarmInput } from "@workspace/tbm/runtime";
-// import type { TbmAssignmentContext } from "@workspace/tbm/tbm"
-// import type { ThresholdRulesByParameter } from "@workspace/tbm/parameter"
-// import type { ParameterAlarmPayload } from "@workspace/tbm/event"
+// import { ApplyParameterAlarmInput } from "@workspace/tbm-core/runtime";
+// import type { TbmAssignmentContext } from "@workspace/tbm-core/tbm"
+// import type { ThresholdRulesByParameter } from "@workspace/tbm-core/parameter"
+// import type { ParameterAlarmPayload } from "@workspace/tbm-core/event"
 // import { roundParameterValue } from "../../utils/math"
 
 // export interface ProcessAlarmInput {

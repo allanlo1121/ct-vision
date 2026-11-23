@@ -11,7 +11,7 @@ import { ENTITY } from "@/lib/equip/tbm"
 
 import UpdateForm from "./update-form"
 
-import type { Tbm } from "@workspace/tbm/tbm"
+import type { Tbm } from "@workspace/tbm-core/tbm"
 import type { CodeNameOption } from "@workspace/shared"
 
 interface UpdateDrawerProps {

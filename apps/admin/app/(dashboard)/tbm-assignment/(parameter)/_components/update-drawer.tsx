@@ -10,7 +10,7 @@ import {
 import { ENTITY } from "@/lib/tbm/tbm-parameter"
 
 import UpdateForm from "./update-form"
-import type { TbmParameterWithBase } from "@workspace/tbm/parameter"
+import type { TbmParameterWithBase } from "@workspace/tbm-core/parameter"
 
 interface UpdateDrawerProps {
   row: TbmParameterWithBase

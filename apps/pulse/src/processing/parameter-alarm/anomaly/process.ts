@@ -1,6 +1,6 @@
 
-import type { AnomalyRuleItem } from "@workspace/tbm/parameter"
-import type { TbmCode } from "@workspace/tbm/"
+import type { AnomalyRuleItem } from "@workspace/tbm-core/parameter"
+import type { TbmCode } from "@workspace/tbm-core/"
 import type { ParameterAnomalyResult } from "./types"
 import { realdataRepository } from "../../../realtime/realdata/repository"
 import { toFiniteNumber } from "../../../utils/math"

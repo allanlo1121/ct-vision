@@ -7,7 +7,7 @@ import {
   type CreateProcessingErrorInput,
   type ProcessingError,
   processingErrorSchema,
-} from "@workspace/tbm/assignment"
+} from "@workspace/tbm-core/assignment"
 
 export const processingErrorRepository: Pick<
   ProcessingErrorRepository,

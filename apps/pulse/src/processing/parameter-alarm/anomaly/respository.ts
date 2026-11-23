@@ -4,7 +4,7 @@ import { assertNoError } from "@workspace/supabase/errors"
 import {
     type CreateAnomalyDetectionInput,
     AnomalyDetectionRepository,
-} from "@workspace/tbm/parameter"
+} from "@workspace/tbm-core/parameter"
 
 export const anomalyDetectionRepository: Pick<
     AnomalyDetectionRepository,

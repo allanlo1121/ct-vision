@@ -2,13 +2,13 @@
 import { supabase } from "../../db/supabase"
 import { assertNoError } from "@workspace/supabase/errors"
 import type { ParameterRepository, NotificationPolicyRepository } from "./interface"
-import type { TbmCode } from "@workspace/tbm"
-import type { TbmParameterWithBase, NotificationPolicyBase, AnomalyRuleBindingItem } from "@workspace/tbm/parameter"
-import { tbmParameterWithBaseSchema, anomalyRuleBindingListSchema } from "@workspace/tbm/parameter"
+import type { TbmCode } from "@workspace/tbm-core"
+import type { TbmParameterWithBase, NotificationPolicyBase, AnomalyRuleBindingItem } from "@workspace/tbm-core/parameter"
+import { tbmParameterWithBaseSchema, anomalyRuleBindingListSchema } from "@workspace/tbm-core/parameter"
 
 
-import type { TbmThresholdRuleItem } from "@workspace/tbm/parameter"
-import { tbmThresholdRuleItemSchema, notificationPolicyBaseSchema, type ParameterCode } from "@workspace/tbm/parameter"
+import type { TbmThresholdRuleItem } from "@workspace/tbm-core/parameter"
+import { tbmThresholdRuleItemSchema, notificationPolicyBaseSchema, type ParameterCode } from "@workspace/tbm-core/parameter"
 
 export const thresholdRuleRepository = {
 

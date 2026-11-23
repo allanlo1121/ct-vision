@@ -5,7 +5,7 @@ import type {
   CreateParameterControlDefaultRuleInput,
   ImportParameterControlDefaultRuleInput,
   UpdateParameterControlDefaultRuleInput,
-} from "@workspace/tbm/parameter"
+} from "@workspace/tbm-core/parameter"
 import { parameterControlDefaultRuleRepository } from "./repository"
 import { ENTITY } from "./constants"
 

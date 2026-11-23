@@ -1,5 +1,5 @@
 
-import type { TbmAssignmentContext } from "@workspace/tbm/assignment"
+import type { TbmAssignmentContext } from "@workspace/tbm-core/assignment"
 
 
 export interface PulseAssignmentRepository {

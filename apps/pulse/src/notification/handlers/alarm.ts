@@ -6,7 +6,7 @@ import { notificationEventRepository } from "../repository"
 import {
     createAlarmDedupKey,
 } from "./utils"
-import { ParameterAlarmPayload } from "@workspace/tbm/event"
+import { ParameterAlarmPayload } from "@workspace/tbm-core/event"
 
 type AlarmDetectedEvent = Extract<
     PulseEvent,

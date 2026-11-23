@@ -23,7 +23,7 @@ import { Can } from "@workspace/auth/components"
 import { toast } from "@workspace/ui/components/toast"
 import { useRouter } from "next/navigation"
 import { remove } from "@/lib/tbm/parameter-threshold/action"
-import type { TbmParameterThresholdWithBase } from "@workspace/tbm/parameter"
+import type { TbmParameterThresholdWithBase } from "@workspace/tbm-core/parameter"
 
 import type { ParameterThresholdDefaultOptions } from "@/lib/tbm/parameter-threshold-default"
 // import { setApplicationDisabled ,deleteApplication } from "@/lib/system/permission/permission.action";

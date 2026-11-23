@@ -5,7 +5,7 @@ import { DataTable } from "@/components/data-table/data-table"
 import { createColumns } from "./columns"
 import { DataTableToolbar } from "./data-table-toolbar"
 
-import { TbmConnectivity } from "@workspace/tbm/runtime"
+import { TbmConnectivity } from "@workspace/tbm-core/runtime"
 
 interface Props {
   data: TbmConnectivity[]

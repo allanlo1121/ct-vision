@@ -16,7 +16,7 @@ import { FormTextField } from "@/components/form/form-text-field"
 import { FormSelectField } from "@/components/form/form-select-field"
 import { FormNumberField } from "@/components/form/form-number-field"
 
-import { aggregationOptions, severityOptions } from "@workspace/tbm/parameter"
+import { aggregationOptions, severityOptions } from "@workspace/tbm-core/parameter"
 
 import {
   updateParameterControlDefaultRuleSchema,
@@ -24,7 +24,7 @@ import {
   type ParameterControlDefaultRuleListItem,
   type UpdateParameterControlDefaultRuleInput,
   type UpdateParameterControlDefaultRuleOutput
-} from "@workspace/tbm/parameter"
+} from "@workspace/tbm-core/parameter"
 
 
 import { ENTITY } from "@/lib/tbm/parameter-control-default"

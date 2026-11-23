@@ -2,7 +2,7 @@
 
 import { supabase } from "../../db/supabase"
 import { assertNoError } from "@workspace/supabase/errors"
-import { TbmAssignmentContext, tbmAssignmentContextSchema } from "@workspace/tbm/assignment"
+import { TbmAssignmentContext, tbmAssignmentContextSchema } from "@workspace/tbm-core/assignment"
 import { PulseAssignmentRepository } from "./interface"
 
 export const tbmAssignmentRepository: PulseAssignmentRepository = {

@@ -11,7 +11,7 @@ import { ENTITY } from "@/lib/equip/tbm-assignment"
 
 import UpdateForm from "./update-form"
 
-import type { TbmAssignmentListItem } from "@workspace/tbm/assignment"
+import type { TbmAssignmentListItem } from "@workspace/tbm-core/assignment"
 
 interface UpdateDrawerProps {
   row: TbmAssignmentListItem

@@ -1,5 +1,5 @@
 
-import type { TbmThresholdRule, TbmThresholdRuleList, ThresholdRulesByParameter, ThresholdRulesByTbm } from "@workspace/tbm/parameter"
+import type { TbmThresholdRule, TbmThresholdRuleList, ThresholdRulesByParameter, ThresholdRulesByTbm } from "@workspace/tbm-core/parameter"
 
 import type { ParameterCode, SeverityCode, TbmCode } from "@workspace/shared/schemas"
 export function buildTbmThresholdRules(

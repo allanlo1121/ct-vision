@@ -10,7 +10,7 @@ import {
 import { ENTITY } from "@/lib/tbm/parameter-threshold"
 
 import UpdateForm from "./update-form"
-import type { ThresholdWithParameter } from "@workspace/tbm/parameter"
+import type { ThresholdWithParameter } from "@workspace/tbm-core/parameter"
 
 interface UpdateDrawerProps {
   row: ThresholdWithParameter

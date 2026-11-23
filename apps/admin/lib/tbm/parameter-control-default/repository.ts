@@ -13,7 +13,7 @@ import {
   type ImportParameterControlDefaultRuleInput,
   type ParameterControlDefaultRuleListItem,
   parameterControlDefaultRuleListItemSchema
-} from "@workspace/tbm/parameter"
+} from "@workspace/tbm-core/parameter"
 
 
 

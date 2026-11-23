@@ -1,6 +1,6 @@
 
 
-import { TbmPhaseType } from "@workspace/tbm/assignment"
+import { TbmPhaseType } from "@workspace/tbm-core/assignment"
 import type { ProcessingErrorCode } from "../processing-error/types"
 
 export type ProcessRingPhaseResult =

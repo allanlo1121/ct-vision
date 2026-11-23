@@ -5,7 +5,7 @@ import { DataTable } from "@/components/data-table/data-table"
 import { createColumns } from "./columns"
 import { DataTableToolbar } from "./data-table-toolbar"
 
-import type { ParameterControlDefaultRuleListItem } from "@workspace/tbm/parameter"
+import type { ParameterControlDefaultRuleListItem } from "@workspace/tbm-core/parameter"
 // import type { ParameterThresholdDefaultOptions } from "@/lib/tbm/parameter-threshold-default"
 
 interface Props {

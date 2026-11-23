@@ -1,7 +1,7 @@
 import { supabase } from "../db/supabase"
 import { assertNoError } from "@workspace/supabase/errors"
 import { tbmParameterListItemSchema } from "../schemas/parameter"
-import type { ParameterCode } from "@workspace/tbm/parameter"
+import type { ParameterCode } from "@workspace/tbm-core/parameter"
 import type { TbmParameterListItem } from "../schemas/parameter"
 
 export const parameterRepo = {

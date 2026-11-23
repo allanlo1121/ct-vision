@@ -26,7 +26,7 @@ import {
   SelectValue,
 } from "@workspace/ui/components/select"
 
-import { createTbmSchema } from "@workspace/tbm/tbm"
+import { createTbmSchema } from "@workspace/tbm-core/tbm"
 import { Input } from "@workspace/ui/components/input"
 import { Button } from "@workspace/ui/components/button"
 import { toNumberOrUndefined } from "@/components/utils"

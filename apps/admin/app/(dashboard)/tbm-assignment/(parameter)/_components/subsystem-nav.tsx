@@ -4,7 +4,7 @@ import { Check, ChevronDown } from "lucide-react"
 
 import { cn } from "cn"
 import { useQueryNavigation } from "@/hooks/use-query-navigation"
-import type { SubsystemBase } from "@workspace/tbm/parameter"
+import type { SubsystemBase } from "@workspace/tbm-core/parameter"
 
 import { Button } from "@workspace/ui/components/button"
 import {

@@ -2,7 +2,7 @@ import { pool } from "../db/pool"
 
 import type {
   CreateTbmConnectivityInput,
-} from "@workspace/tbm/assignment"
+} from "@workspace/tbm-core/assignment"
 
 
 

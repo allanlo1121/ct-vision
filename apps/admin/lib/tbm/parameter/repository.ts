@@ -12,7 +12,7 @@ import {
   type ParameterWithAudit,
   parameterSchema,
   parameterWithAuditSchema
-} from "@workspace/tbm/parameter"
+} from "@workspace/tbm-core/parameter"
 
 import { ENTITY } from "./constants"
 

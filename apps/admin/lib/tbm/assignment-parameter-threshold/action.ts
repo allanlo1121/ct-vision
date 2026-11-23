@@ -5,7 +5,7 @@ import type {
   CreateAssignmentParameterThresholdInput,
   UpdateAssignmentParameterThresholdInput,
   ImportAssignmentParameterThresholdInput,
-} from "@workspace/tbm/parameter"
+} from "@workspace/tbm-core/parameter"
 import { assignmentParameterThresholdRepository } from "./repository"
 import { ENTITY } from "./constants"
 

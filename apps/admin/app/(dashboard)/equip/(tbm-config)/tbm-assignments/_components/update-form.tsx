@@ -44,7 +44,7 @@ import {
   type TbmAssignmentListItem,
   type UpdateTbmAssignmentInput,
   type UpdateTbmAssignmentOutput,
-} from "@workspace/tbm/assignment"
+} from "@workspace/tbm-core/assignment"
 
 
 

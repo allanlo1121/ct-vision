@@ -10,7 +10,7 @@ import {
 
 import CreateForm from "./create-form"
 
-import { type TbmParameterWithBase } from "@workspace/tbm/parameter"
+import { type TbmParameterWithBase } from "@workspace/tbm-core/parameter"
 import { ENTITY } from "@/lib/tbm/parameter-threshold"
 
 import { CodeNameOption } from "@workspace/shared"

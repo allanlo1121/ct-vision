@@ -19,10 +19,10 @@ import {
   type UpdateAssignmentParameterThresholdOutput,
   type AssignmentParameterThresholdListItem,
   updateAssignmentParameterThresholdSchema
-} from "@workspace/tbm/parameter"
+} from "@workspace/tbm-core/parameter"
 
 
-import { thresholdTypeOptions, severityOptions } from "@workspace/tbm/parameter"
+import { thresholdTypeOptions, severityOptions } from "@workspace/tbm-core/parameter"
 
 import { ENTITY } from "@/lib/tbm/parameter-threshold"
 

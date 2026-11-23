@@ -15,7 +15,7 @@ import {
   assignmentParameterThresholdSchema,
   assignmentParameterThresholdListItemSchema,
   tbmThresholdRuleListItemSchema
-} from "@workspace/tbm/parameter"
+} from "@workspace/tbm-core/parameter"
 
 
 

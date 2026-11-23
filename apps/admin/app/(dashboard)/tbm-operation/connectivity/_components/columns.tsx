@@ -1,7 +1,7 @@
 "use client"
 
 import { ColumnDef, createColumnHelper, RowData } from "@tanstack/react-table"
-import type { TbmConnectivity } from "@workspace/tbm/runtime"
+import type { TbmConnectivity } from "@workspace/tbm-core/runtime"
 
 import { Checkbox } from "@workspace/ui/components/checkbox"
 import { OnlineTimeCell } from "@/components/common/online-time-cell"

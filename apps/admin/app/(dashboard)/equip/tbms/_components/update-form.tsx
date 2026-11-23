@@ -36,7 +36,7 @@ import {
   type Tbm,
   type UpdateTbmInput,
   type UpdateTbmOutput,
-} from "@workspace/tbm/tbm"
+} from "@workspace/tbm-core/tbm"
 
 import { update } from "@/lib/equip/tbm/action"
 import { ENTITY } from "@/lib/equip/tbm"

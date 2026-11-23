@@ -61,8 +61,8 @@ export const ringRepository = {
             .schema("tbm")
             .from("v_ring_records_summary")
             .select("*")
-            .gte("started_at", startTime)
             .lt("started_at", endTime)
+            .or(`ended_at.gt.${startTime},ended_at.is.null`)
 
         if (tbmCodes?.length) {
             query = query.in("tbm_code", tbmCodes)

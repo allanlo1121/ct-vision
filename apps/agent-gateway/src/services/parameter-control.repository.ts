@@ -1,6 +1,6 @@
 
 import { supabase } from "../db/supabase"
-import { parameterControlRuleItemSchema } from "@workspace/tbm/parameter"
+import { parameterControlRuleItemSchema } from "@workspace/tbm-core/parameter"
 
 import { assertNoError } from "@workspace/supabase/errors"
 

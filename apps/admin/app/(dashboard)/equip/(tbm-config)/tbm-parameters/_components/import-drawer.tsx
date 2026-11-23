@@ -18,7 +18,7 @@ import { toast } from "@workspace/ui/components/toast"
 
 import { ENTITY } from "@/lib/tbm/tbm-parameter"
 
-import type { ImportTbmParameterInput } from "@workspace/tbm/parameter"
+import type { ImportTbmParameterInput } from "@workspace/tbm-core/parameter"
 import { mapTbmParameterImportRows } from "@/lib/tbm/tbm-parameter/mapper"
 import { importTbmParameters } from "@/lib/tbm/tbm-parameter/action"
 import { CsvUploader } from "@/components/import/csv-uploader"
@@ -49,7 +49,7 @@ export function ImportDrawer({ tbmCode }: { tbmCode: string }) {
     setIsSubmitting(true)
 
     try {
-    
+
       const payload: ImportTbmParameterInput[] = mapTbmParameterImportRows(rows)
       console.log("Mapped payload:", payload)
       // 服务端完成 Zod 校验、权限检查及数据库写入

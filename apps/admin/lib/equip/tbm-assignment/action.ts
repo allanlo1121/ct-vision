@@ -4,7 +4,7 @@ import type { ActionResult } from "@workspace/shared"
 import type {
   CreateTbmAssignmentInput,
   UpdateTbmAssignmentInput,
-} from "@workspace/tbm/tbm"
+} from "@workspace/tbm-core/tbm"
 import { tbmAssignmentRepository } from "./repository"
 import { ENTITY } from "./constants"
 

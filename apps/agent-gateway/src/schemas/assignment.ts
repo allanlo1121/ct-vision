@@ -3,11 +3,11 @@ import { z } from "zod"
 import {
   tbmBaseSchema,
   tbmCodeSchema,
-} from "@workspace/tbm"
+} from "@workspace/tbm-core"
 
 import {
   tbmAssignmentBaseSchema,
-} from "@workspace/tbm/assignment"
+} from "@workspace/tbm-core/assignment"
 
 import {
   tunnelBaseSchema,

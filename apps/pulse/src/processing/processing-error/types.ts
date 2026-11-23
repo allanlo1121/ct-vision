@@ -11,7 +11,7 @@ export type ProcessingErrorCode =
 
 
 import { TbmCode } from "@workspace/shared"
-import type { TbmAssignmentContext } from "@workspace/tbm/tbm"
+import type { TbmAssignmentContext } from "@workspace/tbm-core/tbm"
 
 export interface ReportProcessingErrorInput {
     tbmCode: TbmCode

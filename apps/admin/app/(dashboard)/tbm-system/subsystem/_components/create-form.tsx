@@ -16,7 +16,7 @@ import {
   FieldDescription,
 } from "@workspace/ui/components/field"
 
-import { createSubsystemSchema } from "@workspace/tbm/parameter"
+import { createSubsystemSchema } from "@workspace/tbm-core/parameter"
 import { Input } from "@workspace/ui/components/input"
 import { Button } from "@workspace/ui/components/button"
 import { toNumberOrUndefined } from "@/components/utils"

@@ -2,8 +2,8 @@
 import { supabase } from "../../db/supabase"
 import { assertNoError } from "@workspace/supabase/errors"
 
-import type {  TbmThresholdRuleList } from "@workspace/tbm/parameter"
-import { tbmThresholdRuleListSchema, } from "@workspace/tbm/parameter"
+import type { TbmThresholdRuleList } from "@workspace/tbm-core/parameter"
+import { tbmThresholdRuleListSchema, } from "@workspace/tbm-core/parameter"
 
 export const parameterControlRuleRepository = {
   async findById(id: number) {

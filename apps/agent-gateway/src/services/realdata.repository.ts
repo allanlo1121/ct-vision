@@ -1,6 +1,6 @@
 import { supabase } from "../db/supabase"
 import { assertNoError } from "@workspace/supabase/errors"
-import type { ParameterCode } from "@workspace/tbm/parameter"
+import type { ParameterCode } from "@workspace/tbm-core/parameter"
 import { ringParameterRawStatsSchema } from "../schemas/realdata"
 
 export type RealdataTableName = `shield_${string}`

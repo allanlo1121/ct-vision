@@ -3,7 +3,7 @@
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { cn } from "@workspace/ui/lib/utils"
-import type { Tbm } from "@workspace/tbm/tbm"
+import type { Tbm } from "@workspace/tbm-core/tbm"
 
 interface TbmSidebarListProps {
   tbms: Tbm[]
@@ -25,7 +25,7 @@ export function TbmSidebarList({ tbms, activeTbmCode }: TbmSidebarListProps) {
             "flex items-center rounded-md px-3 py-2 text-sm",
             "hover:bg-accent hover:text-accent-foreground",
             activeTbmCode === tbm.code &&
-              "bg-accent font-medium text-accent-foreground"
+            "bg-accent font-medium text-accent-foreground"
           )}
         >
           {tbm.name}

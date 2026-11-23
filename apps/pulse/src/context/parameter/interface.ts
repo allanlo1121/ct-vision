@@ -1,6 +1,6 @@
 
-import { TbmCode } from "@workspace/tbm"
-import type { NotificationPolicyBase, TbmParameterWithBase } from "@workspace/tbm/parameter"
+import { TbmCode } from "@workspace/tbm-core"
+import type { NotificationPolicyBase, TbmParameterWithBase } from "@workspace/tbm-core/parameter"
 export interface ParameterRepository {
     listProcessingEnabled(TbmCodes: TbmCode[]): Promise<TbmParameterWithBase[]>
 

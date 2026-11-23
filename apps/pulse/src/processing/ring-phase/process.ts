@@ -1,12 +1,12 @@
 
 import {
   CreateRingPhaseRecordInput
-} from "@workspace/tbm/assignment"
+} from "@workspace/tbm-core/assignment"
 
 import { ringPhaseRecordRepository } from "./repository"
 import { pulseEventBus } from "../../notification/event-bus"
 import { ProcessingErrorCode, reportProcessingError } from "../processing-error"
-import { TbmAssignmentContext } from "@workspace/tbm/tbm"
+import { TbmAssignmentContext } from "@workspace/tbm-core/tbm"
 import { TbmParameterValues } from "../../types"
 import { toNumber, toBoolean } from "../../utils"
 import { resolvePhaseType } from "./utils"

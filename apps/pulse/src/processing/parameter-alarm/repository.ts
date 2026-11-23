@@ -8,7 +8,7 @@ import {
   type ParameterAlarmRepository,
   type ParameterAlarm,
 
-} from "@workspace/tbm/parameter"
+} from "@workspace/tbm-core/parameter"
 
 export const parameterAlarmRepository: Pick<
   ParameterAlarmRepository,

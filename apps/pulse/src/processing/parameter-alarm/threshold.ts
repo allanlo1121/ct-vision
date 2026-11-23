@@ -1,6 +1,6 @@
 
-import { ThresholdRule, ThresholdRulesBySeverity, } from "@workspace/tbm/parameter"
-import { Severity } from "@workspace/tbm/parameter"
+import { ThresholdRule, ThresholdRulesBySeverity, } from "@workspace/tbm-core/parameter"
+import { Severity } from "@workspace/tbm-core/parameter"
 
 
 

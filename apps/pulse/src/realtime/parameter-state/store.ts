@@ -1,5 +1,5 @@
-import type { TbmCode } from "@workspace/tbm"
-import type { ParameterCode } from "@workspace/tbm/parameter"
+import type { TbmCode } from "@workspace/tbm-core"
+import type { ParameterCode } from "@workspace/tbm-core/parameter"
 import type { ParameterState, ParameterAcceptInput } from "./types"
 
 

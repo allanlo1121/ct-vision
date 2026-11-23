@@ -22,7 +22,7 @@ import { Can } from "@workspace/auth/components"
 import { toast } from "@workspace/ui/components/toast"
 import { useRouter } from "next/navigation"
 import { remove } from "@/lib/equip/tbm-assignment/action"
-import { type TbmAssignmentListRow } from "@workspace/tbm/tbm"
+import { type TbmAssignmentListRow } from "@workspace/tbm-core/tbm"
 // import { setApplicationDisabled ,deleteApplication } from "@/lib/system/permission/permission.action";
 
 interface DataTableRowActionsProps<TData extends RowData> {
@@ -107,7 +107,7 @@ export function DataTableRowActions<TData extends RowData>({
           </Can>
         </DropdownMenuContent>
       </DropdownMenu>
-  
+
     </>
   )
 }

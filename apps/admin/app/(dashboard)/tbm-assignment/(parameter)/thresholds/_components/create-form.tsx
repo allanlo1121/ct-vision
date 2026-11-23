@@ -35,7 +35,7 @@
 //   createTbmParameterThresholdSchema,
 //   type CreateTbmParameterThresholdInput,
 //   type TbmParameterWithBase,
-// } from "@workspace/tbm/parameter"
+// } from "@workspace/tbm-core/parameter"
 // import { Input } from "@workspace/ui/components/input"
 // import { Button } from "@workspace/ui/components/button"
 // import { toNumberOrUndefined } from "@/components/utils"

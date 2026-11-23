@@ -16,7 +16,7 @@ import {
   DropdownMenuTrigger,
 } from "@workspace/ui/components/dropdown-menu"
 
-import { parameterControlDefaultRuleListItemSchema } from "@workspace/tbm/parameter"
+import { parameterControlDefaultRuleListItemSchema } from "@workspace/tbm-core/parameter"
 import { type DataTableFeatures } from "@/components/data-table/data-table-features"
 import { UpdateDrawer } from "./update-drawer"
 import { Can } from "@workspace/auth/components"
@@ -167,7 +167,7 @@ export function DataTableRowActions<TData extends RowData>({
         open={editOpen}
         onOpenChange={setEditOpen}
       />
-       <CreateDrawer parameterCode={rowData.parameter_code} />
+      <CreateDrawer parameterCode={rowData.parameter_code} />
     </>
   )
 }

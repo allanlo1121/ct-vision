@@ -16,7 +16,7 @@ import {
   DropdownMenuTrigger,
 } from "@workspace/ui/components/dropdown-menu"
 
-import { parameterSchema } from "@workspace/tbm/parameter"
+import { parameterSchema } from "@workspace/tbm-core/parameter"
 import { type DataTableFeatures } from "@/components/data-table/data-table-features"
 import { UpdateDrawer } from "./update-drawer"
 import { Can } from "@workspace/auth/components"

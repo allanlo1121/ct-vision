@@ -2,7 +2,7 @@
 
 import { HardHat } from "lucide-react"
 
-import type { Tbm } from "@workspace/tbm/tbm"
+import type { Tbm } from "@workspace/tbm-core/tbm"
 import { cn } from "cn"
 import { useQueryNavigation } from "@/hooks/use-query-navigation"
 

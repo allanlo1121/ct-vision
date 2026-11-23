@@ -5,7 +5,7 @@ import { usePathname, useSearchParams } from "next/navigation"
 import { Folder, Layers3 } from "lucide-react"
 
 import { cn } from "cn"
-import type { Tbm } from "@workspace/tbm/tbm"
+import type { Tbm } from "@workspace/tbm-core/tbm"
 
 interface Props {
   tbms: Tbm[]
@@ -58,7 +58,7 @@ export function TbmSidebar({ tbms }: Props) {
               "flex items-center gap-2 rounded-md px-3 py-2 text-sm",
               "hover:bg-accent hover:text-accent-foreground",
               selectedCode === tbm.code &&
-                "bg-primary/10 font-medium text-primary"
+              "bg-primary/10 font-medium text-primary"
             )}
           >
             <Folder className="size-4 shrink-0" />

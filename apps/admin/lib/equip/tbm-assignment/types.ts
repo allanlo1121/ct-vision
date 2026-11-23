@@ -1,4 +1,4 @@
-import type { TbmAssignmentListItem } from "@workspace/tbm/assignment"
+import type { TbmAssignmentListItem } from "@workspace/tbm-core/assignment"
 
 export type TbmAssignmentSidebarItem = Pick<
     TbmAssignmentListItem,

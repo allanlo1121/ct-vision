@@ -1,5 +1,5 @@
 
-import { CreateProcessingErrorInput } from "@workspace/tbm/assignment"
+import { CreateProcessingErrorInput } from "@workspace/tbm-core/assignment"
 import type { ReportProcessingErrorInput } from "./types"
 
 import { processingErrorRepository } from "./repository"

@@ -10,7 +10,7 @@ import {
 import { ENTITY } from "@/lib/tbm/assignment-parameter-threshold"
 
 import UpdateForm from "./update-form"
-import type { AssignmentParameterThresholdListItem } from "@workspace/tbm/parameter"
+import type { AssignmentParameterThresholdListItem } from "@workspace/tbm-core/parameter"
 
 
 interface UpdateDrawerProps {

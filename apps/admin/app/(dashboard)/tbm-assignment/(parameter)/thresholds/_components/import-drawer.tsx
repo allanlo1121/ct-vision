@@ -18,7 +18,7 @@ import { toast } from "@workspace/ui/components/toast"
 
 import { ENTITY } from "@/lib/tbm/assignment-parameter-threshold"
 
-import type { ImportAssignmentParameterThresholdInput, ImportTbmParameterInput } from "@workspace/tbm/parameter"
+import type { ImportAssignmentParameterThresholdInput, ImportTbmParameterInput } from "@workspace/tbm-core/parameter"
 
 import { CsvUploader } from "@/components/import/csv-uploader"
 import DataPreview from "@/components/import/data-preview"

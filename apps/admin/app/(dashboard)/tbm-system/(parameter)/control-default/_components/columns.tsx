@@ -17,7 +17,7 @@ import {
   type Aggregation,
   type Severity,
   type ParameterControlDefaultRuleListItem
-} from "@workspace/tbm/parameter"
+} from "@workspace/tbm-core/parameter"
 
 export type DataTableColumn<TData extends RowData> = ColumnDef<
   DataTableFeatures,

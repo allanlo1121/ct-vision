@@ -1,5 +1,5 @@
 import { ALARM_NOTIFICATION_CONFIG as CONFIG } from "./config"
-import type { NotificationPolicyBase, NotificatonDedupMode } from "@workspace/tbm/parameter"
+import type { NotificationPolicyBase, NotificatonDedupMode } from "@workspace/tbm-core/parameter"
 export type AlarmSampleResult =
     | {
         status: "insufficient"

@@ -4,7 +4,7 @@ import type { ActionResult } from "@workspace/shared"
 import type {
   CreateTbmParameterThresholdInput,
   UpdateTbmParameterThresholdInput,
-} from "@workspace/tbm/parameter"
+} from "@workspace/tbm-core/parameter"
 import { tbmParameterThresholdRepository } from "./repository"
 import { ENTITY } from "./constants"
 

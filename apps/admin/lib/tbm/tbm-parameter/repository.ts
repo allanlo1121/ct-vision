@@ -8,11 +8,11 @@ import type {
   UpdateTbmParameterInput,
   ImportTbmParameterInput,
   TbmParameter,
-} from "@workspace/tbm/parameter"
-import type { TbmParameterWithBase } from "@workspace/tbm/parameter"
+} from "@workspace/tbm-core/parameter"
+import type { TbmParameterWithBase } from "@workspace/tbm-core/parameter"
 
-import { tbmParameterSchema } from "@workspace/tbm/parameter"
-import { parameterBaseSchema } from "@workspace/tbm/parameter"
+import { tbmParameterSchema } from "@workspace/tbm-core/parameter"
+import { parameterBaseSchema } from "@workspace/tbm-core/parameter"
 import { AdminTbmParameterRepository } from "./interface"
 
 export const tbmParameterRepository: AdminTbmParameterRepository = {

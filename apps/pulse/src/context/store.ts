@@ -1,8 +1,8 @@
-import { TbmAssignmentContext } from "@workspace/tbm/assignment"
-import type { TbmCode } from "@workspace/tbm"
+import { TbmAssignmentContext } from "@workspace/tbm-core/assignment"
+import type { TbmCode } from "@workspace/tbm-core"
 import type {
   ParameterCode,
-} from "@workspace/tbm/parameter"
+} from "@workspace/tbm-core/parameter"
 import type { TbmRealtimeContext } from "./types"
 
 import { ParameterContext } from "./parameter/types"

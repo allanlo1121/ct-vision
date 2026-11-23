@@ -1,6 +1,6 @@
 import { anomalyDetectionRepository } from "./anomaly/respository"
 import { TbmParameterValues } from "../../types"
-import type { CreateParameterAlarmInput } from "@workspace/tbm/parameter"
+import type { CreateParameterAlarmInput } from "@workspace/tbm-core/parameter"
 import { evaluateThresholds } from "./threshold"
 import { processParameterAnomalies } from "./anomaly"
 import { pulseEventBus } from "../../notification/event-bus"

@@ -5,7 +5,7 @@ import { DataTable } from "@/components/data-table/data-table"
 import { createColumns } from "./columns"
 import { DataTableToolbar } from "./data-table-toolbar"
 
-import { AssignmentParameterThresholdListItem } from "@workspace/tbm/parameter"
+import { AssignmentParameterThresholdListItem } from "@workspace/tbm-core/parameter"
 
 
 interface Props {

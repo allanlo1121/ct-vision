@@ -11,7 +11,7 @@
 
 // import UpdateForm from "./update-form"
 
-// import type { TbmAssignmentListRow } from "@workspace/tbm/tbm"
+// import type { TbmAssignmentListRow } from "@workspace/tbm-core/tbm"
 
 // interface UpdateDrawerProps {
 //   row: TbmAssignmentListRow

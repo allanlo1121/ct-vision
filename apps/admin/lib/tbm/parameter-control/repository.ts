@@ -16,7 +16,7 @@ import {
   type ParameterControlRuleRepository,
 
 
-} from "@workspace/tbm/parameter"
+} from "@workspace/tbm-core/parameter"
 
 
 

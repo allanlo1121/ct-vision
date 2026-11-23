@@ -4,7 +4,7 @@ import { tbmAssignmentRepository } from "./repository"
 import { tbmRealtimeContextStore } from "../store"
 import { TbmRealtimeContext } from "../types"
 
-import { TbmAssignmentContext } from "@workspace/tbm/assignment"
+import { TbmAssignmentContext } from "@workspace/tbm-core/assignment"
 
 export class TbmAssignmentEngine {
   async start(): Promise<void> {

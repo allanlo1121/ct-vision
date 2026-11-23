@@ -1,5 +1,5 @@
 
-import { ParameterCode } from "@workspace/tbm/parameter"
+import { ParameterCode } from "@workspace/tbm-core/parameter"
 
 
 export type ParameterAnomalyResult = {

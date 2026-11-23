@@ -6,7 +6,7 @@ import { createColumns } from "./columns"
 import { DataTableToolbar } from "./data-table-toolbar"
 
 import type { CodeNameOption } from "@workspace/shared"
-import { Tbm } from "@workspace/tbm/tbm"
+import { Tbm } from "@workspace/tbm-core/tbm"
 
 interface Props {
   data: Tbm[]

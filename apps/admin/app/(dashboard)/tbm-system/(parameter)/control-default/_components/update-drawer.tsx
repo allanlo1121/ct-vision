@@ -10,7 +10,7 @@ import {
 import { ENTITY } from "@/lib/tbm/parameter-control-default"
 
 import UpdateForm from "./update-form"
-import type { ParameterControlDefaultRuleListItem, ParameterControlDefaultRuleWithBase } from "@workspace/tbm/parameter"
+import type { ParameterControlDefaultRuleListItem, ParameterControlDefaultRuleWithBase } from "@workspace/tbm-core/parameter"
 
 
 interface UpdateDrawerProps {

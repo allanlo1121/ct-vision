@@ -1,6 +1,6 @@
 
-import type { TbmCode } from "@workspace/tbm"
-import type { ParameterCode } from "@workspace/tbm/parameter"
+import type { TbmCode } from "@workspace/tbm-core"
+import type { ParameterCode } from "@workspace/tbm-core/parameter"
 import type { ParameterContext } from "../context/parameter/types"
 import type { TbmNumericParameterValues, TbmParameterValues } from "../types"
 import { parameterStateStore } from "../realtime/parameter-state"
@@ -9,7 +9,7 @@ export function shouldProcessAlarmParameter({
     tbmCode,
     parameter,
     value,
-    ringNo,  
+    ringNo,
     sampledAtMs,
     lastAcceptedValue,
     lastAcceptedRing,

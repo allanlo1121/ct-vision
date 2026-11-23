@@ -1,6 +1,6 @@
 import { z } from "zod"
 import { tbmCodeSchema, timestampSchema } from "@workspace/shared/schemas"
-import { ringPhaseRecordBaseSchema } from "@workspace/tbm/assignment"
+import { ringPhaseRecordBaseSchema } from "@workspace/tbm-core/assignment"
 
 export const ringRecordsBaseInputSchema = z.object({
     tbmCodes: z.array(tbmCodeSchema).optional().describe("需要查询的盾构机编码列表"),

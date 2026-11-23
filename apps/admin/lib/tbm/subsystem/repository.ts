@@ -10,7 +10,7 @@ import {
   type UpdateSubsystemInput,
   type Subsystem,
   subsystemSchema
-} from "@workspace/tbm/parameter"
+} from "@workspace/tbm-core/parameter"
 import type { CodeNameOption } from "@workspace/shared"
 
 import { ENTITY } from "./constants"
@@ -42,7 +42,7 @@ export const subsystemRepository: SubsystemRepository = {
           .select("*")
           .order("sort_order")
           .range(from, to)
-          
+
 
         assertNoError(error)
 

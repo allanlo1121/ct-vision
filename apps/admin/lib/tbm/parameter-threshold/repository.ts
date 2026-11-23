@@ -12,7 +12,7 @@ import {
   type ThresholdWithParameter,
   parameterThresholdSchema,
   thresholdWithParameterSchema
-} from "@workspace/tbm/parameter"
+} from "@workspace/tbm-core/parameter"
 
 import { ENTITY } from "./constants"
 

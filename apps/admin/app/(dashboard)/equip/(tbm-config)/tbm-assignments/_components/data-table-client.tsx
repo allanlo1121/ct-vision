@@ -5,7 +5,7 @@ import { DataTable } from "@/components/data-table/data-table"
 import { createColumns } from "./columns"
 import { DataTableToolbar } from "./data-table-toolbar"
 
-import { TbmAssignmentListItem } from "@workspace/tbm/assignment"
+import { TbmAssignmentListItem } from "@workspace/tbm-core/assignment"
 
 interface Props {
   data: TbmAssignmentListItem[]

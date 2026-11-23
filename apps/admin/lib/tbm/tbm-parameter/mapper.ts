@@ -1,7 +1,7 @@
 import type {
   TbmParameterWithBase,
   ImportTbmParameterInput,
-} from "@workspace/tbm/parameter"
+} from "@workspace/tbm-core/parameter"
 import type { TbmParameterListItem, TbmParameterImportRow } from "./types"
 import type { } from "./types"
 

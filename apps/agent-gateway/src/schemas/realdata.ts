@@ -1,7 +1,7 @@
 
 import { z } from "zod"
-import { parameterCodeSchema, parameterControlDefaultRuleBaseSchema } from "@workspace/tbm/parameter"
-import type { Aggregation, ParameterCode } from "@workspace/tbm/parameter"
+import { parameterCodeSchema, parameterControlDefaultRuleBaseSchema } from "@workspace/tbm-core/parameter"
+import type { Aggregation, ParameterCode } from "@workspace/tbm-core/parameter"
 // 1. RPC 原始参数统计
 export const ringParameterRawStatsSchema = z.object({
     parameter_code: parameterCodeSchema,

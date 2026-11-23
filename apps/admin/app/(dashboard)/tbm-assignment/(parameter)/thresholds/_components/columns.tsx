@@ -4,12 +4,12 @@ import { ColumnDef, createColumnHelper, RowData } from "@tanstack/react-table"
 
 import { Checkbox } from "@workspace/ui/components/checkbox"
 
-import { type AssignmentParameterThresholdListItem } from "@workspace/tbm/parameter"
+import { type AssignmentParameterThresholdListItem } from "@workspace/tbm-core/parameter"
 import { DataTableColumnHeader } from "@/components/data-table/data-table-column-header"
 import { type DataTableFeatures } from "@/components/data-table/data-table-features"
 import { DataTableRowActions } from "./data-table-row-actions"
 
-import { thresholdTypeLabels, severityLabels, type ThresholdType, type Severity } from "@workspace/tbm/parameter"
+import { thresholdTypeLabels, severityLabels, type ThresholdType, type Severity } from "@workspace/tbm-core/parameter"
 
 
 export type DataTableColumn<TData extends RowData> = ColumnDef<

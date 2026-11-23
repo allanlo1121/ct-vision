@@ -3,7 +3,7 @@ import { tbmAssignmentAgentSchema } from "../schemas/assignment"
 import { assertNoError } from "@workspace/supabase/errors"
 
 
-import { TbmCode } from "@workspace/tbm"
+import { TbmCode } from "@workspace/tbm-core"
 
 
 export const assignmentRepository = {

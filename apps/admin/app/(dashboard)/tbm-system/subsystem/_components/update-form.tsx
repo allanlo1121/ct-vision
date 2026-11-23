@@ -23,7 +23,7 @@ import { Button } from "@workspace/ui/components/button"
 import { Switch } from "@workspace/ui/components/switch"
 import { toNumberOrUndefined } from "@/components/utils"
 
-import { updateSubsystemSchema, type Subsystem } from "@workspace/tbm/parameter"
+import { updateSubsystemSchema, type Subsystem } from "@workspace/tbm-core/parameter"
 
 import { ENTITY } from "@/lib/tbm/subsystem"
 

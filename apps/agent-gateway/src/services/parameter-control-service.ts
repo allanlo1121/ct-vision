@@ -1,8 +1,8 @@
 
-import type { TbmCode } from "@workspace/tbm/tbm"
+import type { TbmCode } from "@workspace/tbm-core/tbm"
 import { parameterControlRepository } from "./parameter-control.repository"
 import { realdataRepository } from "./realdata.repository"
-import type { ParameterCode } from "@workspace/tbm/parameter"
+import type { ParameterCode } from "@workspace/tbm-core/parameter"
 import type { RingStatsSummary } from "../schemas/realdata"
 import { parameterRepo } from "./parameter.repo"
 
