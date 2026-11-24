@@ -11,8 +11,8 @@ import { TbmParameterValues } from "../../types"
 import { toNumber, toBoolean } from "../../utils"
 import { resolvePhaseType } from "./utils"
 import { ProcessRingPhaseResult } from "./types"
-import type { AdpEvent } from "../../integrations/adp/types"
-import { triggerAdpEvent } from "../../integrations/adp/trigger"
+// import type { AdpEvent } from "../../integrations/adp/types"
+// import { triggerAdpEvent } from "../../integrations/adp/trigger"
 
 export async function processRingPhase(
   assignment: TbmAssignmentContext,
@@ -104,17 +104,17 @@ export async function processRingPhase(
       currentRing: input.ring_no,
       occurredAt: input.started_at,
     })
-    await triggerAdpEvent({
-      type: "ring.completed",
-      payload: {
-        tbm_code: tbmCode,
-        assignment_id: assignmentId,
-        tunnel_name: assignment.tunnel.full_name,
-        project_name: assignment.project.name,
-        ring_no: res.previousRing,
-        ring_duration_seconds: res.ringDurationSeconds
-      },
-    })
+    // await triggerAdpEvent({
+    //   type: "ring.completed",
+    //   payload: {
+    //     tbm_code: tbmCode,
+    //     assignment_id: assignmentId,
+    //     tunnel_name: assignment.tunnel.full_name,
+    //     project_name: assignment.project.name,
+    //     ring_no: res.previousRing,
+    //     ring_duration_seconds: res.ringDurationSeconds
+    //   },
+    // })
   }
 
   // 阶段变化

@@ -25,7 +25,7 @@ export async function processParameterAlarms({
   sampledAt,
 }: ProcessParameterAlarmsInput): Promise<void> {
 
-  console.log("[Pulse][Alarm] Processing parameter alarms for TBM", context.assignment.tbm_code)
+  //console.log("[Pulse][Alarm] Processing parameter alarms for TBM", context.assignment.tbm_code)
   const { tbm_code: tbmCode } = context.assignment
 
   for (const parameter of Object.values(context.parameters)) {
@@ -82,7 +82,7 @@ export async function processParameterAlarms({
     }
 
     const applyResult = await parameterAlarmRepository.create(input)
-    console.log("apply alarm ", applyResult)
+   // console.log("apply alarm ", applyResult)
 
     if (!applyResult) continue
     const alarmId = applyResult.id
@@ -97,6 +97,7 @@ export async function processParameterAlarms({
     })
 
     // 5. 异常检测
+
     const anomalyResults = parameter.anomaly?.rules.length
       ? await processParameterAnomalies(
         tbmCode,
@@ -107,54 +108,60 @@ export async function processParameterAlarms({
       )
       : []
 
-    console.log("[Pulse][Alarm] Anomaly results:", anomalyResults)
+  // console.log("[Pulse][Alarm] Anomaly results:", anomalyResults)
 
-    // 6. 保存检测结果
-    if (anomalyResults.length > 0) {
-      for (const result of anomalyResults) {
-        // 可以在这里对每个异常结果进行额外处理
-        if (result.status === "suspicious") {
-          await anomalyDetectionRepository.create({
-            tbm_code: tbmCode,
-            parameter_code: parameterCode,
-            ring_no: ringNo,
-            sampled_at: sampledAt,
-            anomaly_rule_id: result.ruleId!,
-            current_value: value,
-            sample_count: result.sampleCount,
-            is_suspicious: result.status === "suspicious",
-            review_status: "pending",
-            reference_value: result.referenceValue!,
-            deviation: result.deviation!,
+    // 提取所有可疑检测结果
+    const suspiciousResults = anomalyResults.filter(
+      (result) => result.status === "suspicious"
+    )
 
-          })
-          pulseEventBus.publish({
-            type: "alarm.suspicious",
-            assignment: context.assignment,
-            parameter: context.parameters[parameterCode],
-            alarmId: alarmId,
-            ringNo: ringNo,
-            chainage: chainage,
-            tbmCode: input.tbm_code,
-            parameterCode: input.parameter_code,
-            value: input.alarm_value,
-            rule: alarm.rule,
-            severity: input.severity,
-            occurredAt: input.occurred_at,
-          })
-          continue
-        }
+    // 只要有一条规则判定可疑，就认为当前报警可疑
+    if (suspiciousResults.length > 0) {
+      // 保存所有命中的可疑规则
+      for (const result of suspiciousResults) {
+        await anomalyDetectionRepository.create({
+          tbm_code: tbmCode,
+          parameter_code: parameterCode,
+          ring_no: ringNo,
+          sampled_at: sampledAt,
+          anomaly_rule_id: result.ruleId!,
+          current_value: value,
+          sample_count: result.sampleCount,
+          is_suspicious: true,
+          review_status: "pending",
+          reference_value: result.referenceValue!,
+          deviation: result.deviation!,
+        })
       }
 
+      // 同一参数报警只发布一次可疑事件
+      pulseEventBus.publish({
+        type: "alarm.suspicious",
+        assignment: context.assignment,
+        parameter: parameter,
+        alarmId,
+        ringNo,
+        chainage,
+        tbmCode: input.tbm_code,
+        parameterCode: input.parameter_code,
+        value: input.alarm_value,
+        rule: alarm.rule,
+        severity: input.severity,
+        occurredAt: input.occurred_at,
+      })
+
+      // 跳过正常报警，继续下一个参数
+      continue
     }
 
+    // 没有检测到可疑结果
     pulseEventBus.publish({
       type: "alarm.detected",
       assignment: context.assignment,
-      parameter: context.parameters[parameterCode],
-      alarmId: alarmId,
-      ringNo: ringNo,
-      chainage: chainage,
+      parameter: parameter,
+      alarmId,
+      ringNo,
+      chainage,
       tbmCode: input.tbm_code,
       parameterCode: input.parameter_code,
       value: input.alarm_value,

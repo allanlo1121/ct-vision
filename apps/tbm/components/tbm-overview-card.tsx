@@ -5,33 +5,53 @@ import { ChevronRight } from "lucide-react"
 import { Card, CardContent } from "@workspace/ui/components/card"
 import { Badge } from "@workspace/ui/components/badge"
 import { cn } from "@workspace/ui/lib/utils"
+import { TbmPhaseType } from "@workspace/tbm-core/assignment"
 
 export interface TbmOverviewCardProps {
     tbmCode: string
     projectName: string
     tunnelName: string
-    status: "excavating" | "assembling" | "idle" | "offline"
+    status: TbmPhaseType
     currentRing: number | null
     todayRings: number
+    sampledAt: Date | null
     className?: string
 }
 
+
+
 const statusConfig = {
-    excavating: {
+    excavation: {
         label: "掘进",
         className: "bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-400",
     },
-    assembling: {
+    segment_erection: {
         label: "拼装",
         className: "bg-blue-50 text-blue-700 dark:bg-blue-950 dark:text-blue-400",
     },
-    idle: {
-        label: "待机",
+    waiting: {
+        label: "等待",
         className: "bg-muted text-muted-foreground",
     },
-    offline: {
-        label: "掉线",
+    stopped: {
+        label: "停机",
         className: "bg-red-50 text-red-700 dark:bg-red-950 dark:text-red-400",
+    },
+    fault: {
+        label: "故障",
+        className: "bg-red-50 text-red-700 dark:bg-red-950 dark:text-red-400",
+    },
+    cutter_change: {
+        label: "换刀",
+        className: "bg-yellow-50 text-yellow-700 dark:bg-yellow-950 dark:text-yellow-400",
+    },
+    maintenance: {
+        label: "维护",
+        className: "bg-purple-50 text-purple-700 dark:bg-purple-950 dark:text-purple-400",
+    },
+    unknown: {
+        label: "未知",
+        className: "bg-muted text-muted-foreground",
     },
 } as const
 
@@ -42,6 +62,7 @@ export function TbmOverviewCard({
     status,
     currentRing,
     todayRings,
+    sampledAt,
     className,
 }: TbmOverviewCardProps) {
     const statusItem = statusConfig[status]
