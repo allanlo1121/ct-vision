@@ -26,7 +26,7 @@ export const ringPhaseRecordRepository: Pick<
       })
     assertNoError(error)
 
-    // console.log("ApplyRingPhaseResult",data)
+     console.log("ApplyRingPhaseResult",data)
 
     return applyRingPhaseResultSchema.parse(data)
   },

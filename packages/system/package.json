@@ -13,7 +13,8 @@
     "./menu": "./src/menu/index.ts",
     "./permission": "./src/iam/permission/index.ts",
     "./role-permission": "./src/iam/role-permission/index.ts",
-    "./user-role": "./src/iam/user-role/index.ts"  
+    "./user-role": "./src/iam/user-role/index.ts",
+    "./iam": "./src/iam/index.ts"
   },
   "dependencies": {
      "@workspace/typescript-config": "workspace:*",

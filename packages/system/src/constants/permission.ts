@@ -35,4 +35,5 @@ export const PERMISSION_ACTION_LABELS: Record<PermissionAction, string> = {
   read: "读取",
   write: "写入",
   delete: "删除",
+  read_all: "读取全部"
 }

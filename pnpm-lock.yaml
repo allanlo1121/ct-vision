@@ -385,6 +385,9 @@ importers:
       '@workspace/supabase':
         specifier: workspace:*
         version: link:../../packages/supabase
+      '@workspace/system':
+        specifier: workspace:*
+        version: link:../../packages/system
       '@workspace/tbm-core':
         specifier: workspace:*
         version: link:../../packages/tbm-core
@@ -394,6 +397,9 @@ importers:
       lucide-react:
         specifier: ^1.49.0
         version: 1.49.0(@types/react@19.2.15)(react@19.3.0)
+      mqtt:
+        specifier: ^5.16.1
+        version: 5.16.1(supports-color@7.2.0)
       next:
         specifier: 16.4.6
         version: 16.4.6(@babel/core@8.0.6)(@types/node@20.19.41)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)

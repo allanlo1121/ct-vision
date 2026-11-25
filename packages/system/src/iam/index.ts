@@ -1,1 +1,7 @@
 export * from "./role/index"
+export * from "./tunnel-acesss"
+export * from "./permission"
+export * from "./role"
+export * from "./user-role"
+export * from "./user-profile"
+export * from "./user"

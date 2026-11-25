@@ -11,7 +11,10 @@ export type Database = {
             [_ in never]: never
           }
           Functions: {
-            "get_current_auth_context":
+            "get_accessible_tunnel_scope":
+{ Args: Record<PropertyKey, never>; Returns: Json
+                           },
+"get_current_auth_context":
 { Args: Record<PropertyKey, never>; Returns: Json
                            },
 "list_users":
@@ -172,6 +175,20 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
+                },"tunnel_access_grants": {
+                  Row: {
+                    "created_at": string,"created_by": string | null,"employee_id": string,"id": number,"tunnel_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"created_by"?: string | null,"employee_id": string,"id"?: never,"tunnel_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"created_by"?: string | null,"employee_id"?: string,"id"?: never,"tunnel_id"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"user_profiles": {
                   Row: {
                     "avatar_path": string | null,"created_at": string,"display_name": string | null,"updated_at": string | null,"user_id": string
@@ -212,7 +229,10 @@ isOneToOne: false
             [_ in never]: never
           }
           Functions: {
-            "get_current_auth_context":
+            "get_accessible_tunnel_scope":
+{ Args: Record<PropertyKey, never>; Returns: Json
+                           },
+"get_current_auth_context":
 { Args: Record<PropertyKey, never>; Returns: Json
                            },
 "has_permission":
@@ -220,7 +240,7 @@ isOneToOne: false
                            }
           }
           Enums: {
-            "permission_action": "read"|"write"|"delete","permission_module": "iam"|"master_data"|"hrm"|"proj"|"equip"|"tbm"|"mqtt"
+            "permission_action": "read"|"read_all"|"write"|"delete","permission_module": "iam"|"master_data"|"hrm"|"proj"|"equip"|"tbm"|"mqtt"
           }
           CompositeTypes: {
             [_ in never]: never
@@ -2085,6 +2105,56 @@ isOneToOne: false
       referencedColumns: ["code"]
     }
                   ]
+                },"v_ring_phase_summary": {
+                  Row: {
+                    "assignment_id": string,"current_phase": string | null,"cutter_change": Json | null,"ended_at": string | null,"excavation": Json | null,"fault": Json | null,"last_phase": string | null,"maintenance": Json | null,"ring_no": number,"segment_erection": Json | null,"started_at": string | null,"stopped": Json | null,"tbm_code": string,"unknown": Json | null,"waiting": Json | null
+                  }
+                  ComputedFields: never
+                  Relationships: [
+                    {
+      foreignKeyName: "ring_phase_records_assignment_id_fkey"
+      columns: ["assignment_id"]
+isOneToOne: false
+      referencedRelation: "assignments"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "ring_phase_records_assignment_id_fkey"
+      columns: ["assignment_id"]
+isOneToOne: false
+      referencedRelation: "v_assignment_context"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "ring_phase_records_assignment_id_fkey"
+      columns: ["assignment_id"]
+isOneToOne: false
+      referencedRelation: "v_assignment_details"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "ring_phase_records_assignment_id_fkey"
+      columns: ["assignment_id"]
+isOneToOne: false
+      referencedRelation: "v_current_assignments"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "ring_phase_records_assignment_id_fkey"
+      columns: ["assignment_id"]
+isOneToOne: false
+      referencedRelation: "v_tbm_assignment_list"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "ring_phase_records_assignment_id_fkey"
+      columns: ["assignment_id"]
+isOneToOne: false
+      referencedRelation: "v_tbm_assignments_list"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "ring_phase_records_tbm_code_fkey"
+      columns: ["tbm_code"]
+isOneToOne: false
+      referencedRelation: "tbms"
+      referencedColumns: ["code"]
+    }
+                  ]
                 },"v_ring_records_summary": {
                   Row: {
                     "assignment_id": string,"ended_at": string | null,"ring_no": number,"started_at": string | null,"tbm_code": string
@@ -2405,7 +2475,7 @@ export const Constants = {
           }
         },"iam": {
           Enums: {
-            "permission_action": ["read", "write", "delete"],"permission_module": ["iam", "master_data", "hrm", "proj", "equip", "tbm", "mqtt"]
+            "permission_action": ["read", "read_all", "write", "delete"],"permission_module": ["iam", "master_data", "hrm", "proj", "equip", "tbm", "mqtt"]
           }
         },"master_data": {
           Enums: {
