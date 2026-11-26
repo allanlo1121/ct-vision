@@ -24,7 +24,6 @@ export async function processParameterAlarms({
   chainage,
   sampledAt,
 }: ProcessParameterAlarmsInput): Promise<void> {
-
   //console.log("[Pulse][Alarm] Processing parameter alarms for TBM", context.assignment.tbm_code)
   const { tbm_code: tbmCode } = context.assignment
 
@@ -56,11 +55,7 @@ export async function processParameterAlarms({
     if (!accepted) continue
 
     // 3. 阈值计算（纯计算，不写库）
-    const alarm = evaluateThresholds(
-      value,
-      ringNo,
-      parameter.alarm.rules
-    )
+    const alarm = evaluateThresholds(value, ringNo, parameter.alarm.rules)
 
     // console.log("[Pulse][Alarm] Alarm evaluated:", alarm)
 
@@ -78,11 +73,11 @@ export async function processParameterAlarms({
       ring_no: ringNo,
       chainage: chainage,
       occurred_at: sampledAt,
-      is_false_alarm: null
+      is_false_alarm: null,
     }
 
     const applyResult = await parameterAlarmRepository.create(input)
-   // console.log("apply alarm ", applyResult)
+    // console.log("apply alarm ", applyResult)
 
     if (!applyResult) continue
     const alarmId = applyResult.id
@@ -100,19 +95,20 @@ export async function processParameterAlarms({
 
     const anomalyResults = parameter.anomaly?.rules.length
       ? await processParameterAnomalies(
-        tbmCode,
-        parameterCode,
-        value,
-        parameter.anomaly.rules,
-        sampledAt
-      )
+          tbmCode,
+          parameterCode,
+          value,
+          parameter.anomaly.rules,
+          sampledAt
+        )
       : []
 
-  // console.log("[Pulse][Alarm] Anomaly results:", anomalyResults)
+    // console.log("[Pulse][Alarm] Anomaly results:", anomalyResults)
 
     // 提取所有可疑检测结果
     const suspiciousResults = anomalyResults.filter(
-      (result) => result.status === "suspicious"
+      (result) =>
+        result.status === "suspicious" || result.status === "insufficient_data"
     )
 
     // 只要有一条规则判定可疑，就认为当前报警可疑
@@ -169,14 +165,5 @@ export async function processParameterAlarms({
       severity: input.severity,
       occurredAt: input.occurred_at,
     })
-
-
-
-
-
-
-
-
   }
 }
-
