@@ -1,4 +1,4 @@
-import { getZoneColor } from "../../cconstants/colors";
+import { getZoneColor } from "../../constants/colors"
 import {
   clockwiseAngleDistance,
   getMidAngle,
@@ -12,7 +12,7 @@ import type {
   ThrustZoneLayout,
   ThrustZoneArcSegment,
   ResolvedThrustZoneLayout,
-} from "./type/thrust-zone.types"
+} from "./types"
 
 export const DEFAULT_ZONE_COLORS = [
   "#3b82f6",
@@ -124,11 +124,13 @@ function getCylinderAngleRanges(cylinders: CylinderLayout[]): {
   if (count === 0) return []
 
   if (count === 1) {
-    const angle = normalizeAngle(sorted[0].angleDeg)
+    const cylinder = sorted[0]!
+
+    const angle = normalizeAngle(cylinder.angleDeg)
 
     return [
       {
-        id: sorted[0].id,
+        id: cylinder.id,
         startAngleDeg: angle - 180,
         endAngleDeg: angle + 180,
       },
@@ -136,9 +138,9 @@ function getCylinderAngleRanges(cylinders: CylinderLayout[]): {
   }
 
   return sorted.map((cylinder, index) => {
-    const previous = sorted[(index - 1 + count) % count]
+    const previous = sorted[(index - 1 + count) % count]!
 
-    const next = sorted[(index + 1) % count]
+    const next = sorted[(index + 1) % count]!
 
     const currentAngle = normalizeAngle(cylinder.angleDeg)
 
@@ -206,8 +208,8 @@ export function getZoneArcSegments(
   // 合并跨越 0° 的分区
   if (
     segments.length > 1 &&
-    selectedIds.has(ranges[0].id) &&
-    selectedIds.has(ranges[ranges.length - 1].id)
+    selectedIds.has(ranges[0]!.id) &&
+    selectedIds.has(ranges[ranges.length - 1]!.id)
   ) {
     const first = segments.shift()!
     const last = segments.pop()!
@@ -257,8 +259,7 @@ export function resolveThrustZones(
     return {
       ...zone,
 
-      color:
-        zone.color ?? getZoneColor(index),
+      color: zone.color ?? getZoneColor(index),
 
       segments,
 
@@ -389,5 +390,3 @@ export function alignZoneToAngle(
     angleDeg: normalizeAngle(cylinder.angleDeg + offset),
   }))
 }
-
-

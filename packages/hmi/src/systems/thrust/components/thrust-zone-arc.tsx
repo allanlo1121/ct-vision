@@ -8,7 +8,7 @@ import {
 
 import type {
   ResolvedThrustZoneLayout,
-} from "../type/thrust-zone.types"
+} from "../types"
 
 export type ThrustZoneArcProps = {
   cx: number

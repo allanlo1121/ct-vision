@@ -2,7 +2,7 @@ import { ParameterValue } from "../../../primitives/parameter-value"
 
 import { polarToCartesian } from "../../../utils/geometry"
 
-import type { ResolvedThrustZoneLayout, ThrustZoneRealtimeData } from "../type/thrust-zone.types"
+import type { ResolvedThrustZoneLayout, ThrustZoneRealtimeData } from "../types"
 
 export type ThrustZoneValuesProps = {
   cx: number

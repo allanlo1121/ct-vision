@@ -7,7 +7,7 @@
 @source "../../../apps/**/*.{ts,tsx}";
 @source "../../../components/**/*.{ts,tsx}";
 @source "../**/*.{ts,tsx}";
-
+@source "../../../hmi/src/**/*.{ts,tsx}";
 /*
  * 企业视觉主题
  *

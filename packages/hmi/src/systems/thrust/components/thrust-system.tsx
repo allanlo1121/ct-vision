@@ -17,8 +17,8 @@ import {
 
 import { DEFAULT_SHIELD_LAYOUT } from "../configs/default-layout"
 
-import type { ShieldLayoutConfig, ThrustRealtimeData } from "../type/thrust-zone.types"
-import { RotationIndicator } from "@/features/hmi/primitives/rotation-indicator"
+import type { ShieldLayoutConfig, ThrustRealtimeData } from "../types"
+import { RotationIndicator } from "../../../primitives/rotation-indicator"
 
 export type ThrustSystemProps = {
   layout?: ShieldLayoutConfig
@@ -181,6 +181,7 @@ export function ThrustSystem({
   return (
     <svg
       viewBox={[-extent, -extent, extent * 2, extent * 2].join(" ")}
+      preserveAspectRatio="xMidYMid meet"
       className={["block h-auto w-full select-none", className]
         .filter(Boolean)
         .join(" ")}

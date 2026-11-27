@@ -19,3 +19,14 @@ export const ERROR_CODES = {
 
 export type ErrorCode =
   (typeof ERROR_CODES)[keyof typeof ERROR_CODES]
+
+
+export type AgentGatewayErrorCode =
+  | "VALIDATION_ERROR"
+  | "PARAMETER_NOT_FOUND"
+  | "TBM_NOT_FOUND"
+  | "ASSIGNMENT_NOT_FOUND"
+  | "RING_OUT_OF_RANGE"
+  | "DATA_NOT_READY"
+  | "DATABASE_ERROR"
+  | "INTERNAL_ERROR"

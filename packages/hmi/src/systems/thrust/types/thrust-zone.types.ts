@@ -103,4 +103,9 @@ export type ThrustZoneParameterBinding = {
   thrust?: ParameterCode
 }
 
-
+export type ThrustParameterBinding = {
+  totalThrust?: ParameterCode
+  averageSpeed?: ParameterCode
+  penetration?: ParameterCode
+  cutterheadRpm?: ParameterCode
+}

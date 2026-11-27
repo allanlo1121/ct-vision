@@ -54,19 +54,9 @@ export function ShieldBody({
           strokeDasharray="5 5"
           className="stroke-muted-foreground/20"
         >
-          <line
-            x1={cx - innerRadius}
-            y1={cy}
-            x2={cx + innerRadius}
-            y2={cy}
-          />
+          <line x1={cx - innerRadius} y1={cy} x2={cx + innerRadius} y2={cy} />
 
-          <line
-            x1={cx}
-            y1={cy - innerRadius}
-            x2={cx}
-            y2={cy + innerRadius}
-          />
+          <line x1={cx} y1={cy - innerRadius} x2={cx} y2={cy + innerRadius} />
         </g>
       )}
 

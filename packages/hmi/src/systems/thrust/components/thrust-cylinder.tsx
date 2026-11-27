@@ -4,7 +4,7 @@ import { polarToCartesian } from "../../../utils/geometry"
 
 import { CYLINDER_STATUS_LABELS, getCylinderStatusColor } from "../utils"
 
-import type { CylinderLayout, ThrustCylinderRealtimeData } from "../type/thrust-zone.types"
+import type { CylinderLayout, ThrustCylinderRealtimeData } from "../types"
 
 export type ThrustCylinderProps = {
   cx: number

@@ -1,7 +1,7 @@
 import type {
   ShieldLayoutConfig,
   ThrustZoneLayout,
-} from "../type/thrust-zone.types"
+} from "../types"
 
 import {
   createCircularCylinderLayout,
@@ -48,7 +48,7 @@ export const DEFAULT_SHIELD_LAYOUT: ShieldLayoutConfig = {
   // 将 A 区中心对齐到正上方
   cylinders: alignZoneToAngle(
     cylinders,
-    zones[0].cylinderIds,
+    zones[0]!.cylinderIds,
     0
   ),
 
