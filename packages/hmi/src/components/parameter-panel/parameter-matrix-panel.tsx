@@ -1,12 +1,8 @@
-import type { ReactNode } from "react"
+import { Fragment, type ReactNode } from "react"
 
 import { ParameterPanelShell } from "./parameter-panel-shell"
 
-export type ParameterMatrixValue =
-  | number
-  | string
-  | null
-  | undefined
+export type ParameterMatrixValue = number | string | null | undefined
 
 export interface ParameterMatrixColumn {
   key: string
@@ -29,19 +25,14 @@ export interface ParameterMatrixPanelProps {
   rows: ParameterMatrixRow[]
 }
 
-function formatValue(
-  value: ParameterMatrixValue,
-  digits?: number
-) {
+function formatValue(value: ParameterMatrixValue, digits?: number) {
   if (value === null || value === undefined) {
     return "--"
   }
 
   if (typeof value === "number") {
     if (!Number.isFinite(value)) return "--"
-    return digits !== undefined
-      ? value.toFixed(digits)
-      : String(value)
+    return digits !== undefined ? value.toFixed(digits) : String(value)
   }
 
   return value
@@ -55,101 +46,64 @@ export function ParameterMatrixPanel({
   rows,
 }: ParameterMatrixPanelProps) {
   return (
-    <ParameterPanelShell
-      subtitle={subtitle}
-      hideHeaderTitle
-    >
-      <table className="h-full w-full table-fixed border-collapse">
-        <colgroup>
-          <col className="w-[26%]" />
-          {columns.map((column) => (
-            <col key={column.key} />
-          ))}
-        </colgroup>
+    <ParameterPanelShell hideHeader>
+      <div
+        className="grid h-full min-h-0 w-full"
+        style={{
+          gridTemplateColumns: `26% repeat(${columns.length}, minmax(0, 1fr))`,
+          gridTemplateRows: `repeat(${rows.length + 1}, minmax(0, 1fr))`,
+        }}
+      >
+        {/* 左上角：图标 + 标题 */}
+        <div
+          title={subtitle}
+          className="flex min-w-0 items-center gap-1.5 border-r border-b border-hmi-border bg-hmi-header px-2 text-base font-semibold text-hmi-header-foreground"
+        >
+          {icon && <span className="shrink-0 [&>svg]:size-4">{icon}</span>}
 
-        <thead>
-          <tr>
-            {/* 左上角：图标 + 标题 */}
-            <th
-              className="
-                border-b border-r border-sky-800/60
-                bg-sky-800
-                px-2 py-2
-                text-left text-sm font-semibold text-white
-              "
+          <span className="truncate">{title}</span>
+        </div>
+
+        {/* 横向列标题 */}
+        {columns.map((column) => (
+          <div
+            key={column.key}
+            className="flex min-w-0 items-center justify-center border-r border-b border-hmi-border bg-hmi-header px-2 text-base font-medium text-hmi-header-foreground last:border-r-0"
+          >
+            {column.label}
+          </div>
+        ))}
+
+        {/* 参数数据 */}
+        {rows.map((row, rowIndex) => (
+          <Fragment key={row.key}>
+            {/* 纵向标题 */}
+            <div
+              className={`flex min-w-0 items-center justify-center border-r border-hmi-border bg-hmi-label px-2 text-base font-medium text-hmi-label-foreground ${rowIndex < rows.length - 1 ? "border-b" : ""} `}
             >
-              <div className="flex items-center gap-1.5">
-                {icon && (
-                  <span className="shrink-0 text-white [&>svg]:size-4">
-                    {icon}
+              <span className="truncate text-center">
+                {row.label}
+
+                {row.unit && (
+                  <span className="ml-1 text-xs font-normal text-muted-foreground">
+                    ({row.unit})
                   </span>
                 )}
+              </span>
+            </div>
 
-                <span className="truncate">{title}</span>
-              </div>
-            </th>
-
-            {/* 横向列标题 */}
-            {columns.map((column) => (
-              <th
+            {/* 参数数值 */}
+            {columns.map((column, columnIndex) => (
+              <div
                 key={column.key}
-                className="
-                  border-b border-r border-sky-800/60 last:border-r-0
-                  bg-sky-700
-                  px-2 py-2
-                  text-center text-sm font-medium text-white
-                "
+                className={`flex min-w-0 items-center justify-center border-hmi-border bg-hmi-value px-2 font-mono text-base font-semibold text-hmi-value-foreground tabular-nums ${rowIndex < rows.length - 1 ? "border-b" : ""} ${columnIndex < columns.length - 1 ? "border-r" : ""} `}
               >
-                {column.label}
-              </th>
+                {formatValue(row.values[column.key], row.digits)}
+              </div>
             ))}
-          </tr>
-        </thead>
-
-        <tbody>
-          {rows.map((row) => (
-            <tr key={row.key}>
-              {/* 纵向行标题 */}
-              <th
-                scope="row"
-                className="
-                  border-b border-r border-sky-800/50
-                  bg-sky-700
-                  px-2 py-2
-                  text-left text-sm font-medium text-white
-                "
-              >
-                <div className="flex flex-col leading-tight">
-                  <span>{row.label}</span>
-
-                  {row.unit && (
-                    <span className="text-xs font-normal text-sky-100/85">
-                      ({row.unit})
-                    </span>
-                  )}
-                </div>
-              </th>
-
-              {/* 数值 */}
-              {columns.map((column, columnIndex) => (
-                <td
-                  key={`${row.key}-${column.key}`}
-                  className={`
-                    border-b border-sky-300/80
-                    bg-cyan-100/90
-                    px-2 py-2
-                    text-center font-mono text-base font-semibold
-                    text-primary tabular-nums
-                    ${columnIndex < columns.length - 1 ? "border-r border-sky-300/80" : ""}
-                  `}
-                >
-                  {formatValue(row.values[column.key], row.digits)}
-                </td>
-              ))}
-            </tr>
-          ))}
-        </tbody>
-      </table>
+          </Fragment>
+        ))}
+      </div>
     </ParameterPanelShell>
   )
 }

@@ -19,7 +19,7 @@ export function ArticulationPanel({
     <RadialGauge
       title="铰接千斤顶"
       subtitle="ARTICULATION"
-      icon={<Move className="size-5 text-primary" />}
+      icon={<Move />}
       centerLabel="行程"
       unit="mm"
       digits={0}

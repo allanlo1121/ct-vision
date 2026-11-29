@@ -385,6 +385,9 @@ importers:
       '@workspace/ui':
         specifier: workspace:*
         version: link:../../packages/ui
+      lucide-react:
+        specifier: ^1.49.0
+        version: 1.49.0(@types/react@19.2.15)(react@19.3.0)
       next:
         specifier: 16.4.6
         version: 16.4.6(@babel/core@8.0.6)(@types/node@20.19.41)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)

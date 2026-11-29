@@ -1,1 +1,2 @@
-export * from "./second-grout-panel"
+export * from "./secondary-grouting-panel"
+export * from "./synchronous-grouting-panel"

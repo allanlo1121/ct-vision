@@ -15,6 +15,7 @@ export const HMI_WIDGET_SIZES = {
   "6x4": { w: 6, h: 4 },
   "6x6": { w: 6, h: 6 },
   "6x8": { w: 6, h: 8 },
+  "8x8": { w: 8, h: 8 },
 } as const
 
 export type HmiWidgetSize = keyof typeof HMI_WIDGET_SIZES

@@ -1,5 +1,7 @@
 import type { ReactNode } from "react"
 
+import { ParameterPanelShell } from "../parameter-panel"
+
 export type RadialGaugeSeverity = "normal" | "warning" | "alarm"
 
 export interface RadialGaugePoint {
@@ -39,25 +41,18 @@ export interface RadialGaugeProps {
 
 const severityStyles = {
   normal: {
-    fill: "#3b82f6",
-    fillOpacity: 0.08,
-    stroke: "#3b82f6",
-    strokeOpacity: 0.4,
-    text: "fill-primary",
+    rect: "fill-hmi-value stroke-hmi-border",
+    text: "fill-hmi-value-foreground",
   },
+
   warning: {
-    fill: "#eab308",
-    fillOpacity: 0.12,
-    stroke: "#eab308",
-    strokeOpacity: 0.6,
-    text: "fill-yellow-600 dark:fill-yellow-400",
+    rect: "fill-yellow-100 stroke-yellow-500 dark:fill-yellow-950 dark:stroke-yellow-600",
+    text: "fill-yellow-700 dark:fill-yellow-400",
   },
+
   alarm: {
-    fill: "#ef4444",
-    fillOpacity: 0.12,
-    stroke: "#ef4444",
-    strokeOpacity: 0.6,
-    text: "fill-red-600 dark:fill-red-400",
+    rect: "fill-red-100 stroke-red-500 dark:fill-red-950 dark:stroke-red-600",
+    text: "fill-red-700 dark:fill-red-400",
   },
 } as const
 
@@ -82,32 +77,24 @@ export function RadialGauge({
   showCrosshair = true,
   showPointLabel = false,
 }: RadialGaugeProps) {
-  const cx = radius + pointWidth / 2 + 12
-  const cy = radius + pointHeight / 2 + 12
+  const padding = 12
+
+  const labelHeight = showPointLabel ? 14 : 0
+
+  const cx = radius + pointWidth / 2 + padding
+
+  const cy = radius + pointHeight / 2 + padding + labelHeight
 
   const width = cx * 2
   const height = cy * 2
 
   return (
-    <section className="flex w-full min-w-0 flex-col overflow-hidden rounded-lg border border-border bg-card text-card-foreground">
-      {/* 标题区域 */}
-      <header className="flex flex-wrap items-center gap-2 border-b border-border bg-muted/40 px-4 py-3">
-        {icon}
-
-        <h3 className="text-base font-semibold xl:text-lg">{title}</h3>
-
-        {subtitle && (
-          <span className="ml-auto text-xs tracking-wider text-muted-foreground">
-            {subtitle}
-          </span>
-        )}
-      </header>
-
-      {/* 环形测点区域 */}
-      <div className="flex min-w-0 flex-1 items-center justify-center p-3">
+    <ParameterPanelShell title={title} subtitle={subtitle} icon={icon}>
+      <div className="flex h-full min-h-0 min-w-0 items-center justify-center p-2">
         <svg
           viewBox={`0 0 ${width} ${height}`}
-          className="block h-auto w-full max-w-[320px]"
+          preserveAspectRatio="xMidYMid meet"
+          className="block h-full min-h-0 w-full min-w-0 select-none"
           role="img"
           aria-label={title}
         >
@@ -116,10 +103,8 @@ export function RadialGauge({
             cx={cx}
             cy={cy}
             r={radius}
-            fill="#3b82f6"
-            fillOpacity={0.04}
             strokeWidth={1.5}
-            className="stroke-border"
+            className="fill-hmi-value stroke-hmi-border"
           />
 
           {/* 内部参考圆 */}
@@ -131,7 +116,7 @@ export function RadialGauge({
               fill="none"
               strokeWidth={1}
               strokeDasharray="4 5"
-              className="stroke-border"
+              className="stroke-hmi-border"
             />
           )}
 
@@ -140,7 +125,7 @@ export function RadialGauge({
             <g
               strokeWidth={1}
               strokeDasharray="5 4"
-              className="stroke-muted-foreground/30"
+              className="stroke-hmi-border"
             >
               <line x1={cx - radius} y1={cy} x2={cx + radius} y2={cy} />
 
@@ -148,34 +133,38 @@ export function RadialGauge({
             </g>
           )}
 
-          {/* 中心说明区域 */}
+          {/* 中心说明区域背景 */}
           <rect
             x={cx - 34}
             y={cy - 27}
             width={68}
             height={54}
             rx={6}
-            className="fill-card"
+            className="fill-hmi-value"
           />
 
+          {/* 中心名称 */}
           <text
             x={cx}
-            y={cy - 4}
+            y={unit ? cy - 4 : cy}
             textAnchor="middle"
+            dominantBaseline="central"
             fontSize={18}
             fontWeight={600}
-            className="fill-foreground"
+            className="fill-hmi-label-foreground"
           >
             {centerLabel}
           </text>
 
+          {/* 中心单位 */}
           {unit && (
             <text
               x={cx}
               y={cy + 16}
               textAnchor="middle"
+              dominantBaseline="central"
               fontSize={14}
-              className="fill-muted-foreground"
+              className="fill-hmi-unit-foreground"
             >
               {unit}
             </text>
@@ -201,28 +190,15 @@ export function RadialGauge({
                   {point.label ?? point.key}: {displayValue} {unit}
                 </title>
 
-                {/* 背景 */}
+                {/* 测点背景及边框 */}
                 <rect
                   x={x - pointWidth / 2}
                   y={y - pointHeight / 2}
                   width={pointWidth}
                   height={pointHeight}
                   rx={5}
-                  className="fill-card"
-                />
-
-                {/* 状态颜色 */}
-                <rect
-                  x={x - pointWidth / 2}
-                  y={y - pointHeight / 2}
-                  width={pointWidth}
-                  height={pointHeight}
-                  rx={5}
-                  fill={style.fill}
-                  fillOpacity={style.fillOpacity}
-                  stroke={style.stroke}
-                  strokeOpacity={style.strokeOpacity}
                   strokeWidth={1}
+                  className={style.rect}
                 />
 
                 {/* 测点数值 */}
@@ -245,7 +221,7 @@ export function RadialGauge({
                     y={y + pointHeight / 2 + 11}
                     textAnchor="middle"
                     fontSize={10}
-                    className="fill-muted-foreground"
+                    className="fill-hmi-label-foreground"
                   >
                     {point.label}
                   </text>
@@ -255,6 +231,6 @@ export function RadialGauge({
           })}
         </svg>
       </div>
-    </section>
+    </ParameterPanelShell>
   )
 }

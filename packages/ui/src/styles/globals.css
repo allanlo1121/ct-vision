@@ -168,6 +168,17 @@
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
+
+  --color-hmi-header: var(--hmi-header);
+  --color-hmi-header-foreground: var(--hmi-header-foreground);
+
+  --color-hmi-label: var(--hmi-label);
+  --color-hmi-label-foreground: var(--hmi-label-foreground);
+
+  --color-hmi-value: var(--hmi-value);
+  --color-hmi-value-foreground: var(--hmi-value-foreground);
+
+  --color-hmi-border: var(--hmi-border);
 }
 
 :root {
@@ -409,6 +420,24 @@
    * TBM 专用状态色
    */
 
+  /* HMI 标题栏及矩阵表头 */
+  --hmi-header: color-mix(in oklch, var(--primary) 65%, var(--card));
+  --hmi-header-foreground: var(--primary-foreground);
+
+  /* HMI 参数名称区域 */
+  --hmi-label: color-mix(in oklch, var(--primary) 30%, var(--card));
+  --hmi-label-foreground: var(--primary);
+
+  /* HMI 参数数值区域 */
+  --hmi-value: color-mix(in oklch, var(--primary) 12%, var(--card));
+  --hmi-value-foreground: var(--primary);
+
+  /* HMI 参数单位 */
+  --hmi-unit-foreground: var(--primary);
+
+  /* HMI 边框 */
+  --hmi-border: color-mix(in oklch, var(--primary) 40%, var(--card));
+
   /* 刀盘旋转短弧指示 */
   --tbm-rotation-indicator: var(--warning);
 
@@ -594,6 +623,19 @@
 
   --sidebar-border: oklch(0.8505 0.0453 249.39 / 16%);
   --sidebar-ring: var(--brand-600);
+
+  --hmi-header: color-mix(in oklch, var(--primary) 30%, var(--card));
+  --hmi-header-foreground: var(--foreground);
+
+  --hmi-label: color-mix(in oklch, var(--primary) 15%, var(--card));
+  --hmi-label-foreground: var(--foreground);
+
+  --hmi-value: color-mix(in oklch, var(--primary) 6%, var(--card));
+  --hmi-value-foreground: var(--primary);
+
+  --hmi-unit-foreground: var(--muted-foreground);
+
+  --hmi-border: color-mix(in oklch, var(--primary) 25%, var(--card));
 
   /*
    * TBM 状态

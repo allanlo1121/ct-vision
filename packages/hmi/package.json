@@ -9,17 +9,17 @@
   },
   "exports": {
     ".": "./src/index.ts",
-    "./primitives/*": "./src/primitives/*.tsx",
-    "./systems/thrust": "./src/systems/thrust/index.ts",
-    "./constants/*": "./src/constants/*.ts",
     "./utils/*": "./src/utils/*.ts",
-    "./types": "./src/types.ts",
+    "./types": "./src/types",
     "./components/operation-overview": "./src/components/operation-overview/index.ts",
     "./components/cutterhead": "./src/components/cutterhead/index.ts",
     "./components/articulation": "./src/components/articulation/index.ts",
     "./components/chamber-pressure": "./src/components/chamber-pressure/index.ts",
     "./components/grout-system": "./src/components/grout-system/index.ts",
-    "./dashboard": "./src/dashboard/index.ts"
+    "./dashboard": "./src/dashboard/index.ts",
+    "./components/guidance": "./src/components/guidance/index.ts",
+    "./components/screw-conveyor": "./src/components/screw-conveyor/index.ts",
+    "./components/thrust": "./src/components/thrust/index.ts"
   },
   "dependencies": {
     "@workspace/tbm-core": "workspace:*",
