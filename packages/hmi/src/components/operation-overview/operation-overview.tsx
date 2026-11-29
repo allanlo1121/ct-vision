@@ -3,6 +3,7 @@ import type { ReactNode } from "react"
 export type OperationMode = "excavation" | "erection" | "unknown"
 
 export interface OperationOverviewProps {
+  compact?: boolean
   logo?: ReactNode
 
   // 当前环号
@@ -132,6 +133,7 @@ function DataItem({ label, value, unit, digits }: DataItemProps) {
 }
 
 export function OperationOverview({
+  compact = false,
   logo,
   ringNo,
   mode = "unknown",
@@ -152,8 +154,8 @@ export function OperationOverview({
   sampledAt,
 }: OperationOverviewProps) {
   return (
-    <section className="w-full min-w-0 rounded-lg border border-border bg-card px-4 py-4 text-card-foreground">
-      <div className="mx-auto grid w-full max-w-[1600px] grid-cols-1 gap-4 sm:grid-cols-2 xl:min-h-[120px] xl:grid-cols-[120px_1fr_1.5fr_1fr_1.5fr_1.2fr] xl:items-stretch xl:gap-0 xl:divide-x xl:divide-border">
+    <section className={`w-full min-w-0 bg-card px-4 text-card-foreground ${compact ? "py-2 [&_.text-base]:text-xs [&_.text-xl]:text-base [&_.text-5xl]:text-3xl [&_.text-5xl]:2xl:text-4xl [&_.xl\\:px-12]:xl:px-4 [&_.xl\\:px-8]:xl:px-4 [&_.xl\\:min-w-40]:xl:min-w-0" : "rounded-lg border border-border py-4"}`}>
+      <div className={`mx-auto grid w-full max-w-[1600px] grid-cols-1 gap-3 sm:grid-cols-2 xl:items-stretch xl:gap-0 xl:divide-x xl:divide-border ${logo ? "xl:grid-cols-[120px_1fr_1.5fr_1fr_1.5fr_1.2fr]" : "xl:grid-cols-[1fr_1.5fr_1fr_1.5fr_1.2fr]"} ${compact ? "" : "xl:min-h-[120px]"}`}>
         {/* 品牌 */}
         {logo && (
           <div className="flex shrink-0 items-center justify-center xl:pr-6">

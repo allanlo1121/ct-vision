@@ -25,11 +25,11 @@ export function SimulatorToolbar({
   onTbmChange,
 }: SimulatorToolbarProps) {
   return (
-    <div className="flex shrink-0 flex-wrap items-center gap-3 rounded-lg border border-border bg-card px-3 py-2">
+    <header className="flex shrink-0 flex-wrap items-center gap-4 rounded-xl border border-border bg-card px-4 py-3 shadow-sm">
       <div className="flex items-center gap-2">
-        <Monitor className="size-5 text-primary" />
+        <div className="flex size-10 items-center justify-center rounded-xl bg-primary/10"><Monitor className="size-5 text-primary" /></div>
 
-        <span className="text-sm font-semibold">HMI Simulator</span>
+        <div><h1 className="text-base font-semibold tracking-tight">盾构机仿真工作台</h1><p className="mt-0.5 text-xs text-muted-foreground">HMI Simulator / 设备运行与系统监控</p></div>
       </div>
 
       <Select
@@ -38,7 +38,7 @@ export function SimulatorToolbar({
           if (value) onTbmChange(value)
         }}
       >
-        <SelectTrigger className="w-52">
+        <SelectTrigger aria-label="选择盾构机" className="w-full sm:w-52">
           <SelectValue placeholder="选择盾构机" />
         </SelectTrigger>
 
@@ -58,6 +58,6 @@ export function SimulatorToolbar({
 
         <span>组件数量：{config.enabledWidgets.length}</span>
       </div>
-    </div>
+    </header>
   )
 }

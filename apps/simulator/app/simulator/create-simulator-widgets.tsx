@@ -22,9 +22,11 @@ import {
 } from "@workspace/hmi/components/grout-system"
 
 import type { SimulatorTbmConfig } from "@/lib/tbm/simulator-config"
+import type { SimulatorRealtimeData } from "@/lib/realdata/telemetry"
 
 export function createSimulatorWidgets(
-  config: SimulatorTbmConfig
+  config: SimulatorTbmConfig,
+  data?: SimulatorRealtimeData
 ): HmiWidget[] {
   const { systems, layout, enabledWidgets } = config
 
@@ -34,8 +36,8 @@ export function createSimulatorWidgets(
       id: "thrust-system",
       title: "推进系统",
       layout: layout.thrustSystem,
-      supportedSizes: ["4x4", "6x6", "8x8"],
-      content: <ThrustSystem config={systems.thrust} />,
+      supportedSizes: ["6x8", "6x6", "8x8"],
+      content: <ThrustSystem config={systems.thrust} data={data?.thrust} />,
     },
 
     // 刀盘
@@ -44,7 +46,7 @@ export function createSimulatorWidgets(
       title: "刀盘",
       layout: layout.cutterhead,
       supportedSizes: ["2x4", "2x6", "4x4"],
-      content: <CutterheadPanel />,
+      content: <CutterheadPanel {...data?.cutterhead} />,
     },
 
     // 螺旋机
@@ -53,7 +55,7 @@ export function createSimulatorWidgets(
       title: "螺旋机",
       layout: layout.screwConveyor,
       supportedSizes: ["2x4", "2x6", "4x4"],
-      content: <ScrewConveyorPanel />,
+      content: <ScrewConveyorPanel {...data?.screwConveyor} />,
     },
     //导向
     {
@@ -61,14 +63,14 @@ export function createSimulatorWidgets(
       title: "导向",
       layout: layout.guidance,
       supportedSizes: ["4x4", "6x6", "8x8"],
-      content: <GuidancePanel />,
+      content: <GuidancePanel hideHeader {...data?.guidance} />,
     },
     {
       id: "guidance-deviation",
       title: "导向偏差",
       layout: layout.guidanceDeviation,
-      supportedSizes: ["4x4", "6x6", "8x8"],
-      content: <GuidanceDeviationPanel />,
+      supportedSizes: ["4x4", "4x6"],
+      content: <GuidanceDeviationPanel hideHeader {...data?.deviation} />,
     },
 
     // 铰接千斤顶
@@ -76,8 +78,8 @@ export function createSimulatorWidgets(
       id: "articulation",
       title: "铰接千斤顶",
       layout: layout.articulation,
-      supportedSizes: ["2x2", "4x4"],
-      content: <ArticulationPanel />,
+      supportedSizes: ["2x2", "2x3"],
+      content: <ArticulationPanel {...data?.articulation} />,
     },
 
     // 姿态角
@@ -86,7 +88,7 @@ export function createSimulatorWidgets(
       title: "姿态角",
       layout: layout.shieldAttitude,
       supportedSizes: ["2x2", "4x2", "4x4"],
-      content: <ShieldAttitudePanel />,
+      content: <ShieldAttitudePanel {...data?.attitude} />,
     },
 
     // 二次注浆
@@ -105,8 +107,8 @@ export function createSimulatorWidgets(
       id: "chamber-pressure",
       title: "土仓压力",
       layout: layout.chamberPressure,
-      supportedSizes: ["2x2", "4x4"],
-      content: <ChamberPressurePanel config={systems.chamberPressure} />,
+      supportedSizes: ["2x2", "2x3"],
+      content: <ChamberPressurePanel config={systems.chamberPressure} data={data?.chamberPressure} />,
     })
   }
 
@@ -119,7 +121,7 @@ export function createSimulatorWidgets(
       supportedSizes: ["4x2", "6x2", "8x2"],
       content: (
         <SynchronousGroutingPanel
-          channels={systems.synchronousGrouting.channelIds.map((id) => ({
+          channels={data?.channels ?? systems.synchronousGrouting.channelIds.map((id) => ({
             key: `no${id}`,
             label: `No.${id}`,
           }))}

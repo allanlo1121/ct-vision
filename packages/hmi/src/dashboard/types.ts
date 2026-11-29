@@ -45,6 +45,7 @@ export interface HmiWidget {
 
 
 export interface HmiDashboardProps {
+  floatingToolbar?: boolean
   widgets: HmiWidget[]
 
   // 不同页面、盾构机可以保存不同布局

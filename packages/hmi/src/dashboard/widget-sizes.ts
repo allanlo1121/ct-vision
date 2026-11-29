@@ -1,6 +1,6 @@
 export const HMI_WIDGET_SIZES = {
   "2x2": { w: 2, h: 2 },
-
+  "2x3": { w: 2, h: 3 },
   "4x2": { w: 4, h: 2 },
   "6x2": { w: 6, h: 2 },
   "8x2": { w: 8, h: 2 },

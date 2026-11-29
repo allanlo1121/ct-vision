@@ -4,6 +4,7 @@ import { ParameterPanelShell } from "../parameter-panel"
 import type { GuidancePoint } from "./types"
 
 export interface GuidanceDeviationPanelProps {
+  hideHeader?: boolean
   frontPoint?: GuidancePoint
   middlePoint?: GuidancePoint
   rearPoint?: GuidancePoint
@@ -37,9 +38,9 @@ function AxisSection({
   predictionDistance?: number
 }) {
   return (
-    <div className="grid min-h-0 grid-rows-[auto_auto_1fr_auto] border-b border-hmi-border last:border-b-0">
+    <div className="grid min-h-0 grid-rows-[auto_auto_minmax(0,1fr)_auto] border-b border-hmi-border last:border-b-0">
       {/* 标题 */}
-      <div className="flex items-center justify-center gap-2 border-b border-hmi-border bg-hmi-header px-3 py-2 text-sm font-semibold text-hmi-header-foreground">
+      <div className="flex items-center justify-center gap-1.5 border-b border-hmi-border bg-hmi-header px-2 py-1 text-xs font-semibold text-hmi-header-foreground">
         {icon}
         {title}
       </div>
@@ -53,14 +54,14 @@ function AxisSection({
         ].map((item, index) => (
           <div
             key={item.label}
-            className={`grid grid-rows-[auto_auto] bg-hmi-value px-2 py-2 ${
+            className={`flex items-center justify-center gap-2 bg-hmi-value px-2 py-1 ${
               index < 2 ? "border-r border-hmi-border" : ""
             }`}
           >
-            <div className="text-center text-sm font-medium text-hmi-label-foreground">
+            <div className="text-center text-xs font-medium text-hmi-label-foreground">
               {item.label}
             </div>
-            <div className="text-center font-mono text-xl font-semibold text-hmi-value-foreground tabular-nums">
+            <div className="text-center font-mono text-base font-semibold text-hmi-value-foreground tabular-nums">
               {formatValue(item.value)}
             </div>
           </div>
@@ -68,8 +69,8 @@ function AxisSection({
       </div>
 
       {/* 简化趋势线占位 */}
-      <div className="flex items-center justify-center bg-card px-3 py-2">
-        <div className="relative h-14 w-full">
+      <div className="flex min-h-0 items-center justify-center bg-card px-2 py-1">
+        <div className="relative h-full min-h-0 max-h-8 w-full">
           <div className="absolute top-1/2 left-0 h-[2px] w-full -translate-y-1/2 bg-primary/25" />
           <div className="absolute top-1/2 left-1/2 h-4 w-[2px] -translate-x-1/2 -translate-y-1/2 bg-primary/40" />
 
@@ -93,7 +94,7 @@ function AxisSection({
       </div>
 
       {/* 预测偏差 */}
-      <div className="bg-hmi-label px-3 py-2 text-center text-sm text-hmi-label-foreground">
+      <div className="bg-hmi-label px-2 py-1 text-center text-xs text-hmi-label-foreground">
         {predictionDistance}m 后盾头{title}偏差(mm)：{" "}
         <span className="font-mono font-semibold text-primary">
           {formatValue(predicted)}
@@ -104,6 +105,7 @@ function AxisSection({
 }
 
 export function GuidanceDeviationPanel({
+  hideHeader = false,
   frontPoint,
   middlePoint,
   rearPoint,
@@ -112,7 +114,7 @@ export function GuidanceDeviationPanel({
   predictionDistance = 5,
 }: GuidanceDeviationPanelProps) {
   return (
-    <ParameterPanelShell title="轴线偏差" subtitle="DEVIATION">
+    <ParameterPanelShell title="轴线偏差" subtitle="DEVIATION" hideHeader={hideHeader}>
       <div className="grid h-full min-h-0 grid-rows-2">
         <AxisSection
           icon={<MoveHorizontal className="size-4" />}

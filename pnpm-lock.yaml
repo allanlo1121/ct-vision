@@ -431,6 +431,9 @@ importers:
       '@workspace/errors':
         specifier: workspace:*
         version: link:../../packages/errors
+      '@workspace/hmi':
+        specifier: workspace:*
+        version: link:../../packages/hmi
       '@workspace/supabase':
         specifier: workspace:*
         version: link:../../packages/supabase

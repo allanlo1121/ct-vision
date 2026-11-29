@@ -10,11 +10,13 @@ import { GuidanceTarget } from "./guidance-target"
 import type { GuidancePanelBaseProps } from "./types"
 
 export interface GuidancePanelProps extends GuidancePanelBaseProps {
+  hideHeader?: boolean
   // 是否配置中点测量
   showMiddlePoint?: boolean
 }
 
 export function GuidancePanel({
+  hideHeader = false,
   frontPoint,
   middlePoint,
   rearPoint,
@@ -46,6 +48,7 @@ export function GuidancePanel({
 
   return (
     <ParameterPanelShell
+      hideHeader={hideHeader}
       title="导向姿态"
       subtitle="GUIDANCE"
       icon={<Compass />}

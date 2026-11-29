@@ -17,6 +17,7 @@ import { HMI_WIDGET_SIZES, type HmiWidgetSize } from "./widget-sizes"
 import type { HmiDashboardProps } from "./types"
 
 export function HmiDashboard({
+  floatingToolbar = false,
   widgets,
   storageKey = "hmi-layout-v3",
   editable = true,
@@ -24,7 +25,6 @@ export function HmiDashboard({
   const {
     cols,
     rows,
-    aspectRatio,
     margin,
     containerPadding,
     mobileBreakpoint,
@@ -51,7 +51,8 @@ export function HmiDashboard({
   const rowHeight =
     (availableHeight - containerPadding[1] * 2 - (rows - 1) * margin[1]) / rows
 
-  const columnWidth = rowHeight * aspectRatio
+  const columnWidth =
+    (availableWidth - containerPadding[0] * 2 - (cols - 1) * margin[0]) / cols
 
   const gridWidth =
     columnWidth * cols + (cols - 1) * margin[0] + containerPadding[0] * 2
@@ -199,10 +200,10 @@ export function HmiDashboard({
   // --------------------------------------------------
 
   return (
-    <div className="flex h-full min-h-0 w-full min-w-0 flex-col gap-2">
+    <div className={`relative flex h-full min-h-0 w-full min-w-0 flex-col ${floatingToolbar ? "" : "gap-2"}`}>
       {/* 布局编辑工具栏 */}
       {editable && mounted && !isMobile && (
-        <div className="shrink-0">
+        <div className={floatingToolbar ? "absolute top-2 right-2 z-30 max-w-[calc(100%-1rem)] rounded-lg bg-background/95 p-1 shadow-md backdrop-blur-sm" : "shrink-0"}>
           <HmiDashboardToolbar
             editing={editing}
             onEditingChange={(value) => {
