@@ -14,7 +14,6 @@ import {
 import { Separator } from "@workspace/ui/components/separator"
 import { DashboardBreadcrumbs } from "./_components/dashboard-breadcrumbs"
 
-
 import { buildMenuTree } from "@workspace/system/menu"
 
 import { getAccessibleTunnelScope } from "@/lib/iam/repo"
