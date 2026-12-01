@@ -29,11 +29,6 @@ export const nonNegativeIntSchema = z.int().nonnegative()
 
 
 
-export const jsonObjectSchema = z.record(
-  z.string(),
-  z.json()
-)
-
 export const reviewStatusSchema = z.enum([
   'pending',
   'confirmed',

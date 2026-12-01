@@ -5,7 +5,7 @@ import { tbmRealtimeContextStore } from "../context"
 import { processRingPhase } from "./ring-phase/process"
 import { processParameterAlarms } from "./parameter-alarm/"
 
-import { ProcessingErrorCode } from "./processing-error"
+
 import { reportProcessingError } from "./processing-error/report-processing-error"
 import { processRing } from "./ring-no"
 
@@ -21,7 +21,7 @@ export async function processRealdata(
     await reportProcessingError({
       tbmCode,
       assignment: undefined,
-      errorCode: "INVALID_TBM_CODE" as ProcessingErrorCode,
+      errorCode: "INVALID_TBM_CODE",
       errorMessage: `TBM编码无效: ${tbmCode}`,
       occurredAt: new Date().toISOString(),
     })
@@ -35,7 +35,7 @@ export async function processRealdata(
     await reportProcessingError({
       tbmCode,
       assignment: context?.assignment,
-      errorCode: "INVALID_SAMPLED_AT" as ProcessingErrorCode,
+      errorCode: "INVALID_SAMPLED_AT",
       errorMessage: `采样时间无效: ${sampledAtMs}`,
       occurredAt: new Date().toISOString(),
     })
@@ -82,25 +82,25 @@ export async function processRealdata(
 
   // 6. 报警处理（仅掘进阶段）
   // 6. 报警处理（仅掘进阶段）
-  const alarmTask =
-    ringPhaseResult.phaseType === "excavation"
-      ? runProcessor(
-        "parameter-alarm",
-        tbmCode,
-        () =>
-          processParameterAlarms({
-            context,
-            values,
-            ringNo: ringResult.ringNo,
-            chainage: ringPhaseResult.chainage,
-            sampledAt,
-          })
-      )
-      : Promise.resolve()
+  // const alarmTask =
+  //   ringPhaseResult.phaseType === "excavation"
+  //     ? runProcessor(
+  //       "parameter-alarm",
+  //       tbmCode,
+  //       () =>
+  //         processParameterAlarms({
+  //           context,
+  //           values,
+  //           ringNo: ringResult.ringNo,
+  //           chainage: ringPhaseResult.chainage,
+  //           sampledAt,
+  //         })
+  //     )
+  //     : Promise.resolve()
 
 
-  // 7. 等待各业务模块执行完成
-  await Promise.all([alarmTask])
+  // // 7. 等待各业务模块执行完成
+  // await Promise.all([alarmTask])
 
 
 }

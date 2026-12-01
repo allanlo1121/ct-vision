@@ -1,25 +1,23 @@
-
-import type { ProcessingErrorCode } from "../processing-error/types"
+import type { TbmProcessingErrorCode } from "@workspace/tbm-core/processing-error"
 
 export type ProcessRingResult =
-    | {
-        valid: true
-        ringNo: number
+  | {
+      valid: true
+      ringNo: number
     }
-    | {
-        valid: false
-        ringNo: null
-        errorCode: ProcessingErrorCode
+  | {
+      valid: false
+      ringNo: null
+      errorCode: TbmProcessingErrorCode
     }
-
 
 export type RingValidationResult =
-    | {
-        valid: true
-        ringNo: number
+  | {
+      valid: true
+      ringNo: number
     }
-    | {
-        valid: false
-        errorCode: ProcessingErrorCode
-        ringNo: number | null
+  | {
+      valid: false
+      errorCode: TbmProcessingErrorCode
+      ringNo: number | null
     }

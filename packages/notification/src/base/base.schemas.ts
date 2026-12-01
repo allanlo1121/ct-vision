@@ -3,12 +3,12 @@ import { z } from "zod"
 import { codeSchema, descriptionSchema, nameSchema, sortOrderSchema, isDisabledSchema, notificationEventLevelSchema } from "@workspace/shared"
 
 /**
- * 通知事件来源 Schema
+ * 通知事件业务来源 Schema
  *
  * 对应数据库中的完整菜单实体
  * 不在这里设置创建默认值
  */
-export const notificationSourceSchema = z.object({
+export const notificationDomainSchema = z.object({
     code: codeSchema,
     name: nameSchema,
     description: descriptionSchema,
@@ -16,28 +16,69 @@ export const notificationSourceSchema = z.object({
     is_disabled: isDisabledSchema
 })
 
-export type NotificationSource = z.infer<typeof notificationEventLevelSchema>
+export type NotificationDomain = z.infer<typeof notificationDomainSchema>
 
 
-export const createNotificationSourceSchema = notificationSourceSchema.extend({
+export const createNotificationDomainSchema = notificationDomainSchema.extend({
     is_disabled: isDisabledSchema.default(false),
 })
 
-export type CreateNotificationSourceInput =
-    z.input<typeof createNotificationSourceSchema>
+export type CreateNotificationDomainInput =
+    z.input<typeof createNotificationDomainSchema>
 
-export type CreateNotificationSourceOutput =
-    z.output<typeof createNotificationSourceSchema>
+export type CreateNotificationDomainOutput =
+    z.output<typeof createNotificationDomainSchema>
 
-export const updateNotificationSourceSchema = notificationSourceSchema.omit({
+export const updateNotificationDomainSchema = notificationDomainSchema.omit({
     code: true
 })
 
-export type UpdateNotificationSourceInput =
-    z.input<typeof updateNotificationSourceSchema>
+export type UpdateNotificationDomainInput =
+    z.input<typeof updateNotificationDomainSchema>
 
-export type UpdateNotificationSourceOutput =
-    z.output<typeof updateNotificationSourceSchema>
+export type UpdateNotificationDomainOutput =
+    z.output<typeof updateNotificationDomainSchema>
+
+
+/**
+ * 通知事件类型 Schema
+ *
+ * 对应数据库中的完整菜单实体
+ * 不在这里设置创建默认值
+ */
+
+export const notificationEventCategorySchema = z.object({
+    code: codeSchema,
+    name: nameSchema,
+    description: descriptionSchema,
+    default_level: notificationEventLevelSchema,
+    sort_order: sortOrderSchema,
+    is_disabled: isDisabledSchema
+})
+
+export type NotificationEventCategory = z.infer<typeof notificationEventCategorySchema>
+
+
+export const createNotificationEventCategorySchema = notificationEventCategorySchema.extend({
+    is_disabled: isDisabledSchema.default(false),
+})
+
+export type CreateNotificationEventCategoryInput =
+    z.input<typeof createNotificationEventCategorySchema>
+
+export type CreateNotificationEventCategoryOutput =
+    z.output<typeof createNotificationEventCategorySchema>
+
+export const updateNotificationEventCategorySchema = notificationEventCategorySchema.omit({
+    code: true
+})
+
+export type UpdateNotificationEventCategoryInput =
+    z.input<typeof updateNotificationEventCategorySchema>
+
+export type UpdateNotificationEventCategoryOutput =
+    z.output<typeof updateNotificationEventCategorySchema>
+
 
 
 /**
@@ -57,7 +98,7 @@ export const notificationEventTypeSchema = z.object({
 })
 
 
-export type NotificationEventType = z.infer<typeof notificationEventLevelSchema>
+export type NotificationEventType = z.infer<typeof notificationEventTypeSchema>
 
 
 export const createNotificationEventTypeSchema = notificationEventTypeSchema.extend({

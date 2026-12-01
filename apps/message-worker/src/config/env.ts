@@ -37,7 +37,10 @@ const envSchema = z.object({
     retryDelaysSchema.prefault("1,5"),
 
   // WeCom
-  WECHAT_WEBHOOK_URL: z.url(),
+  WECOM_WEBHOOK_KEY: z.string().min(1),
+  WECOM_CORP_ID: z.string().min(1),
+  WECOM_CORP_SECRET: z.string().min(1),
+  WECOM_AGENT_ID: z.string().min(1),
 
   WECOM_TIMEOUT_MS:
     z.coerce.number().int().positive().default(10000),

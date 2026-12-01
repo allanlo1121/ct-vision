@@ -1,22 +1,22 @@
 import type {
-    NotificationSource,
-    CreateNotificationSourceInput,
-    UpdateNotificationSourceInput
+    NotificationDomain,
+    CreateNotificationDomainInput,
+    UpdateNotificationDomainInput
 
 } from "./base.schemas"
 
 
-export interface NotificationSourceRepository {
-    findByCode(code: string): Promise<NotificationSource | null>
+export interface NotificationDomainRepository {
+    findByCode(code: string): Promise<NotificationDomain | null>
 
-    findAll(): Promise<NotificationSource[]>
+    findAll(): Promise<NotificationDomain[]>
 
 
-    create(input: CreateNotificationSourceInput): Promise<void>
+    create(input: CreateNotificationDomainInput): Promise<void>
 
     update(
         code: string,
-        input: UpdateNotificationSourceInput
+        input: UpdateNotificationDomainInput
     ): Promise<void>
 
     delete(code: string): Promise<void>

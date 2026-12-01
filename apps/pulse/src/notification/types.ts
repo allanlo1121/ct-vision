@@ -52,19 +52,10 @@ export type PulseEvent =
         occurredAt: string
     }
     | {
-        type: "ring.error"
-        assignment: TbmAssignmentContext
-        errorId: number
-        tbmCode: string
-        ringNo: number | null
-        error: string
-        occurredAt: string
-    }
-    | {
         type: "processing.error"
         assignment?: TbmAssignmentContext
         errorId: number
         tbmCode: string
-        error: string
+        errorCode: string
         occurredAt: string
     }

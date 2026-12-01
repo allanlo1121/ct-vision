@@ -1,7 +1,12 @@
 import { z } from "zod"
 
-import { auditSchema, codeSchema, jsonObjectSchema, notificationAttemptStatusSchema, nonNegativeIntSchema, serialIdSchema, timestampSchema, uuidSchema, notificationChannelSchema, positiveIntSchema, } from "@workspace/shared"
-
+import {
+  jsonObjectSchema,
+  notificationAttemptStatusSchema,
+  serialIdSchema,
+  timestampSchema,
+  positiveIntSchema,
+} from "@workspace/shared"
 
 /**
  * 通知事件 Schema
@@ -17,26 +22,30 @@ export const notificationAttemptBaseSchema = z.object({
   provider_message_id: z.string().nullable(),
   response_code: z.string().nullable(),
   error_message: z.string().nullable(),
+  invalid_recipients: z.array(z.string()).nullable(),
+  response_payload: jsonObjectSchema.nullable(),
   started_at: timestampSchema,
-  finished_at: timestampSchema
-
+  finished_at: timestampSchema,
 })
 
 export const notificationAttemptSchema = notificationAttemptBaseSchema
-export const createNotificationAttemptSchema = notificationAttemptBaseSchema.omit({
-  id: true,
-  started_at: true,
-  finished_at: true
-})
+export const createNotificationAttemptSchema =
+  notificationAttemptBaseSchema.omit({
+    id: true,
+    started_at: true,
+    finished_at: true,
+  })
 
 /**
  * 更新菜单 Schema
  *
  * 支持部分字段更新
  */
-export const updateNotificationAttemptSchema = notificationAttemptBaseSchema.omit({
-  id: true,
-}).partial()
+export const updateNotificationAttemptSchema = notificationAttemptBaseSchema
+  .omit({
+    id: true,
+  })
+  .partial()
 
 /**
  * 导入菜单 Schema
@@ -81,4 +90,3 @@ export type ImportNotificationAttemptInput = z.input<
 export type NotificationAttemptFields = keyof z.infer<
   typeof notificationAttemptSchema
 >
-

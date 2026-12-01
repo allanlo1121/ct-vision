@@ -1,7 +1,8 @@
 import { pulseEventBus } from "./event-bus"
 import { handleAlarmDetected, handleAlarmSuspicious } from "./handlers/alarm"
 import { handlePhaseChanged } from "./handlers/phase"
-import { handleRingError, handleRingChanged } from "./handlers/ring"
+import { handleRingChanged } from "./handlers/ring"
+import { handleProcessingError } from "./handlers/processing-error"
 import type { PulseEvent } from "./types"
 // import { handlePhaseChanged } from "./handlers/phase"
 
@@ -52,9 +53,9 @@ export class NotificationEngine {
                 // console.log("[Notification] Phase Changed:", event)
                 break
 
-            case "ring.error":
-                await handleRingError(event)
-                // console.log("[Notification] Ring Error:", event)
+            case "processing.error":
+                await handleProcessingError(event)
+                // console.log("[Notification] Processing Error:", event)
                 break
 
         }

@@ -26,14 +26,14 @@ export const wecomApiResponseSchema = z.object({
 export type WecomApiResponse = z.infer<typeof wecomApiResponseSchema>
 
 
-export const notificationSendResultSchema = z.object({
-  code: z.number().int(),
-  message: z.string(),
-  messageId: z.string().nullable(),
-})
+// export const notificationSendResultSchema = z.object({
+//   code: z.number().int(),
+//   message: z.string(),
+//   messageId: z.string().nullable(),
+// })
 
-export type NotificationSendResult =
-  z.infer<typeof notificationSendResultSchema>
+// export type NotificationSendResult =
+//   z.infer<typeof notificationSendResultSchema>
 
 
 

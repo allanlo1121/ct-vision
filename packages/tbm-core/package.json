@@ -8,7 +8,9 @@
     "./tbm": "./src/index.ts",
     "./parameter": "./src/parameter/index.ts",
     "./assignment": "./src/assignment/index.ts",
-    "./event": "./src/event/index.ts"
+    "./event": "./src/event/index.ts",
+    "./processing-error": "./src/assignment/processing-error/index.ts",
+    "./ring-phase": "./src/assignment/ring-phase/index.ts"
   },
   "dependencies": {
     "@workspace/typescript-config": "workspace:*",

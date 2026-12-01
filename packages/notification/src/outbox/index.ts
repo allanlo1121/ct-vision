@@ -36,6 +36,10 @@ export {
 
 export type { NotificationAttemptRepository } from "./attempt.repository"
 
+export type { NotificationSendResult } from "./schemas"
+
+export { notificationSendResultSchema } from "./schemas"
+
 
 
 

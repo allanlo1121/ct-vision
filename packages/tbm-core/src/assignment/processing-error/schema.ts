@@ -5,12 +5,11 @@ import {
   timestampSchema,
   uuidSchema,
   serialIdSchema,
-  reviewStatusSchema
+  reviewStatusSchema,
 } from "@workspace/shared/schemas"
-
+import { tbmProcessingErrorCodeSchema } from "./codes"
 
 export const processingErrorBaseSchema = z.object({
-
   tbm_code: tbmCodeSchema.meta({
     title: "TBM编码",
     description: "所属TBM的唯一编码",
@@ -21,10 +20,7 @@ export const processingErrorBaseSchema = z.object({
     description: "所属任务的唯一ID",
   }),
 
-  error_code: z.string().meta({
-    title: "错误编码",
-    description: "处理错误的唯一编码",
-  }),
+  error_code: tbmProcessingErrorCodeSchema,
 
   error_message: z.string().meta({
     title: "错误信息",
@@ -38,7 +34,6 @@ export const processingErrorBaseSchema = z.object({
     title: "状态",
     description: "处理错误的状态",
   }),
-
 })
 
 export const processingErrorSchema = processingErrorBaseSchema.safeExtend({
@@ -51,9 +46,7 @@ export const processingErrorSchema = processingErrorBaseSchema.safeExtend({
 
 export const createProcessingErrorSchema = processingErrorBaseSchema
 
-
-export const updateProcessingErrorSchema = processingErrorBaseSchema
-  .partial()
+export const updateProcessingErrorSchema = processingErrorBaseSchema.partial()
 
 export type ProcessingError = z.infer<typeof processingErrorSchema>
 
@@ -68,4 +61,3 @@ export type UpdateProcessingErrorInput = z.input<
 >
 
 export type ProcessingErrorFields = keyof z.infer<typeof processingErrorSchema>
-

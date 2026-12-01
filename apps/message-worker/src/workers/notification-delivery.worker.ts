@@ -25,7 +25,7 @@ export async function processNotificationOutbox(): Promise<void> {
 
       // 3. 发送消息
       const result = await provider.send({
-        recipient: message.recipient,
+        recipients: message.recipients,
         title: message.title,
         content: message.content,
       })

@@ -44,6 +44,6 @@
     "./components/*": "./src/components/*.tsx",
     "./hooks/*": "./src/hooks/*.ts",
     "./brand/logo": "./src/brand/logo.tsx",
-    "./icon": "./src/lib/icon.tsx"
+    "./icon": "./src/lib/index.ts"
   }
 }

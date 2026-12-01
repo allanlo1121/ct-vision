@@ -28,7 +28,7 @@ catalogs:
       specifier: 19.2.8
       version: 19.2.8
     zod:
-      specifier: 4.6.5
+      specifier: ^4.6.5
       version: 4.6.5
 
 importers:
@@ -268,6 +268,46 @@ importers:
         version: 6.0.3
 
   apps/message-worker:
+    dependencies:
+      '@supabase/supabase-js':
+        specifier: ^2
+        version: 2.117.2
+      '@workspace/errors':
+        specifier: workspace:*
+        version: link:../../packages/errors
+      '@workspace/hrm':
+        specifier: workspace:*
+        version: link:../../packages/hrm
+      '@workspace/notification':
+        specifier: workspace:*
+        version: link:../../packages/notification
+      '@workspace/shared':
+        specifier: workspace:*
+        version: link:../../packages/shared
+      '@workspace/supabase':
+        specifier: workspace:*
+        version: link:../../packages/supabase
+      dotenv:
+        specifier: ^17
+        version: 17.4.2
+      zod:
+        specifier: ^4
+        version: 4.6.5
+    devDependencies:
+      '@types/node':
+        specifier: ^26.1.2
+        version: 26.6.5
+      tsup:
+        specifier: ^9.0.0
+        version: 9.0.0(jiti@2.7.0)(postcss@8.5.23)(tsx@4.23.15)(typescript@6.0.3)(yaml@2.9.1)
+      tsx:
+        specifier: ^4.23.8
+        version: 4.23.15
+      typescript:
+        specifier: ^6.0.3
+        version: 6.0.3
+
+  apps/notify:
     dependencies:
       '@supabase/supabase-js':
         specifier: ^2
@@ -644,6 +684,9 @@ importers:
       '@workspace/ui':
         specifier: workspace:*
         version: link:../ui
+      cn:
+        specifier: ^0.4.0
+        version: 0.4.0
       lucide-react:
         specifier: ^1.49.0
         version: 1.49.0(@types/react@19.2.15)(react@19.3.0)

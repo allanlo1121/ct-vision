@@ -1,7 +1,13 @@
 import { z } from "zod"
 
-import { auditSchema, codeSchema, jsonObjectSchema, notificationDeliveryStatusSchema, nonNegativeIntSchema, serialIdSchema, timestampSchema, uuidSchema, notificationChannelSchema, positiveIntSchema, } from "@workspace/shared"
-
+import {
+  notificationDeliveryStatusSchema,
+  serialIdSchema,
+  timestampSchema,
+  notificationChannelSchema,
+  positiveIntSchema,
+  jsonObjectSchema,
+} from "@workspace/shared"
 
 /**
  * 通知事件 Schema
@@ -12,47 +18,50 @@ import { auditSchema, codeSchema, jsonObjectSchema, notificationDeliveryStatusSc
 export const notificationOutboxBaseSchema = z.object({
   id: serialIdSchema,
   event_id: serialIdSchema,
-  rule_id: serialIdSchema.nullable(),
+  rule_id: serialIdSchema,
   channel: notificationChannelSchema,
-  recipient: z.string(),
-  title: z.string(),
-  content: z.string(),
-  dedup_key: z.string(),
+  message_type_code: z.string().trim().min(1),
+  recipients: z.array(z.string().trim().min(1)).min(1),
+  payload: jsonObjectSchema,
   status: notificationDeliveryStatusSchema,
   attempt_count: positiveIntSchema,
   next_retry_at: timestampSchema.nullable(),
   last_error: z.string().nullable(),
   processing_at: timestampSchema.nullable(),
   sent_at: timestampSchema.nullable(),
-  provider_message_id: z.string().nullable()
-
+  provider_message_id: z.string().nullable(),
 })
 
-export const notificationOutboxSchema = notificationOutboxBaseSchema.safeExtend({
-  created_at: timestampSchema,
-  updated_at: timestampSchema
-})
-export const createNotificationOutboxSchema = notificationOutboxBaseSchema.omit({
-  id: true,
-  next_retry_at: true,
-  last_error: true,
-  processing_at: true,
-  sent_at: true,
-  provider_message_id: true
-}).extend({
-  status:notificationDeliveryStatusSchema.default("pending"),
-  rule_id: z.number().nullable().optional(),
-  attempt_count: positiveIntSchema.default(0)
-})
+export const notificationOutboxSchema = notificationOutboxBaseSchema.safeExtend(
+  {
+    created_at: timestampSchema,
+    updated_at: timestampSchema,
+  }
+)
+export const createNotificationOutboxSchema = notificationOutboxBaseSchema
+  .omit({
+    id: true,
+    next_retry_at: true,
+    last_error: true,
+    processing_at: true,
+    sent_at: true,
+    provider_message_id: true,
+  })
+  .extend({
+    status: notificationDeliveryStatusSchema.default("pending"),
+    attempt_count: positiveIntSchema.default(0),
+  })
 
 /**
  * 更新菜单 Schema
  *
  * 支持部分字段更新
  */
-export const updateNotificationOutboxSchema = notificationOutboxBaseSchema.omit({
-  id: true,
-}).partial()
+export const updateNotificationOutboxSchema = notificationOutboxBaseSchema
+  .omit({
+    id: true,
+  })
+  .partial()
 
 /**
  * 导入菜单 Schema
@@ -98,3 +107,25 @@ export type NotificationOutboxFields = keyof z.infer<
   typeof notificationOutboxSchema
 >
 
+
+
+export const notificationSendResultSchema = z.object({
+  // 服务商响应码
+  code: z.union([z.number(), z.string()]),
+
+  // 服务商响应信息
+  message: z.string(),
+
+  // 消息ID或批次ID
+  messageId: z.string().nullable(),
+
+  // 平台报告的无效接收人
+  invalidRecipients: z.array(z.string()).optional(),
+
+  // 服务商原始响应
+  responsePayload: jsonObjectSchema,
+})
+
+export type NotificationSendResult = z.infer<
+  typeof notificationSendResultSchema
+>

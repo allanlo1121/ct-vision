@@ -1,6 +1,6 @@
 import { z } from "zod"
 
-import { auditSchema, serialIdSchema, isDisabledSchema, nameSchema, descriptionSchema, notificationChannelSchema, sortOrderSchema } from "@workspace/shared"
+import { auditSchema, serialIdSchema, isDisabledSchema, nameSchema, descriptionSchema,  sortOrderSchema, jsonObjectSchema } from "@workspace/shared"
 
 
 
@@ -15,9 +15,7 @@ export const notificationTemplateBaseSchema = z.object({
   id: serialIdSchema,
   name: nameSchema,
   description: descriptionSchema,
-  channel: notificationChannelSchema,
-  title_template: z.string().min(1),
-  body_template: z.string().min(1),
+  payload_template: jsonObjectSchema,
   sort_order: sortOrderSchema,
   is_disabled: isDisabledSchema
 

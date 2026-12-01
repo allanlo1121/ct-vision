@@ -5,14 +5,12 @@ import type {
     UpdateNotificationTemplateInput
 
 } from "./template.schemas"
-import { NotificationChannel } from "@workspace/shared"
+
 
 export interface NotificationTemplateRepository {
     find(id: number): Promise<NotificationTemplate | null>
 
-    findByChannel(
-        channel: NotificationChannel
-    ): Promise<NotificationTemplate[]>
+    findByIds(ids: number[]): Promise<NotificationTemplate[]>
 
     findAll(): Promise<NotificationTemplate[]>
 

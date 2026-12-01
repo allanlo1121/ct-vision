@@ -1,8 +1,16 @@
 import { z } from "zod"
 
-import { auditSchema, codeSchema, notificationEventLevelSchema, serialIdSchema, isDisabledSchema, nameSchema, descriptionSchema, notificationChannelSchema, sortOrderSchema } from "@workspace/shared"
-
-
+import {
+  auditSchema,
+  codeSchema,
+  notificationEventLevelSchema,
+  serialIdSchema,
+  isDisabledSchema,
+  nameSchema,
+  descriptionSchema,
+  notificationChannelSchema,
+  sortOrderSchema,
+} from "@workspace/shared"
 
 /**
  * 通知事件规则 Schema
@@ -15,19 +23,22 @@ export const notificationRuleBaseSchema = z.object({
   id: serialIdSchema,
   name: nameSchema,
   description: descriptionSchema,
-  source_type_code: codeSchema,
-  event_type_code: codeSchema,
+  domain_code: codeSchema,
+  event_category_code: codeSchema.nullable(),
+  event_type_code: codeSchema.nullable(),
   min_level: notificationEventLevelSchema,
   channel: notificationChannelSchema,
+  message_type_code: codeSchema,
   template_id: serialIdSchema,
   sort_order: sortOrderSchema,
-  is_disabled: isDisabledSchema
-
+  is_disabled: isDisabledSchema,
 })
 
 export type NotificationRuleBase = z.infer<typeof notificationRuleBaseSchema>
 
-export const notificationRuleSchema = notificationRuleBaseSchema.safeExtend(auditSchema.shape)
+export const notificationRuleSchema = notificationRuleBaseSchema.safeExtend(
+  auditSchema.shape
+)
 
 // 数据库完整实体
 export type NotificationRule = z.infer<typeof notificationRuleSchema>
@@ -37,7 +48,6 @@ export type NotificationRule = z.infer<typeof notificationRuleSchema>
 export const createNotificationRuleSchema = notificationRuleBaseSchema.omit({
   id: true,
 })
-
 
 export type CreateNotificationRuleInput = z.input<
   typeof createNotificationRuleSchema
@@ -65,16 +75,16 @@ export type NotificationRuleFields = keyof z.infer<
   typeof notificationRuleSchema
 >
 
+export const findNotificationRulesSchema = notificationRuleBaseSchema
+  .pick({
+    domain_code: true,
+    event_category_code: true,
+    event_type_code: true,
+  })
+  .safeExtend({
+    level: notificationEventLevelSchema,
+  })
 
-
-
-export const findNotificationRulesSchema = notificationRuleBaseSchema.pick(
-  {
-    source_type_code: true,
-    event_type_code: true
-  }
-).safeExtend({
-  level: notificationEventLevelSchema
-})
-
-export type FindNotificationRulesInput = z.input<typeof findNotificationRulesSchema>
+export type FindNotificationRulesInput = z.input<
+  typeof findNotificationRulesSchema
+>

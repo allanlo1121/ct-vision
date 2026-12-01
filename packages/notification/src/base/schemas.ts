@@ -1,7 +1,15 @@
 import { z } from "zod"
 
-import { auditSchema, codeSchema, jsonObjectSchema, notificationEventLevelSchema, nonNegativeIntSchema, serialIdSchema, timestampSchema, uuidSchema } from "@workspace/shared"
-
+import {
+  auditSchema,
+  codeSchema,
+  jsonObjectSchema,
+  notificationEventLevelSchema,
+  nonNegativeIntSchema,
+  serialIdSchema,
+  timestampSchema,
+  uuidSchema,
+} from "@workspace/shared"
 
 /**
  * 通知事件 Schema
@@ -11,9 +19,12 @@ import { auditSchema, codeSchema, jsonObjectSchema, notificationEventLevelSchema
  */
 export const notificationEventBaseSchema = z.object({
   id: serialIdSchema,
-  source_type_code: codeSchema,
-  source_id: z.string().min(1),
+  domain_code: codeSchema,
+  event_category_code: codeSchema,  
   event_type_code: codeSchema,
+  source_code: codeSchema,
+  source_entity_type: codeSchema.nullable(),
+  source_id: z.string().nullable(),
   dedup_key: z.string().min(1),
   level: notificationEventLevelSchema,
   organization_id: uuidSchema.nullable(),
@@ -22,10 +33,12 @@ export const notificationEventBaseSchema = z.object({
   occurred_at: timestampSchema,
   processed_at: timestampSchema.nullable(),
   processing_error: z.string().nullable(),
-  retry_count: nonNegativeIntSchema
+  retry_count: nonNegativeIntSchema,
 })
 
-export const notificationEventSchema = notificationEventBaseSchema.safeExtend(auditSchema.shape)
+export const notificationEventSchema = notificationEventBaseSchema.safeExtend(
+  auditSchema.shape
+)
 export const createNotificationEventSchema = notificationEventBaseSchema.omit({
   id: true,
 })
@@ -35,9 +48,11 @@ export const createNotificationEventSchema = notificationEventBaseSchema.omit({
  *
  * 支持部分字段更新
  */
-export const updateNotificationEventSchema = notificationEventBaseSchema.omit({
-  id: true,
-}).partial()
+export const updateNotificationEventSchema = notificationEventBaseSchema
+  .omit({
+    id: true,
+  })
+  .partial()
 
 /**
  * 导入菜单 Schema
@@ -83,12 +98,27 @@ export type NotificationEventFields = keyof z.infer<
   typeof notificationEventSchema
 >
 
-
-
-
 export type NotificationTaskInput = {
   channel: "wecom" | "sms"
   recipient: string
   title: string
   content: string
 }
+
+export const notificationChannelMessageSchema = z.discriminatedUnion(
+  "channel",
+  [
+    z.object({
+      channel: z.literal("sms"),
+      message_type_code: codeSchema,
+    }),
+    z.object({
+      channel: z.literal("wecom"),
+      message_type_code: codeSchema,
+    }),
+  ]
+)
+
+export type NotificationChannelMessage = z.infer<
+  typeof notificationChannelMessageSchema
+>

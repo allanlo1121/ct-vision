@@ -22,7 +22,7 @@ export const ringPhaseRecordRepository: Pick<
         p_ring_no: input.ring_no,
         p_phase_type: input.tbm_phase_type,
         p_started_at: input.started_at,
-        p_chainage: input.start_chainage,
+        p_chainage: input.start_chainage?? undefined,
       })
     assertNoError(error)
 

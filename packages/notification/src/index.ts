@@ -22,11 +22,11 @@ export type { NotificationEventRepository } from "./base"
 
 
 export type {
-    NotificationSource,
-    CreateNotificationSourceInput,
-    CreateNotificationSourceOutput,
-    UpdateNotificationSourceInput,
-    UpdateNotificationSourceOutput,
+    NotificationDomain,
+    CreateNotificationDomainInput,
+    CreateNotificationDomainOutput,
+    UpdateNotificationDomainInput,
+    UpdateNotificationDomainOutput,
     NotificationEventType,
     CreateNotificationEventTypeInput,
     CreateNotificationEventTypeOutput,
@@ -35,9 +35,9 @@ export type {
 } from "./base"
 
 export {
-    notificationSourceSchema,
-    createNotificationSourceSchema,
-    updateNotificationSourceSchema,
+    notificationDomainSchema,
+    createNotificationDomainSchema,
+    updateNotificationDomainSchema,
     notificationEventTypeSchema,
     createNotificationEventTypeSchema,
     updateNotificationEventTypeSchema
@@ -45,4 +45,4 @@ export {
 } from "./base"
 
 
-export type { NotificationSourceRepository, NotificationEventTypeRepository } from "./base"
+export type { NotificationDomainRepository, NotificationEventTypeRepository } from "./base"

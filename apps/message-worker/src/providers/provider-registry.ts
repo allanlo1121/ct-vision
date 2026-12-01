@@ -1,34 +1,16 @@
+import type { NotificationProvider } from "./types"
+import { wecomNotificationProvider } from "./wecom"
+import { smsNotificationProvider } from "./sms"
 
-import type {NotificationProvider }  from "./types"
-import { wecomNotificationProvider } from "./wecom.provider"
-import {  smsNotificationProvider } from "./sms.provider"
-
-export const notificationProviderRegistry = {
-  get(channelCode: string): NotificationProvider {
-    switch (channelCode) {
-      case "wecom":
-        return wecomNotificationProvider
-
-      case "sms":
-        return smsNotificationProvider
-
-      default:
-        throw new Error(
-          `Unsupported notification channel: ${channelCode}`
-        )
-    }
-  },
+const providers: NotificationProviderMap = {
+  sms: smsNotificationProvider,
+  wecom: wecomNotificationProvider,
 }
 
-
-
-export class NotificationProviderError extends Error {
-  constructor(
-    public readonly channel: string,
-    public readonly code: number,
-    message: string,
-  ) {
-    super(message)
-    this.name = "NotificationProviderError"
-  }
+export const notificationProviderRegistry = {
+  get<K extends NotificationChannelCode>(
+    channelCode: K
+  ): NotificationProviderMap[K] {
+    return providers[channelCode]
+  },
 }

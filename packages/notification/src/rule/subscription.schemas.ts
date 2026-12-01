@@ -1,6 +1,6 @@
 import { z } from "zod"
 
-import { auditSchema, codeSchema, notificationEventLevelSchema, serialIdSchema, timestampSchema, uuidSchema, isDisabledSchema, scopeTypeSchema, } from "@workspace/shared"
+import { auditSchema,  notificationEventLevelSchema, serialIdSchema,  uuidSchema, isDisabledSchema,  } from "@workspace/shared"
 
 
 /**
@@ -12,9 +12,7 @@ import { auditSchema, codeSchema, notificationEventLevelSchema, serialIdSchema, 
 export const notificationSubscriptionBaseSchema = z.object({
   id: serialIdSchema,
   employee_id: uuidSchema,
-  source_type_code: codeSchema,
-  event_type_code: codeSchema,
-  min_level: notificationEventLevelSchema,
+  rule_id:serialIdSchema,
   project_id: uuidSchema.nullable(),
   is_disabled: isDisabledSchema
 
@@ -47,12 +45,10 @@ export type UpdateNotificationSubscriptionOutput = z.output<typeof updateNotific
 
 export const findNotificationRecipientsSchema = notificationSubscriptionBaseSchema.pick(
   {
-    source_type_code: true,
-    event_type_code: true,
     project_id: true
   }
 ).safeExtend({
-  level: notificationEventLevelSchema
+  rule_ids: z.array(serialIdSchema)
 })
 
 export type FindNotificationRecipientsInput = z.input<typeof findNotificationRecipientsSchema>
