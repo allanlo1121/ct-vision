@@ -13,12 +13,15 @@ export const PERMISSION_MODULES = [
   "proj",
   "equip",
   "tbm",
+  "mqtt",
+  "notification"
 ] as const satisfies readonly PermissionModule[]
 
 export const PERMISSION_ACTIONS = [
   "read",
   "write",
   "delete",
+  "read_all"
 ] as const satisfies readonly PermissionAction[]
 
 export const PERMISSION_MODULE_LABELS: Record<PermissionModule, string> = {
@@ -28,7 +31,8 @@ export const PERMISSION_MODULE_LABELS: Record<PermissionModule, string> = {
   proj: "工程项目",
   equip: "设备管理",
   tbm: "盾构管理",
-  mqtt: "MQTT"
+  mqtt: "MQTT",
+  notification: "通知"
 }
 
 export const PERMISSION_ACTION_LABELS: Record<PermissionAction, string> = {

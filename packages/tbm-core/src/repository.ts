@@ -3,6 +3,7 @@ import type {
   CreateTbmInput,
   UpdateTbmInput,
   ImportTbmInput,
+  TbmWithAudit,
 } from "./schema"
 
 export interface TbmRepository {
@@ -12,7 +13,7 @@ export interface TbmRepository {
 
   //   findOptions(appCode: string): Promise<ProjectOption[]>
 
-  findAll(): Promise<Tbm[]>
+  findAll(): Promise<TbmWithAudit[]>
 
   findByDeviceId(deviceId: string): Promise<Tbm | null>
 

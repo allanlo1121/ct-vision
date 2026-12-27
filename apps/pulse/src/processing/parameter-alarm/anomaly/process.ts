@@ -1,5 +1,5 @@
 
-import type { AnomalyRuleItem } from "@workspace/tbm-core/parameter"
+import type { AnomalyRule } from "@workspace/tbm-core/parameter"
 import type { TbmCode } from "@workspace/tbm-core/"
 import type { ParameterAnomalyResult } from "./types"
 import { realdataRepository } from "../../../realtime/realdata/repository"
@@ -12,7 +12,7 @@ export async function processParameterAnomalies(
   tbmCode: TbmCode,
   parameterCode: string,
   value: number,
-  anomalyRules: AnomalyRuleItem[],
+  anomalyRules: AnomalyRule[],
   sampledAt: string
 ): Promise<ParameterAnomalyResult[]> {
   const results: ParameterAnomalyResult[] = []
@@ -53,7 +53,7 @@ export async function processParameterAnomalies(
           results.push({
             status: result.status,
             parameterCode: parameterCode,
-            ruleId: rule.id,
+            anomaly_rule_id: rule.id,
             currentValue: value,
             referenceValue: result.reference_value,
             deviation: result.deviation,

@@ -3,6 +3,11 @@ import { assertNoError } from "@workspace/supabase/errors"
 import { CreateNotificationEventInput } from "@workspace/notification"
 import { TbmCode } from "@workspace/tbm-core"
 import { ringPhaseItemSchema } from "@workspace/tbm-core/ring-phase"
+import {
+  ringExcavationStatsResultSchema,
+  type RingExcavationStatsParams,
+  type RingExcavationStatsResult,
+} from "@workspace/tbm-core/assignment"
 
 export const notificationEventRepository = {
   async createIfNotExists(
@@ -66,5 +71,16 @@ export const ringRepository = {
     }
 
     return ringPhaseItemSchema.array().parse(data ?? [])
+  },
+  async getExcavationStats(
+    params: RingExcavationStatsParams
+  ): Promise<RingExcavationStatsResult[]> {
+    const { data, error } = await supabase
+      .schema("tbm")
+      .rpc("get_ring_excavation_stats", params)
+
+    assertNoError(error)
+
+    return ringExcavationStatsResultSchema.array().parse(data ?? [])
   },
 }

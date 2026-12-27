@@ -23,6 +23,10 @@ export async function reportProcessingError({
   // 1. 保存错误记录
   const processingError = await processingErrorRepository.create(input)
 
+  if (!processingError) {
+    return
+  }
+
   // 2. 发布事件
   pulseEventBus.publish({
     type: "processing.error",

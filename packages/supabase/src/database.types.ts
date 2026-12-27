@@ -240,7 +240,7 @@ isOneToOne: false
                            }
           }
           Enums: {
-            "permission_action": "read"|"read_all"|"write"|"delete","permission_module": "iam"|"master_data"|"hrm"|"proj"|"equip"|"tbm"|"mqtt"
+            "permission_action": "read"|"read_all"|"write"|"delete","permission_module": "iam"|"master_data"|"hrm"|"proj"|"equip"|"tbm"|"mqtt"|"notification"
           }
           CompositeTypes: {
             [_ in never]: never
@@ -477,14 +477,14 @@ isOneToOne: false
                   ]
                 },"events": {
                   Row: {
-                    "created_at": string,"created_by": string | null,"dedup_key": string,"domain_code": string,"event_category_code": string,"event_type_code": string,"id": number,"level": string,"occurred_at": string,"organization_id": string | null,"payload": NonNullable<Json>,"processed_at": string | null,"processing_error": string | null,"project_id": string | null,"retry_count": number,"source_code": string,"source_entity_type": string | null,"source_id": string | null,"updated_at": string | null,"updated_by": string | null
+                    "created_at": string,"created_by": string | null,"dedup_key": string,"domain_code": string,"event_category_code": string,"event_type_code": string,"id": number,"level": string,"occurred_at": string,"payload": NonNullable<Json>,"processed_at": string | null,"processing_error": string | null,"project_id": string | null,"retry_count": number,"source_code": string,"source_entity_type": string | null,"source_id": string | null,"updated_at": string | null,"updated_by": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "created_at"?: string,"created_by"?: string | null,"dedup_key": string,"domain_code": string,"event_category_code": string,"event_type_code": string,"id"?: never,"level"?: string,"occurred_at": string,"organization_id"?: string | null,"payload": NonNullable<Json>,"processed_at"?: string | null,"processing_error"?: string | null,"project_id"?: string | null,"retry_count"?: number,"source_code": string,"source_entity_type"?: string | null,"source_id"?: string | null,"updated_at"?: string | null,"updated_by"?: string | null
+                    "created_at"?: string,"created_by"?: string | null,"dedup_key": string,"domain_code": string,"event_category_code": string,"event_type_code": string,"id"?: never,"level"?: string,"occurred_at": string,"payload": NonNullable<Json>,"processed_at"?: string | null,"processing_error"?: string | null,"project_id"?: string | null,"retry_count"?: number,"source_code": string,"source_entity_type"?: string | null,"source_id"?: string | null,"updated_at"?: string | null,"updated_by"?: string | null
                   }
                   Update: {
-                    "created_at"?: string,"created_by"?: string | null,"dedup_key"?: string,"domain_code"?: string,"event_category_code"?: string,"event_type_code"?: string,"id"?: never,"level"?: string,"occurred_at"?: string,"organization_id"?: string | null,"payload"?: NonNullable<Json>,"processed_at"?: string | null,"processing_error"?: string | null,"project_id"?: string | null,"retry_count"?: number,"source_code"?: string,"source_entity_type"?: string | null,"source_id"?: string | null,"updated_at"?: string | null,"updated_by"?: string | null
+                    "created_at"?: string,"created_by"?: string | null,"dedup_key"?: string,"domain_code"?: string,"event_category_code"?: string,"event_type_code"?: string,"id"?: never,"level"?: string,"occurred_at"?: string,"payload"?: NonNullable<Json>,"processed_at"?: string | null,"processing_error"?: string | null,"project_id"?: string | null,"retry_count"?: number,"source_code"?: string,"source_entity_type"?: string | null,"source_id"?: string | null,"updated_at"?: string | null,"updated_by"?: string | null
                   }
                   Relationships: [
                     {
@@ -1000,14 +1000,14 @@ isOneToOne: false
                   ]
                 },"parameter_alarms": {
                   Row: {
-                    "alarm_value": number,"assignment_id": string,"chainage": number | null,"created_at": string,"created_by": string | null,"id": number,"is_false_alarm": boolean | null,"occurred_at": string,"parameter_code": string,"ring_no": number | null,"rule_snapshot": NonNullable<Json>,"severity": number,"tbm_code": string
+                    "alarm_value": number,"anomaly_level": number | null,"assignment_id": string,"chainage": number | null,"created_at": string,"created_by": string | null,"id": number,"is_false_alarm": boolean | null,"occurred_at": string,"parameter_code": string,"ring_no": number | null,"rule_snapshot": NonNullable<Json>,"severity": number,"tbm_code": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "alarm_value": number,"assignment_id": string,"chainage"?: number | null,"created_at"?: string,"created_by"?: string | null,"id"?: never,"is_false_alarm"?: boolean | null,"occurred_at": string,"parameter_code": string,"ring_no"?: number | null,"rule_snapshot": NonNullable<Json>,"severity"?: number,"tbm_code": string
+                    "alarm_value": number,"anomaly_level"?: number | null,"assignment_id": string,"chainage"?: number | null,"created_at"?: string,"created_by"?: string | null,"id"?: never,"is_false_alarm"?: boolean | null,"occurred_at": string,"parameter_code": string,"ring_no"?: number | null,"rule_snapshot": NonNullable<Json>,"severity"?: number,"tbm_code": string
                   }
                   Update: {
-                    "alarm_value"?: number,"assignment_id"?: string,"chainage"?: number | null,"created_at"?: string,"created_by"?: string | null,"id"?: never,"is_false_alarm"?: boolean | null,"occurred_at"?: string,"parameter_code"?: string,"ring_no"?: number | null,"rule_snapshot"?: NonNullable<Json>,"severity"?: number,"tbm_code"?: string
+                    "alarm_value"?: number,"anomaly_level"?: number | null,"assignment_id"?: string,"chainage"?: number | null,"created_at"?: string,"created_by"?: string | null,"id"?: never,"is_false_alarm"?: boolean | null,"occurred_at"?: string,"parameter_code"?: string,"ring_no"?: number | null,"rule_snapshot"?: NonNullable<Json>,"severity"?: number,"tbm_code"?: string
                   }
                   Relationships: [
                     {
@@ -1044,14 +1044,14 @@ isOneToOne: false
                   ]
                 },"parameter_anomaly_detections": {
                   Row: {
-                    "anomaly_rule_id": number,"created_at": string,"current_value": number,"deviation": number | null,"id": number,"is_suspicious": boolean,"parameter_code": string,"reference_value": number | null,"review_remark": string | null,"review_status": string,"reviewed_at": string | null,"reviewed_by": string | null,"ring_no": number | null,"rule_snapshot": NonNullable<Json>,"sample_count": number,"sampled_at": string,"tbm_code": string
+                    "anomaly_rule_id": number,"created_at": string,"current_value": number,"data_quality": number | null,"detection_result": NonNullable<Json>,"id": number,"parameter_code": string,"reference_value": number | null,"ring_no": number | null,"sampled_at": string,"tbm_code": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "anomaly_rule_id": number,"created_at"?: string,"current_value": number,"deviation"?: number | null,"id"?: never,"is_suspicious": boolean,"parameter_code": string,"reference_value"?: number | null,"review_remark"?: string | null,"review_status"?: string,"reviewed_at"?: string | null,"reviewed_by"?: string | null,"ring_no"?: number | null,"rule_snapshot": NonNullable<Json>,"sample_count": number,"sampled_at": string,"tbm_code": string
+                    "anomaly_rule_id": number,"created_at"?: string,"current_value": number,"data_quality"?: number | null,"detection_result"?: NonNullable<Json>,"id"?: never,"parameter_code": string,"reference_value"?: number | null,"ring_no"?: number | null,"sampled_at": string,"tbm_code": string
                   }
                   Update: {
-                    "anomaly_rule_id"?: number,"created_at"?: string,"current_value"?: number,"deviation"?: number | null,"id"?: never,"is_suspicious"?: boolean,"parameter_code"?: string,"reference_value"?: number | null,"review_remark"?: string | null,"review_status"?: string,"reviewed_at"?: string | null,"reviewed_by"?: string | null,"ring_no"?: number | null,"rule_snapshot"?: NonNullable<Json>,"sample_count"?: number,"sampled_at"?: string,"tbm_code"?: string
+                    "anomaly_rule_id"?: number,"created_at"?: string,"current_value"?: number,"data_quality"?: number | null,"detection_result"?: NonNullable<Json>,"id"?: never,"parameter_code"?: string,"reference_value"?: number | null,"ring_no"?: number | null,"sampled_at"?: string,"tbm_code"?: string
                   }
                   Relationships: [
                     {
@@ -1087,12 +1087,6 @@ isOneToOne: false
                   }
                   Relationships: [
                     {
-      foreignKeyName: "parameter_anomaly_rule_bindings_anomaly_rule_id_fkey"
-      columns: ["anomaly_rule_id"]
-isOneToOne: false
-      referencedRelation: "parameter_anomaly_rules"
-      referencedColumns: ["id"]
-    },{
       foreignKeyName: "parameter_anomaly_rule_bindings_parameter_code_fkey"
       columns: ["parameter_code"]
 isOneToOne: false
@@ -1102,28 +1096,28 @@ isOneToOne: false
                   ]
                 },"parameter_anomaly_rules": {
                   Row: {
-                    "config": NonNullable<Json>,"created_at": string,"created_by": string | null,"id": number,"is_enabled": boolean,"min_samples": number,"name": string,"remark": string | null,"rule_type": string,"updated_at": string | null,"updated_by": string | null,"window_ms": number
+                    "config": NonNullable<Json>,"created_at": string,"created_by": string | null,"id": number,"is_enabled": boolean,"name": string,"remark": string | null,"rule_type": string,"updated_at": string | null,"updated_by": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "config"?: NonNullable<Json>,"created_at"?: string,"created_by"?: string | null,"id"?: never,"is_enabled"?: boolean,"min_samples"?: number,"name": string,"remark"?: string | null,"rule_type": string,"updated_at"?: string | null,"updated_by"?: string | null,"window_ms"?: number
+                    "config"?: NonNullable<Json>,"created_at"?: string,"created_by"?: string | null,"id"?: never,"is_enabled"?: boolean,"name": string,"remark"?: string | null,"rule_type": string,"updated_at"?: string | null,"updated_by"?: string | null
                   }
                   Update: {
-                    "config"?: NonNullable<Json>,"created_at"?: string,"created_by"?: string | null,"id"?: never,"is_enabled"?: boolean,"min_samples"?: number,"name"?: string,"remark"?: string | null,"rule_type"?: string,"updated_at"?: string | null,"updated_by"?: string | null,"window_ms"?: number
+                    "config"?: NonNullable<Json>,"created_at"?: string,"created_by"?: string | null,"id"?: never,"is_enabled"?: boolean,"name"?: string,"remark"?: string | null,"rule_type"?: string,"updated_at"?: string | null,"updated_by"?: string | null
                   }
                   Relationships: [
                     
                   ]
                 },"parameter_control_default_rules": {
                   Row: {
-                    "aggregation": string,"created_at": string,"description": string | null,"exclude_zero": boolean | null,"id": number,"is_enabled": boolean,"max_value": number | null,"min_value": number | null,"parameter_code": string,"severity": number,"target_value": number | null,"updated_at": string
+                    "aggregation": string,"created_at": string,"created_by": string | null,"description": string | null,"exclude_zero": boolean | null,"id": number,"is_enabled": boolean,"max_value": number | null,"min_value": number | null,"parameter_code": string,"severity": number,"target_value": number | null,"updated_at": string,"updated_by": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "aggregation"?: string,"created_at"?: string,"description"?: string | null,"exclude_zero"?: boolean | null,"id"?: never,"is_enabled"?: boolean,"max_value"?: number | null,"min_value"?: number | null,"parameter_code": string,"severity"?: number,"target_value"?: number | null,"updated_at"?: string
+                    "aggregation"?: string,"created_at"?: string,"created_by"?: string | null,"description"?: string | null,"exclude_zero"?: boolean | null,"id"?: never,"is_enabled"?: boolean,"max_value"?: number | null,"min_value"?: number | null,"parameter_code": string,"severity"?: number,"target_value"?: number | null,"updated_at"?: string,"updated_by"?: string | null
                   }
                   Update: {
-                    "aggregation"?: string,"created_at"?: string,"description"?: string | null,"exclude_zero"?: boolean | null,"id"?: never,"is_enabled"?: boolean,"max_value"?: number | null,"min_value"?: number | null,"parameter_code"?: string,"severity"?: number,"target_value"?: number | null,"updated_at"?: string
+                    "aggregation"?: string,"created_at"?: string,"created_by"?: string | null,"description"?: string | null,"exclude_zero"?: boolean | null,"id"?: never,"is_enabled"?: boolean,"max_value"?: number | null,"min_value"?: number | null,"parameter_code"?: string,"severity"?: number,"target_value"?: number | null,"updated_at"?: string,"updated_by"?: string | null
                   }
                   Relationships: [
                     {
@@ -1204,10 +1198,10 @@ isOneToOne: false
                   }
                   ComputedFields: never
                   Insert: {
-                    "created_at"?: string,"created_by"?: string | null,"id"?: never,"is_disabled"?: boolean,"parameter_code": string,"reference_value"?: number | null,"remark"?: string | null,"severity"?: number,"threshold_type": string,"threshold_value": number,"updated_at"?: string | null,"updated_by"?: string | null
+                    "created_at"?: string,"created_by"?: string | null,"id"?: number,"is_disabled"?: boolean,"parameter_code": string,"reference_value"?: number | null,"remark"?: string | null,"severity"?: number,"threshold_type": string,"threshold_value": number,"updated_at"?: string | null,"updated_by"?: string | null
                   }
                   Update: {
-                    "created_at"?: string,"created_by"?: string | null,"id"?: never,"is_disabled"?: boolean,"parameter_code"?: string,"reference_value"?: number | null,"remark"?: string | null,"severity"?: number,"threshold_type"?: string,"threshold_value"?: number,"updated_at"?: string | null,"updated_by"?: string | null
+                    "created_at"?: string,"created_by"?: string | null,"id"?: number,"is_disabled"?: boolean,"parameter_code"?: string,"reference_value"?: number | null,"remark"?: string | null,"severity"?: number,"threshold_type"?: string,"threshold_value"?: number,"updated_at"?: string | null,"updated_by"?: string | null
                   }
                   Relationships: [
                     {
@@ -1371,7 +1365,15 @@ isOneToOne: false
                 }
           }
           Views: {
-            "v_assignment_context": {
+            "v_active_parameter_threshold_rules": {
+                  Row: {
+                    "assignment_id": string | null,"end_ring": number | null,"parameter_code": string | null,"reference_value": number | null,"severity": number | null,"source": string | null,"start_ring": number | null,"tbm_code": string | null,"threshold_type": string | null,"threshold_value": number | null
+                  }
+                  ComputedFields: never
+                  Relationships: [
+                    
+                  ]
+                },"v_assignment_context": {
                   Row: {
                     "advance_direction": string,"end_date": string | null,"engineering_unit": Json | null,"id": string,"organization": Json | null,"project": Json | null,"start_date": string,"tbm": Json | null,"tbm_code": string,"tunnel": Json | null,"tunnel_id": string
                   }
@@ -1404,6 +1406,36 @@ isOneToOne: false
           Functions: {
             "apply_ring_phase":
 { Args: { "p_assignment_id": string,"p_chainage"?: number,"p_phase_type": string,"p_ring_no": number,"p_started_at": string,"p_tbm_code": string }; Returns: Json
+                           },
+"get_parameter_baseline":
+{ Args: { "p_assignment_id": string,"p_end_at": string,"p_parameter_codes": (string)[],"p_window_seconds"?: number }; Returns: {
+              "avg": number,"last_value": number,"mad": number,"max": number,"median": number,"min": number,"parameter_code": string,"sample_count": number
+            }[]
+                           },
+"get_ring_excavation_stats":
+{ Args: { "p_assignment_id": string,"p_max_hold_seconds"?: number,"p_min_excavation_speed"?: number,"p_ring_nos": (number)[],"p_speed_parameter_code"?: string }; Returns: {
+              "effective_excavation_seconds": number,"excavation_seconds": number,"ring_no": number,"segment_erection_seconds": number,"total_seconds": number,"unknown_seconds": number,"waiting_seconds": number
+            }[]
+                           },
+"get_ring_parameter_stats":
+{ Args: { "p_assignment_id": string,"p_excavation_only"?: boolean,"p_parameter_codes": (string)[],"p_ring_nos": (number)[] }; Returns: {
+              "avg": number,"max": number,"min": number,"non_zero_avg": number,"parameter_code": string,"ring_no": number,"sample_count": number,"total_count": number
+            }[]
+                           },
+"get_time_excavation_stats":
+{ Args: { "p_assignment_id": string,"p_end_time": string,"p_max_hold_seconds"?: number,"p_min_excavation_speed"?: number,"p_speed_parameter_code"?: string,"p_start_time": string }; Returns: {
+              "effective_excavation_seconds": number,"excavation_seconds": number,"segment_erection_seconds": number,"total_seconds": number,"unknown_seconds": number,"waiting_seconds": number
+            }[]
+                           },
+"get_time_parameter_stats":
+{ Args: { "p_assignment_id": string,"p_end_time": string,"p_excavation_only"?: boolean,"p_parameter_codes": (string)[],"p_start_time": string }; Returns: {
+              "avg": number,"max": number,"min": number,"non_zero_avg": number,"parameter_code": string,"sample_count": number,"total_count": number
+            }[]
+                           },
+"query_excavation_stats":
+{ Args: { "p_assignment_id": string,"p_end_time": string,"p_max_hold_seconds"?: number,"p_min_excavation_speed"?: number,"p_ring_nos": (number)[],"p_speed_parameter_code"?: string,"p_start_time": string }; Returns: {
+              "effective_excavation_seconds": number,"excavation_seconds": number,"ring_no": number,"segment_erection_seconds": number,"total_seconds": number,"unknown_seconds": number,"waiting_seconds": number
+            }[]
                            },
 "sync_realdata_table":
 { Args: { "p_tbm_code": string }; Returns: string
@@ -1538,7 +1570,7 @@ export const Constants = {
           }
         },"iam": {
           Enums: {
-            "permission_action": ["read", "read_all", "write", "delete"],"permission_module": ["iam", "master_data", "hrm", "proj", "equip", "tbm", "mqtt"]
+            "permission_action": ["read", "read_all", "write", "delete"],"permission_module": ["iam", "master_data", "hrm", "proj", "equip", "tbm", "mqtt", "notification"]
           }
         },"master_data": {
           Enums: {

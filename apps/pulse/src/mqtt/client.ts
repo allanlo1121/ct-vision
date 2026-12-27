@@ -66,7 +66,7 @@ async function dispatchMqttMessage(
   topic: string,
   payload: Buffer
 ): Promise<void> {
-  // console.log("Dispatching MQTT message", { topic })
+  console.log("Dispatching MQTT message", { topic })
   const parts = topic.split("/")
 
   if (parts.length !== 4 || parts[0] !== "chengtong" || parts[2] !== "up") {

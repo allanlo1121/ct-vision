@@ -1,12 +1,12 @@
 import { realdataSupabase } from "../../db/supabase"
 import { assertNoError } from "@workspace/supabase/errors"
 
-export type RealdataTableName = `shield_${string}`
+export type RealdataTableName = `tbm_${string}`
 
-function getShieldTableName(tbmCode: string): RealdataTableName {
+function getTbmTableName(tbmCode: string): RealdataTableName {
   const normalized = tbmCode.toLowerCase().replace(/[^a-z0-9_]/g, "_")
 
-  return `shield_${normalized}` as RealdataTableName
+  return `tbm_${normalized}` as RealdataTableName
 }
 
 
@@ -82,10 +82,10 @@ export const realdataRepository = {
       throw new Error("Invalid time range")
     }
 
-    const tableName = getShieldTableName(tbmCode)
+    const tableName = getTbmTableName(tbmCode)
 
     const { data, error } = await realdataSupabase
-      .schema("tbm")
+      .schema("telemetry")
       .from(tableName)
       .select(columns)
       .gte("sampled_at", startAt)
@@ -126,10 +126,10 @@ export const realdataRepository = {
       throw new Error("Invalid ring range")
     }
 
-    const tableName = getShieldTableName(tbmCode)
+    const tableName = getTbmTableName(tbmCode)
 
     const { data, error } = await realdataSupabase
-      .schema("tbm")
+      .schema("telemetry")
       .from(tableName)
       .select(columns)
       .eq("assignment_id", assignmentId)

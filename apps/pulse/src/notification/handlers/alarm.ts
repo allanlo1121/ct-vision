@@ -84,8 +84,6 @@ export async function handleAlarmDetected(
     source_entity_type: "parameter_alarm",
     source_id: String(alarmId),
     level: severity === 3 ? "error" : "warning",
-
-    organization_id: assignment.organization?.id ?? null,
     project_id: assignment.project?.id,
     occurred_at: occurredAt,
 
@@ -178,11 +176,10 @@ export async function handleAlarmSuspicious(
     domain_code: "tbm",
     event_category_code: "parameter",
     event_type_code: "alarm_suspicious",
-    source_code: "ct-pulse",
+    source_code: "tbm_pulse",
     source_entity_type: "parameter_alarm",
     source_id: String(alarmId),
     level: severity === 3 ? "error" : "warning",
-    organization_id: assignment.organization?.id ?? null,
     project_id: assignment.project?.id,
     occurred_at: occurredAt,
 

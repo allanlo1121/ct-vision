@@ -13,5 +13,5 @@ export interface ProcessingErrorRepository {
 
   findAll(): Promise<ProcessingError[]>
 
-  create(input: CreateProcessingErrorInput): Promise<ProcessingError>
+  create(input: CreateProcessingErrorInput): Promise<ProcessingError | null>
 }

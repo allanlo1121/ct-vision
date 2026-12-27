@@ -1,7 +1,7 @@
 import { pool } from "../db/pool"
 
 import {
-    getShieldTableName,
+    getTbmTableName,
     getRealdataColumns,
     invalidateRealdataColumns,
 } from "./table-metadata"
@@ -20,7 +20,7 @@ async function insertRealdata(
     tbmCode: string,
     data: TbmRealData
 ): Promise<void> {
-    const tableName = getShieldTableName(tbmCode)
+    const tableName = getTbmTableName(tbmCode)
 
     const allowedColumns = await getRealdataColumns(tableName)
 
@@ -56,7 +56,7 @@ async function insertRealdata(
         .join(", ")
 
     const sql = `
-    insert into tbm.${quoteIdentifier(tableName)} (
+    insert into telemetry.${quoteIdentifier(tableName)} (
       ${fields}
     )
     values (${placeholders})
@@ -77,7 +77,7 @@ export const realdataRepository = {
             if (
                 (error as { code?: string }).code === "42703"
             ) {
-                const tableName = getShieldTableName(tbmCode)
+                const tableName = getTbmTableName(tbmCode)
 
                 // 表结构发生变化，清除缓存后重新写入一次
                 invalidateRealdataColumns(tableName)

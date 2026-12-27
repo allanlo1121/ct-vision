@@ -28,6 +28,8 @@ export class ParameterEngine {
     const parameterRows =
       await parameterRepository.listProcessingEnabled(tbmCodes)
 
+    console.log("Loaded parameter rows:", parameterRows)
+
     const parameterCodes = [
       ...new Set(
         parameterRows.map((row) => row.parameter_code)

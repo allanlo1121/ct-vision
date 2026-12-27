@@ -22,7 +22,7 @@ export const parameterThresholdRepository: AdminParameterThresholdRepository = {
 
     const { data, error } = await supabase
       .schema("tbm")
-      .from("parameter_thresholds")
+      .from("parameter_threshold_defaults")
       .select("*")
       .eq("id", id)
       .maybeSingle()
@@ -39,7 +39,7 @@ export const parameterThresholdRepository: AdminParameterThresholdRepository = {
 
     const { data, error } = await supabase
       .schema("tbm")
-      .from("parameter_thresholds")
+      .from("parameter_threshold_defaults")
       .insert(input)
       .select("*")
       .maybeSingle()
@@ -61,7 +61,7 @@ export const parameterThresholdRepository: AdminParameterThresholdRepository = {
 
     const { data, error } = await supabase
       .schema("tbm")
-      .from("parameter_thresholds")
+      .from("parameter_threshold_defaults")
       .update(input)
       .eq("id", id)
       .select("*")
@@ -82,7 +82,7 @@ export const parameterThresholdRepository: AdminParameterThresholdRepository = {
 
     const { error } = await supabase
       .schema("tbm")
-      .from("parameter_thresholds")
+      .from("parameter_threshold_defaults")
       .delete()
       .eq("id", id)
 
@@ -96,7 +96,7 @@ export const parameterThresholdRepository: AdminParameterThresholdRepository = {
 
     let query = supabase
       .schema("tbm")
-      .from("parameter_thresholds")
+      .from("parameter_threshold_defaults")
       .select(`
       *,
       parameter:parameters!inner(*)

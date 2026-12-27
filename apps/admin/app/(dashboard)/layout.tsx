@@ -64,11 +64,4 @@ export default async function DashboardLayout({
   )
 }
 
-//   const supabase = await createClient()
 
-//   const { data, error } = await supabase.auth.getClaims()
-
-//   console.log("claims:", data?.claims)
-//   console.log("claims error:", error)
-
-//   const appContext = await getAppContext(authContext)

@@ -25,10 +25,14 @@ type ShieldTable = {
   Relationships: []
 }
 
-export type PulseDatabase = Omit<Database, "tbm"> & {
-  tbm: Omit<Database["tbm"], "Tables"> & {
-    Tables: Database["tbm"]["Tables"] & {
-      [K in `shield_${string}`]: ShieldTable
+export type PulseDatabase = Database & {
+  telemetry: {
+    Tables: {
+      [K in `tbm_${string}`]: ShieldTable
     }
+    Views: {}
+    Functions: {}
+    Enums: {}
+    CompositeTypes: {}
   }
 }

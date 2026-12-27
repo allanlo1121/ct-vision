@@ -192,6 +192,8 @@ export async function processNotificationEvent(
       occurred_at: event.occurred_at,
     }
 
+    console.log("variables:", variables)
+
     // =========================================
     // 7. 按规则生成 Outbox
     // =========================================

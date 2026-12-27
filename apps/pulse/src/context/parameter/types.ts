@@ -3,7 +3,7 @@ import type {
     ThresholdRulesBySeverity,
     SubsystemCode,
     ParameterCode,
-    AnomalyRuleItem
+    AnomalyRule
 } from "@workspace/tbm-core/parameter"
 import { ParameterDataType } from "@workspace/tbm-core/parameter"
 import type { NotificationPolicyBase } from "@workspace/tbm-core/parameter"
@@ -26,7 +26,7 @@ export type ParameterContext = {
     }
     // 异常检测规则
     anomaly?: {
-        rules: AnomalyRuleItem[]
+        rules: AnomalyRule[]
     }
     // 报警通知策略
     notification?: NotificationPolicyBase

@@ -1,6 +1,6 @@
 import type { ReactNode } from "react"
 
-import { listTbmAssignmentSidebarItems } from "@/lib/equip/tbm-assignment/repository"
+import { listTbmAssignmentSidebarItems } from "@/lib/tbm/assignment/repository"
 import { TbmAssignmentSidebar } from "./_components/tbm-assignment-sidebar"
 
 interface LayoutProps {

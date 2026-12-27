@@ -5,9 +5,9 @@ import { tbmRealtimeContextStore } from "../context"
 import { processRingPhase } from "./ring-phase/process"
 import { processParameterAlarms } from "./parameter-alarm/"
 
-
 import { reportProcessingError } from "./processing-error/report-processing-error"
 import { processRing } from "./ring-no"
+import { processGuidanceAlarms } from "./guidance-alarm/processor"
 
 export async function processRealdata(
   tbmCode: string,
@@ -54,7 +54,7 @@ export async function processRealdata(
     console.error("Ring validation failed", {
       tbmCode,
       ringNo: ringResult.ringNo,
-      errorCode: ringResult.errorCode
+      errorCode: ringResult.errorCode,
     })
     return
   }
@@ -65,29 +65,35 @@ export async function processRealdata(
     assignment,
     ringResult.ringNo,
     values,
-    sampledAt,
-
+    sampledAt
   )
 
   if (ringPhaseResult.valid === false) {
     console.error("Ring phase validation failed", {
       tbmCode,
       ringNo: ringResult.ringNo,
-      errorCode: ringPhaseResult.errorCode
+      errorCode: ringPhaseResult.errorCode,
     })
     return
   }
 
   // console.log("[Pulse] Ring phase result:", ringPhaseResult.phaseType)
 
+  const alarmInput = {
+    context,
+    values,
+    ringNo: ringResult.ringNo,
+    chainage: ringPhaseResult.chainage,
+    sampledAt,
+  }
+
+  const isExcavation = ringPhaseResult.phaseType === "excavation"
+
   // 6. 报警处理（仅掘进阶段）
-  // 6. 报警处理（仅掘进阶段）
+
   // const alarmTask =
   //   ringPhaseResult.phaseType === "excavation"
-  //     ? runProcessor(
-  //       "parameter-alarm",
-  //       tbmCode,
-  //       () =>
+  //     ? runProcessor("parameter-alarm", tbmCode, () =>
   //         processParameterAlarms({
   //           context,
   //           values,
@@ -95,14 +101,24 @@ export async function processRealdata(
   //           chainage: ringPhaseResult.chainage,
   //           sampledAt,
   //         })
-  //     )
+  //       )
   //     : Promise.resolve()
 
+  // 7. 导向数据异常及姿态报警
+  const guidanceAlarmTask =
+    ringPhaseResult.phaseType === "excavation"
+      ? runProcessor("guidance-alarm", tbmCode, () =>
+          processGuidanceAlarms(alarmInput)
+        )
+      : Promise.resolve()
 
-  // // 7. 等待各业务模块执行完成
-  // await Promise.all([alarmTask])
+  // 8. 气体检测报警
+  // const gasAlarmTask = runProcessor("gas-alarm", tbmCode, () =>
+  //   processGasAlarms(alarmInput)
+  // )
 
-
+  // 7. 等待各业务模块执行完成
+  await Promise.all([guidanceAlarmTask])
 }
 
 async function runProcessor(

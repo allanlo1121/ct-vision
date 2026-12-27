@@ -1,29 +1,18 @@
-
-
-
 import type {
-    ParameterControlDefaultRule,
-    ParameterControlDefaultRuleListItem,
-    CreateParameterControlDefaultRuleInput,
-    UpdateParameterControlDefaultRuleInput,
-    ImportParameterControlDefaultRuleInput,
+  ParameterControlDefaultRule,
+  CreateParameterControlDefaultRuleInput,
+  UpdateParameterControlDefaultRuleInput,
 } from "./default.schema"
 
-
 export interface ParameterControlDefaultRuleRepository {
-    findById(id: number): Promise<ParameterControlDefaultRule | null>
+  find(id: number): Promise<ParameterControlDefaultRule | null>
 
-    findByParameterCode(parameterCode: string): Promise<ParameterControlDefaultRule | null>
+  create(input: CreateParameterControlDefaultRuleInput): Promise<void>
 
-    findAll(subsystemCode: string | null): Promise<ParameterControlDefaultRule[]>
+  update(
+    id: number,
+    input: UpdateParameterControlDefaultRuleInput
+  ): Promise<void>
 
-    listBySubsystem(subsystemCode: string | null): Promise<ParameterControlDefaultRuleListItem[]>
-
-    create(input: CreateParameterControlDefaultRuleInput): Promise<void>
-
-    update(id: number, input: UpdateParameterControlDefaultRuleInput): Promise<void>
-
-    delete(id: number): Promise<void>
-
-    insertMany(input: ImportParameterControlDefaultRuleInput): Promise<void>
+  delete(id: number): Promise<void>
 }

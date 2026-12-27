@@ -8,9 +8,9 @@ import type {
   TbmThresholdRuleItem,
   ThresholdRulesByTbm,
   NotificationPolicyBase,
-  AnomalyRuleBindingItem,
-  AnomalyRuleItem,
-  ThresholdRulesByParameter
+  AnomalyRuleBindingWithRule,
+  ThresholdRulesByParameter,
+  AnomalyRule
 } from "@workspace/tbm-core/parameter"
 
 import type { ParameterContext } from "./types"
@@ -21,7 +21,7 @@ export function buildParameterContexts(
   tbmCodes: TbmCode[],
   parameterRows: TbmParameterWithBase[],
   thresholdRows: TbmThresholdRuleItem[],
-  anomalyRuleRows: AnomalyRuleBindingItem[],
+  anomalyRuleRows: AnomalyRuleBindingWithRule[],
   notificationPolicies: NotificationPolicyBase[]
 ): Map<TbmCode, Record<ParameterCode, ParameterContext>> {
 
@@ -137,11 +137,11 @@ export function buildParameterContexts(
 
 export type AnomalyRulesByParameter = Record<
   ParameterCode,
-  AnomalyRuleItem[]
+  AnomalyRule[]
 >
 
 export function buildAnomalyRulesByParameter(
-  rows: AnomalyRuleBindingItem[]
+  rows: AnomalyRuleBindingWithRule[]
 ): AnomalyRulesByParameter {
   const result: AnomalyRulesByParameter = {}
 

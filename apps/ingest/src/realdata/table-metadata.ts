@@ -1,6 +1,6 @@
 import { pool } from "../db/pool"
 
-export type RealdataTableName = `shield_${string}`
+export type RealdataTableName = `tbm_${string}`
 
 interface TableMetadata {
     columns: Set<string>
@@ -15,14 +15,14 @@ const tableMetadataCache = new Map<
 // 缓存有效期：5分钟
 const CACHE_TTL_MS = 5 * 60_000
 
-export function getShieldTableName(
+export function getTbmTableName(
     tbmCode: string
 ): RealdataTableName {
     const normalized = tbmCode
         .toLowerCase()
         .replace(/[^a-z0-9_]/g, "_")
 
-    return `shield_${normalized}`
+    return `tbm_${normalized}`
 }
 
 export async function getRealdataColumns(
@@ -40,7 +40,7 @@ export async function getRealdataColumns(
         `
       select column_name
       from information_schema.columns
-      where table_schema = 'tbm'
+      where table_schema = 'telemetry'
         and table_name = $1
         and is_generated = 'NEVER'
         and is_identity = 'NO'
@@ -49,7 +49,7 @@ export async function getRealdataColumns(
     )
 
     if (rows.length === 0) {
-        throw new Error(`Realdata table not found: tbm.${tableName}`)
+        throw new Error(`Realdata table not found: tbm.${tableName.replace(/^tbm_/, "")}`)
     }
 
     const columns = new Set(

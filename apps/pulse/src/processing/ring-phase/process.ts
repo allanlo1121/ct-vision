@@ -53,6 +53,8 @@ export async function processRingPhase(
     ended_at: null,
   }
 
+  console.log("[Pulse][RingPhase] Input", input)
+
   // 4. 更新施工阶段记录
   const res = await ringPhaseRecordRepository.apply(input)
 
@@ -104,6 +106,15 @@ export async function processRingPhase(
       currentRing: ringNo,
       occurredAt: sampledAt,
     })
+
+    if(ringNo-res.previousRing !== 1) {
+      await reportProcessingError({
+        tbmCode,
+        assignment,
+        errorCode: "RING_NO_JUMP",
+        errorMessage: `盾构机 ${tbmCode}，环号不连续: 上一环 ${res.previousRing}，当前环 ${ringNo}`,
+      })
+    }
   }
 
   // 8. 同一环内施工阶段变化
